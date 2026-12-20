@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Chọn Cấu Hình & Báo Giá Shop FPV</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elev: #121821;
+      --bg-card: #151d28;
+      --bg-soft: #1b2533;
+      --border: #243244;
+      --border-strong: #33465e;
+      --text: #eef3f8;
+      --text-muted: #94a6bc;
+      --text-dim: #64788f;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --bar-h: 76px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 28px);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 92% 6%, rgba(245, 158, 11, 0.06), transparent 34%);
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(245, 158, 11, 0.18));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--cyan);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-dot.live { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .sync-dot.err { background: var(--rose); }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 36px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+    .icon-btn:hover { border-color: var(--cyan); }
+
+    /* Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 63px;
+      z-index: 25;
+      background: rgba(11, 15, 20, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 14px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s;
+      min-height: 48px;
+      justify-content: center;
+    }
+    .tab-btn .tab-count {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+    .tab-btn.active {
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--cyan);
+    }
+    .tab-btn.active .tab-count { color: var(--cyan); }
+
+    /* Context Banner (Active Drone & Warnings) */
+    .active-banner {
+      margin-top: 12px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.10), rgba(18, 24, 33, 0.95));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .active-banner .meta { min-width: 0; }
+    .active-banner .kicker {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .active-banner .name {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .active-banner .tags {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .clear-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+
+    .warn-banner {
+      margin-top: 10px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #fde68a;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .warn-banner.danger {
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+
+    /* Search & Filter bar */
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px 11px 38px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus { border-color: var(--cyan); }
+    .search-box input::placeholder { color: var(--text-dim); }
+
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 34px;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .compat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .compat-toggle strong { color: var(--text); }
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: 0.18s;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 2px;
+      top: 2px;
+      background: #cbd5e1;
+      border-radius: 50%;
+      transition: 0.18s;
+    }
+    .switch input:checked + .slider {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+      background: var(--cyan);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 14px 2px 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .section-head span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    @media (min-width: 640px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.16s, transform 0.12s;
+      position: relative;
+    }
+    .card.selected {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.06), var(--bg-card) 42%);
+    }
+    .card.disabled {
+      opacity: 0.62;
+    }
+    .card-media {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d131b;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .card-sku {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .badge.ok { background: var(--emerald-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.32); }
+    .badge.order { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); }
+    .badge.out { background: var(--rose-soft); color: #fda4af; border-color: rgba(244, 63, 94, 0.32); }
+    .badge.info { background: var(--cyan-soft); color: #67e8f9; border-color: rgba(34, 211, 238, 0.32); }
+    .badge.neutral { background: var(--bg-soft); color: var(--text-muted); border-color: var(--border); }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .card-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .combo-items {
+      background: #0e141c;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .combo-items ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+    }
+    .combo-items li { margin: 2px 0; }
+
+    .card-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-link {
+      font-size: 12px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price-box { min-width: 0; }
+    .price-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.2px;
+    }
+    .price-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .price-strike {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      text-decoration: line-through;
+      margin-right: 5px;
+    }
+    .price-save {
+      font-size: 11px;
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .act-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 40px;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .act-btn.primary {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #051318;
+    }
+    .act-btn.selected {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+    .act-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+    .act-btn:not(:disabled):active { transform: scale(0.97); }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 40px;
+    }
+    .qty-ctrl button {
+      width: 34px;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: var(--cyan);
+      font-size: 17px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .qty-ctrl span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Empty state */
+    .empty {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+    .empty button {
+      margin-top: 10px;
+    }
+
+    /* Sticky bottom bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(13, 19, 27, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .total-meta { min-width: 0; }
+    .total-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .total-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .checkout-btn {
+      background: linear-gradient(135deg, #22d3ee, #06b6d4);
+      color: #03151a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
+    }
+    .checkout-btn:disabled {
+      background: var(--bg-soft);
+      color: var(--text-dim);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Bottom sheet / Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .backdrop { align-items: center; padding: 20px; }
+    }
+    .sheet {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) {
+      .sheet { border-radius: 18px; }
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-head h3 { margin: 0; font-size: 16px; }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+    .sheet-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sheet-foot {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-elev);
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .summary-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+    .summary-item .left { min-width: 0; }
+    .summary-item .title { font-weight: 700; color: var(--text); }
+    .summary-item .sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .summary-item .right {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .rm-btn {
+      background: transparent;
+      border: none;
+      color: #fb7185;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 0;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .field input, .field textarea {
+      width: 100%;
+      background: #0b1017;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--cyan); }
+    .field textarea.quote-box {
+      min-height: 145px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 440px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+
+    .sheet-btn {
+      flex: 1;
+      min-width: 130px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 10px 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sheet-btn.primary {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #03151a;
+    }
+    .sheet-btn.zalo {
+      background: #0068ff;
+      border-color: #0068ff;
+      color: #fff;
+    }
+    .sheet-btn.danger {
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .hint-box {
+      background: #0c121a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hint-box strong { color: var(--text); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #0f172a;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow);
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5" cy="5" r="2.8"></circle>
+            <circle cx="19" cy="5" r="2.8"></circle>
+            <circle cx="5" cy="19" r="2.8"></circle>
+            <circle cx="19" cy="19" r="2.8"></circle>
+            <path d="M7.2 7.2 10 10M16.8 7.2 14 10M7.2 16.8 10 14M16.8 16.8 14 14"></path>
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1.2"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" id="shopTitle">FPV Custom Workshop</div>
+          <div class="brand-sub">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">Đang tải dữ liệu...</span>
+          </div>
+        </div>
+      </div>
+      <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="Cấu hình dữ liệu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+        </svg>
+        <span>Dữ liệu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs-wrap" aria-label="Danh mục">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="Drones" type="button">
+        <span>Drones</span>
+        <span class="tab-count" id="cnt-Drones">0</span>
+      </button>
+      <button class="tab-btn" data-tab="Accessories" type="button">
+        <span>Phụ kiện</span>
+        <span class="tab-count" id="cnt-Accessories">0</span>
+      </button>
+      <button class="tab-btn" data-tab="Services" type="button">
+        <span>Dịch vụ</span>
+        <span class="tab-count" id="cnt-Services">0</span>
+      </button>
+      <button class="tab-btn" data-tab="Combos" type="button">
+        <span>Combo</span>
+        <span class="tab-count" id="cnt-Combos">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div id="bannerArea"></div>
+    <div class="controls" id="controlsArea"></div>
+    <div class="section-head">
+      <h2 id="sectionTitle">Chọn dòng Drone</h2>
+      <span id="sectionCount"></span>
+    </div>
+    <section class="cards" id="cardsGrid"></section>
+  </main>
+
+  <!-- STICKY BOTTOM BAR -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="total-meta">
+        <div class="total-label">
+          <span id="selCountText">Chưa chọn món nào</span>
+        </div>
+        <div class="total-value" id="totalPriceText">0 ₫</div>
+      </div>
+      <button class="checkout-btn" id="openQuoteBtn" type="button" disabled>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Xem & Copy Zalo</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- QUOTE MODAL -->
+  <div class="backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="quoteModalTitle">Báo giá gửi Zalo</h3>
+        <button class="close-btn" id="closeQuoteBtn" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div class="sheet-body">
+        <div id="quoteWarnings"></div>
+        <div class="summary-list" id="quoteSummaryList"></div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="custName">Tên khách (không bắt buộc)</label>
+            <input id="custName" type="text" placeholder="Ví dụ: Anh Minh" />
+          </div>
+          <div class="field">
+            <label for="custPhone">SĐT liên hệ (không bắt buộc)</label>
+            <input id="custPhone" type="tel" placeholder="Ví dụ: 09xx..." />
+          </div>
+        </div>
+        <div class="field">
+          <label for="custNote">Ghi chú yêu cầu thêm (không bắt buộc)</label>
+          <input id="custNote" type="text" placeholder="Vd: Mode 2, gắn sẵn jack BT2.0, giao nhanh..." />
+        </div>
+        <div class="field">
+          <label for="quotePreview">Nội dung tin nhắn báo giá (bấm Copy rồi dán vào Zalo)</label>
+          <textarea id="quotePreview" class="quote-box" readonly></textarea>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button class="sheet-btn danger" id="clearCartBtn" type="button" style="flex:0 0 auto;min-width:96px;">Xóa hết</button>
+        <button class="sheet-btn primary" id="copyQuoteBtn" type="button">Copy báo giá</button>
+        <a class="sheet-btn zalo" id="openZaloLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Mở Zalo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA SETTINGS MODAL -->
+  <div class="backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="settingsModalTitle">Nguồn dữ liệu Google Sheets</h3>
+        <button class="close-btn" id="closeSettingsBtn" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="hint-box" id="syncStatusBox">
+          Trạng thái hiện tại: <strong>Đang kiểm tra...</strong>
+        </div>
+        <div class="hint-box">
+          <strong>Mẹo cho chủ shop:</strong><br/>
+          1. Chỉ cần mở file Google Sheets danh mục 4 tab → bấm <strong>Chia sẻ</strong> → đổi sang <strong>Bất kỳ ai có đường liên kết</strong> (quyền <strong>Người xem</strong>). Web sẽ tự động tải trực tiếp cả 4 tab mới nhất.<br/>
+          2. Các ô nhập link CSV bên dưới chỉ lưu tạm trên trình duyệt máy này; nếu muốn đổi cố định cho mọi khách, hãy sửa trực tiếp phần <code>SHOP_CONFIG</code> ở đầu file <code>index.html</code>.
+        </div>
+        <div class="field">
+          <label for="cfgZalo">Số điện thoại Zalo shop (tùy chọn)</label>
+          <input id="cfgZalo" type="tel" placeholder="Ví dụ: 0901234567" />
+        </div>
+        <div class="field">
+          <label for="cfgSheetId">Mã Google Sheet (tự động đọc 4 tab)</label>
+          <input id="cfgSheetId" type="text" placeholder="Để trống hoặc dán ID / URL Google Sheets" />
+        </div>
+        <div class="field">
+          <label for="cfgCsvDrones">Link CSV tab Drones (tùy chọn, ưu tiên hơn Sheet ID)</label>
+          <input id="cfgCsvDrones" type="url" placeholder="https://docs.google.com/...output=csv" />
+        </div>
+        <div class="field">
+          <label for="cfgCsvAccessories">Link CSV tab Accessories</label>
+          <input id="cfgCsvAccessories" type="url" placeholder="https://docs.google.com/...output=csv" />
+        </div>
+        <div class="field">
+          <label for="cfgCsvServices">Link CSV tab Services</label>
+          <input id="cfgCsvServices" type="url" placeholder="https://docs.google.com/...output=csv" />
+        </div>
+        <div class="field">
+          <label for="cfgCsvCombos">Link CSV tab Combos</label>
+          <input id="cfgCsvCombos" type="url" placeholder="https://docs.google.com/...output=csv" />
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button class="sheet-btn" id="resetSettingsBtn" type="button" style="flex:0 0 auto;min-width:110px;">Mặc định</button>
+        <button class="sheet-btn primary" id="saveReloadBtn" type="button">Lưu & Tải lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       CẤU HÌNH SHOP — CHỦ SHOP CÓ THỂ CHỈNH TRỰC TIẾP TẠI ĐÂY
+       ===================================================================== */
+    const SHOP_CONFIG = {
+      shopName: "FPV Custom Workshop",
+      zaloPhone: "", // Điền SĐT Zalo nhận đơn, ví dụ: "0901234567" (bỏ trống nếu chỉ muốn nút Copy)
+      // ID của file Google Sheets 4 tab (Drones, Accessories, Services, Combos).
+      // Khi bạn bật Chia sẻ -> "Bất kỳ ai có đường liên kết -> Người xem", web sẽ TỰ ĐỘNG lấy dữ liệu mới nhất!
+      googleSheetId: "1TsnvR6tQ-tMUVF4K-8IWGa3eEEmYEsm-u0BM2WL83q8",
+      // (Tùy chọn) Nếu dùng "Tệp -> Chia sẻ -> Xuất bản lên web -> CSV", dán 4 link vào đây (sẽ ưu tiên hơn googleSheetId).
+      csvUrls: {
+        Drones: "",
+        Accessories: "",
+        Services: "",
+        Combos: ""
+      }
+    };
+
+    /* =====================================================================
+       DỮ LIỆU MẪU DỰ PHÒNG (dùng khi offline hoặc Google Sheets đang riêng tư)
+       Khớp 100% với 4 tab Drones, Accessories, Services, Combos trong file mẫu
+       ===================================================================== */
+    const FALLBACK_DATA = {
+      Drones: [
+        { SKU: "DRN-WHP65-01", "Tên dòng": "Air65 1S Brushless Whoop", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "65mm", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2650000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Bay trong nhà & sân nhỏ, khung nhẹ, FC AIO tích hợp ELRS (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "DRN-WHP75-01", "Tên dòng": "Whoop 75mm 1S Pro", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "75mm", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2950000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Linh hoạt bay trong nhà và ngoài trời ít gió (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "DRN-TPK3-01", "Tên dòng": "Toothpick 3\" 2S Custom", "Phân khúc": "Toothpick", "Phiên bản": "Custom", "Điện áp": "2S", "Size khung/Cánh": "3\"", "Nhãn tương thích": "2S; TOOTH_3; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 3900000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Build nhẹ công viên, có sẵn tune Betaflight cơ bản (giá mẫu)", "Trạng thái": "Order" },
+        { SKU: "DRN-CINE25-01", "Tên dòng": "Cinewhoop 2.5\" 4S Ducted", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "4S", "Size khung/Cánh": "2.5\"", "Nhãn tương thích": "4S; CINE_25; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 7800000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Có vòng bảo vệ cánh, phù hợp quay sự kiện/indoor (giá mẫu)", "Trạng thái": "Order" },
+        { SKU: "DRN-CINE35-01", "Tên dòng": "Cinewhoop 3.5\" 6S HD", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "6S", "Size khung/Cánh": "3.5\"", "Nhãn tương thích": "6S; CINE_35; XT60", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 11500000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Chở camera hành động gọn, kháng gió tốt (giá mẫu)", "Trạng thái": "Hết" },
+        { SKU: "DRN-FRS5-01", "Tên dòng": "Freestyle 5\" 6S Build", "Phân khúc": "Freestyle", "Phiên bản": "Custom", "Điện áp": "6S", "Size khung/Cánh": "5\"", "Nhãn tương thích": "6S; FREE_5; XT60", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 6900000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Khung carbon 5 inch, build & hàn chuẩn sạch, dễ thay linh kiện (giá mẫu)", "Trạng thái": "Còn hàng" }
+      ],
+      Accessories: [
+        { SKU: "ACC-BAT1S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiHV 1S 300mAh BT2.0", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Giá bán (VND)": 110000, "Link ảnh": "", "Ghi chú": "Pin nhỏ nhẹ tối ưu cho 65mm (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-BAT1S-02", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiHV 1S 450mAh BT2.0", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Giá bán (VND)": 135000, "Link ảnh": "", "Ghi chú": "Tăng thời gian bay cho 75mm (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-BAT2S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 2S 550mAh XT30", "Điện áp / Size": "2S / XT30", "Nhãn tương thích": "2S; TOOTH_3; XT30", "Giá bán (VND)": 260000, "Link ảnh": "", "Ghi chú": "Dành cho dòng Toothpick 2S (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-BAT4S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 4S 850mAh XT30", "Điện áp / Size": "4S / XT30", "Nhãn tương thích": "4S; CINE_25; XT30", "Giá bán (VND)": 420000, "Link ảnh": "", "Ghi chú": "Phù hợp Cinewhoop 2.5\" 4S (giá mẫu)", "Trạng thái": "Order" },
+        { SKU: "ACC-BAT6S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 6S 1300mAh XT60", "Điện áp / Size": "6S / XT60", "Nhãn tương thích": "6S; CINE_35; FREE_5; XT60", "Giá bán (VND)": 680000, "Link ảnh": "", "Ghi chú": "Xả cao cho Freestyle 5\" / Cinewhoop 3.5\" (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-CHG1S-01", "Nhóm": "Sạc", "Tên sản phẩm": "Sạc 1S 6 cổng BT2.0 (có chế độ Storage)", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; BT2.0", "Giá bán (VND)": 590000, "Link ảnh": "", "Ghi chú": "Tự ngắt, bảo vệ tuổi thọ pin LiHV (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-CHG-ALL", "Nhóm": "Sạc", "Tên sản phẩm": "Sạc cân bằng đa năng 2S–6S XT60", "Điện áp / Size": "2S-6S / XT60", "Nhãn tương thích": "2S; 4S; 6S; XT60; XT30", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Dùng kèm cáp chuyển nếu sạc XT30 (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-PRP65-01", "Nhóm": "Cánh", "Tên sản phẩm": "Bộ 4 cánh 31mm trục 1.0mm (3 lá)", "Điện áp / Size": "65mm / 31mm", "Nhãn tương thích": "WHOOP_65", "Giá bán (VND)": 65000, "Link ảnh": "", "Ghi chú": "Thay thế nhanh cho Air65/Whoop 65mm (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-PRP5-01", "Nhóm": "Cánh", "Tên sản phẩm": "Bộ 4 cánh 5\" Freestyle (PC bền)", "Điện áp / Size": "5 inch", "Nhãn tương thích": "FREE_5", "Giá bán (VND)": 75000, "Link ảnh": "", "Ghi chú": "Cánh 3 lá bền khi va chạm (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-FC1S-01", "Nhóm": "Linh kiện điện tử", "Tên sản phẩm": "Mạch AIO FC 1S 5A tích hợp ELRS (dự phòng)", "Điện áp / Size": "1S / 25.5x25.5mm", "Nhãn tương thích": "1S; WHOOP_65; WHOOP_75", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Linh kiện thay thế/nâng cấp dòng 1S whoop (giá mẫu)", "Trạng thái": "Order" },
+        { SKU: "ACC-TX-01", "Nhóm": "Tay cầm", "Tên sản phẩm": "Tay điều khiển ELRS 2.4GHz nhỏ gọn", "Điện áp / Size": "Đa dụng", "Nhãn tương thích": "ALL", "Giá bán (VND)": 1950000, "Link ảnh": "", "Ghi chú": "Tương thích toàn bộ máy dùng RX ELRS 2.4GHz (giá mẫu)", "Trạng thái": "Còn hàng" },
+        { SKU: "ACC-GGL-01", "Nhóm": "Kính/VRX", "Tên sản phẩm": "Kính FPV Analog phổ thông (dành cho người mới)", "Điện áp / Size": "Đa dụng / Analog", "Nhãn tương thích": "ALL", "Giá bán (VND)": 2200000, "Link ảnh": "", "Ghi chú": "Phù hợp các dòng analog 1S–5\" (giá mẫu)", "Trạng thái": "Còn hàng" }
+      ],
+      Services: [
+        { "Mã DV": "SRV-BLD-01", "Tên dịch vụ": "Công lắp ráp & hàn Tiny Whoop / Toothpick", "Nhóm dịch vụ": "Build mới", "Áp dụng cho / Điện áp - Size": "1S–2S / 65mm–3\"", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 250000, "Thời gian xử lý": "1–2 ngày", "Mô tả phạm vi": "Hàn mạch AIO, căn gọn dây, test bay thử bàn giao (giá mẫu)", "Trạng thái": "Nhận làm" },
+        { "Mã DV": "SRV-BLD-02", "Tên dịch vụ": "Công build Custom FPV 3.5\"–5\" hoàn chỉnh", "Nhóm dịch vụ": "Build mới", "Áp dụng cho / Điện áp - Size": "4S–6S / 3.5\"–5\"", "Kiểu giá": "Từ mức", "Giá tham khảo (VND)": 650000, "Thời gian xử lý": "2–4 ngày", "Mô tả phạm vi": "Lắp khung, hàn sạch tụ/XT60, kiểm tra khói (smoke stopper), test bay cơ bản (giá mẫu)", "Trạng thái": "Nhận làm" },
+        { "Mã DV": "SRV-REP-01", "Tên dịch vụ": "Kiểm tra lỗi & sửa mạch FC / ESC / Thay motor", "Nhóm dịch vụ": "Sửa chữa", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Báo sau kiểm tra", "Giá tham khảo (VND)": 150000, "Thời gian xử lý": "1–3 ngày", "Mô tả phạm vi": "Phí kiểm tra/công hàn cơ bản, chưa gồm giá linh kiện thay thế (giá mẫu)", "Trạng thái": "Nhận làm" },
+        { "Mã DV": "SRV-SET-01", "Tên dịch vụ": "Cài đặt Betaflight, bind ELRS & cập nhật Firmware", "Nhóm dịch vụ": "Cài đặt & Tune", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 150000, "Thời gian xử lý": "Trong ngày", "Mô tả phạm vi": "Cấu hình mode bay, failsafe, OSD cơ bản và kiểm tra hướng quay motor (giá mẫu)", "Trạng thái": "Nhận làm" },
+        { "Mã DV": "SRV-TUN-01", "Tên dịch vụ": "Phân tích Blackbox & Tune PID / Filter chuyên sâu", "Nhóm dịch vụ": "Cài đặt & Tune", "Áp dụng cho / Điện áp - Size": "1S–6S", "Kiểu giá": "Từ mức", "Giá tham khảo (VND)": 350000, "Thời gian xử lý": "1–2 ngày", "Mô tả phạm vi": "Đọc log bằng PIDtoolbox Pro, tối ưu bộ lọc Gyro/D-term giảm rung/nóng motor (giá mẫu)", "Trạng thái": "Nhận làm" },
+        { "Mã DV": "SRV-3DP-01", "Tên dịch vụ": "In 3D phụ kiện FPV (Canopy, Mount GPS/Cam, Vỏ hộp)", "Nhóm dịch vụ": "In 3D", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Báo sau kiểm tra", "Giá tham khảo (VND)": 60000, "Thời gian xử lý": "1–2 ngày", "Mô tả phạm vi": "In TPU/PLA theo file có sẵn hoặc đo vẽ tùy chỉnh theo kích thước khung (giá mẫu)", "Trạng thái": "Nhận làm" },
+        { "Mã DV": "SRV-INS-01", "Tên dịch vụ": "Gói bảo dưỡng & vệ sinh định kỳ sau crash", "Nhóm dịch vụ": "Sửa chữa", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 120000, "Thời gian xử lý": "Trong ngày", "Mô tả phạm vi": "Kiểm tra độ rơ motor, mối hàn, khung nứt, thay cánh và test lại (giá mẫu)", "Trạng thái": "Nhận làm" }
+      ],
+      Combos: [
+        { "Mã Combo": "CMB-1S-RTF", "Tên gói": "Gói Tập Bay 1S Whoop Đủ Bộ (RTF)", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, ACC-TX-01, ACC-GGL-01, SRV-SET-01", "Giá gốc (VND)": 8045000, "Giá combo (VND)": 7690000, "Tiết kiệm (VND)": 355000, "% Giảm": "4,4%", "Mô tả ngắn": "Đầy đủ máy, 4 pin, sạc, cánh dự phòng, tay cầm, kính và setup sẵn bay (giá mẫu)", "Trạng thái": "Đang bán" },
+        { "Mã Combo": "CMB-1S-BNF", "Tên gói": "Gói Whoop 65mm BNF + Pin & Sạc", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, SRV-SET-01", "Giá gốc (VND)": 3895000, "Giá combo (VND)": 3690000, "Tiết kiệm (VND)": 205000, "% Giảm": "5,3%", "Mô tả ngắn": "Phù hợp người đã có kính Analog và tay cầm ELRS 2.4GHz (giá mẫu)", "Trạng thái": "Đang bán" },
+        { "Mã Combo": "CMB-5IN-PRO", "Tên gói": "Gói Freestyle 5\" 6S Sẵn Bay", "Điện áp / Size": "6S / 5\"", "Danh sách SKU kèm theo": "DRN-FRS5-01, ACC-BAT6S-01 (x2), ACC-CHG-ALL, ACC-PRP5-01 (x2), SRV-TUN-01", "Giá gốc (VND)": 9910000, "Giá combo (VND)": 9490000, "Tiết kiệm (VND)": 420000, "% Giảm": "4,2%", "Mô tả ngắn": "Bao gồm máy 5\", 2 pin 6S, sạc cân bằng, 2 bộ cánh và tune PID Blackbox (giá mẫu)", "Trạng thái": "Order" },
+        { "Mã Combo": "CMB-MAINT", "Tên gói": "Gói Phục Hồi & Tune Sau Crash", "Điện áp / Size": "Tất cả", "Danh sách SKU kèm theo": "SRV-INS-01, SRV-SET-01, SRV-TUN-01", "Giá gốc (VND)": 620000, "Giá combo (VND)": 550000, "Tiết kiệm (VND)": 70000, "% Giảm": "11,3%", "Mô tả ngắn": "Bảo dưỡng sau va chạm, kiểm tra Betaflight/ELRS và tune lại bộ lọc (giá mẫu)", "Trạng thái": "Đang bán" }
+      ]
+    };
+
+    const LS_KEY = "fpv_shop_config_override_v1";
+
+    /* =====================================================================
+       STATE
+       ===================================================================== */
+    const state = {
+      activeTab: "Drones",
+      search: "",
+      category: "Tất cả",
+      onlyCompatible: true,
+      data: JSON.parse(JSON.stringify(FALLBACK_DATA)),
+      syncMode: "sample", // "live" | "sample" | "partial"
+      syncMsg: "Đang dùng dữ liệu mẫu tích hợp sẵn",
+      // Selection
+      selectedDroneSku: null,
+      accessories: {}, // { [sku]: qty }
+      services: new Set(), // Set<codeDV>
+      combos: new Set() // Set<comboCode>
+    };
+
+    /* =====================================================================
+       HELPERS
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const raw = String(url || "").trim();
+      if (!raw) return "";
+      try {
+        const u = new URL(raw);
+        if (u.protocol === "http:" || u.protocol === "https:") {
+          // Chuyển link Google Drive view thành link thumbnail xem ảnh trực tiếp nếu có
+          const driveMatch = raw.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+          if (driveMatch && driveMatch[1]) {
+            return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w800`;
+          }
+          return u.href;
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function safeVideoUrl(url) {
+      const raw = String(url || "").trim();
+      if (!raw) return "";
+      try {
+        const u = new URL(raw);
+        if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+      } catch (_) {}
+      return "";
+    }
+
+    function extractSheetId(input) {
+      const s = String(input || "").trim();
+      if (!s) return "";
+      const m = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      return m ? m[1] : s;
+    }
+
+    function parseVND(val) {
+      if (typeof val === "number" && Number.isFinite(val)) return Math.round(val);
+      const cleaned = String(val ?? "").trim().replace(/[.,]00\s*₫?$/u, "");
+      const digits = cleaned.replace(/[^\d]/g, "");
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function fmtVND(n) {
+      const num = Math.round(Number(n) || 0);
+      return num.toLocaleString("vi-VN") + " ₫";
+    }
+
+    function parseTags(str) {
+      return String(str || "")
+        .split(/[;,]+/)
+        .map(t => t.trim().toUpperCase())
+        .filter(Boolean);
+    }
+
+    function getStatusInfo(status) {
+      const s = String(status || "").trim().toLowerCase();
+      if (s === "ẩn" || s === "an" || s === "hidden") return { hidden: true, blocked: true, cls: "out", label: status };
+      if (s === "hết" || s === "het" || s === "tạm ngưng" || s === "tam ngung") return { hidden: false, blocked: true, cls: "out", label: status || "Hết" };
+      if (s.includes("order")) return { hidden: false, blocked: false, cls: "order", label: status };
+      return { hidden: false, blocked: false, cls: "ok", label: status || "Còn hàng" };
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field);
+            field = "";
+          } else if (ch === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else if (ch !== "\r") {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim());
+      return rows.slice(1)
+        .filter(r => r.some(cell => String(cell).trim() !== ""))
+        .map(r => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = (r[idx] ?? "").trim();
+          });
+          return obj;
+        });
+    }
+
+    function getActiveConfig() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+      } catch (_) {}
+      return {
+        shopName: SHOP_CONFIG.shopName,
+        zaloPhone: (saved.zaloPhone !== undefined ? saved.zaloPhone : SHOP_CONFIG.zaloPhone) || "",
+        googleSheetId: extractSheetId(saved.googleSheetId !== undefined ? saved.googleSheetId : SHOP_CONFIG.googleSheetId),
+        csvUrls: {
+          Drones: (saved.csvUrls && saved.csvUrls.Drones) || SHOP_CONFIG.csvUrls.Drones || "",
+          Accessories: (saved.csvUrls && saved.csvUrls.Accessories) || SHOP_CONFIG.csvUrls.Accessories || "",
+          Services: (saved.csvUrls && saved.csvUrls.Services) || SHOP_CONFIG.csvUrls.Services || "",
+          Combos: (saved.csvUrls && saved.csvUrls.Combos) || SHOP_CONFIG.csvUrls.Combos || ""
+        }
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* =====================================================================
+       DATA FETCHING (Google Sheets CSV + gviz fallback)
+       ===================================================================== */
+    async function fetchTab(tabName, cfg, bustCache = false) {
+      const explicitUrl = (cfg.csvUrls[tabName] || "").trim();
+      let url = explicitUrl;
+      if (!url && cfg.googleSheetId) {
+        url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(cfg.googleSheetId)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tabName)}`;
+      }
+      if (!url) return null;
+      const finalUrl = bustCache ? `${url}${url.includes("?") ? "&" : "?"}_t=${Date.now()}` : url;
+      const res = await fetch(finalUrl, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      // Kiểm tra nếu Google trả về trang đăng nhập HTML khi file còn để riêng tư
+      if (/^\s*<!doctype html|^\s*<html/i.test(text)) {
+        throw new Error("Sheet chưa bật chia sẻ công khai");
+      }
+      const parsed = parseCSV(text);
+      if (!parsed.length) throw new Error("Tab trống hoặc sai định dạng");
+      return parsed;
+    }
+
+    async function loadAllData(bustCache = false) {
+      const cfg = getActiveConfig();
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      document.getElementById("shopTitle").textContent = cfg.shopName;
+
+      const hasSource = Boolean(cfg.googleSheetId || Object.values(cfg.csvUrls).some(Boolean));
+      if (!hasSource) {
+        state.data = JSON.parse(JSON.stringify(FALLBACK_DATA));
+        state.syncMode = "sample";
+        state.syncMsg = "Đang dùng dữ liệu mẫu tích hợp sẵn";
+        dot.className = "sync-dot";
+        txt.textContent = "Dữ liệu mẫu";
+        renderAll();
+        return;
+      }
+
+      txt.textContent = "Đang đồng bộ Sheets...";
+      const tabs = ["Drones", "Accessories", "Services", "Combos"];
+      let okCount = 0;
+      const nextData = JSON.parse(JSON.stringify(FALLBACK_DATA));
+      const errors = [];
+
+      await Promise.all(tabs.map(async (t) => {
+        try {
+          const rows = await fetchTab(t, cfg, bustCache);
+          if (rows && rows.length) {
+            nextData[t] = rows;
+            okCount++;
+          }
+        } catch (err) {
+          errors.push(`${t}: ${err.message}`);
+        }
+      }));
+
+      state.data = nextData;
+      if (okCount === 4) {
+        state.syncMode = "live";
+        state.syncMsg = `Đã đồng bộ trực tiếp cả 4 tab từ Google Sheets (${new Date().toLocaleTimeString("vi-VN")})`;
+        dot.className = "sync-dot live";
+        txt.textContent = "Live từ Google Sheets";
+      } else if (okCount > 0) {
+        state.syncMode = "partial";
+        state.syncMsg = `Đồng bộ được ${okCount}/4 tab (các tab lỗi dùng dữ liệu mẫu). Chi tiết: ${errors.join(" | ")}`;
+        dot.className = "sync-dot";
+        txt.textContent = `Live ${okCount}/4 tab`;
+      } else {
+        state.syncMode = "sample";
+        state.syncMsg = "Chưa đọc được Google Sheets (có thể file còn chế độ riêng tư). Đang hiển thị dữ liệu mẫu để khách vẫn xem được.";
+        dot.className = "sync-dot";
+        txt.textContent = "Dữ liệu mẫu (Sheet riêng tư)";
+      }
+
+      // Dọn lại các mục đã chọn nếu SKU bị xóa hoặc bị ẩn
+      if (state.selectedDroneSku) {
+        const d = getDroneBySku(state.selectedDroneSku);
+        if (!d || getStatusInfo(d["Trạng thái"]).hidden) state.selectedDroneSku = null;
+      }
+      renderAll();
+      updateSyncBoxUI();
+    }
+
+    function updateSyncBoxUI() {
+      const box = document.getElementById("syncStatusBox");
+      if (!box) return;
+      box.innerHTML = `Trạng thái hiện tại: <strong>${escapeHtml(state.syncMsg)}</strong>`;
+    }
+
+    /* =====================================================================
+       LOOKUP & COMPATIBILITY LOGIC
+       ===================================================================== */
+    function getDroneBySku(sku) {
+      return state.data.Drones.find(d => d.SKU === sku) || null;
+    }
+    function getAccBySku(sku) {
+      return state.data.Accessories.find(a => a.SKU === sku) || null;
+    }
+    function getSrvByCode(code) {
+      return state.data.Services.find(s => s["Mã DV"] === code) || null;
+    }
+    function getComboByCode(code) {
+      return state.data.Combos.find(c => c["Mã Combo"] === code) || null;
+    }
+
+    function isAccCompatible(acc, drone) {
+      if (!drone) return true;
+      const accTags = parseTags(acc["Nhãn tương thích"]);
+      if (accTags.includes("ALL")) return true;
+      const droneTags = new Set(parseTags(drone["Nhãn tương thích"]));
+      return accTags.some(t => droneTags.has(t));
+    }
+
+    function getWarnings() {
+      const warnings = [];
+      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+
+      // Kiểm tra tương thích VTX giữa Drone / Combo và Kính FPV Analog
+      const checkVtxList = [];
+      if (drone) checkVtxList.push({ label: drone["Tên dòng"], vtx: drone["Hệ thống VTX"] || "" });
+
+      for (const code of state.combos) {
+        const cmb = getComboByCode(code);
+        if (!cmb) continue;
+        const parsed = parseComboItems(cmb["Danh sách SKU kèm theo"]);
+        parsed.forEach(p => {
+          const d = getDroneBySku(p.sku);
+          if (d) checkVtxList.push({ label: d["Tên dòng"], vtx: d["Hệ thống VTX"] || "" });
+        });
+      }
+
+      const selectedGoggles = Object.keys(state.accessories)
+        .filter(sku => state.accessories[sku] > 0)
+        .map(getAccBySku)
+        .filter(a => a && /kính|goggle|vrx/i.test(`${a["Nhóm"]} ${a["Tên sản phẩm"]}`));
+
+      selectedGoggles.forEach(g => {
+        const isAnalogGoggle = /analog/i.test(`${g["Tên sản phẩm"]} ${g["Điện áp / Size"]} ${g["Ghi chú"]}`);
+        if (isAnalogGoggle) {
+          checkVtxList.forEach(d => {
+            if (/dji|o3|o4|vista|hdzero|walksnail/i.test(d.vtx)) {
+              warnings.push({
+                level: "danger",
+                text: `Cảnh báo tương thích VTX: "${d.label}" dùng hệ ${d.vtx} nhưng bạn đang chọn "${g["Tên sản phẩm"]}" (Analog) — không bắt sóng trực tiếp được với nhau.`
+              });
+            }
+          });
+        }
+      });
+
+      // Cảnh báo nếu phụ kiện đang chọn không khớp nhãn tương thích của Drone đang chọn
+      if (drone) {
+        Object.keys(state.accessories).forEach(sku => {
+          if (state.accessories[sku] <= 0) return;
+          const acc = getAccBySku(sku);
+          if (acc && !isAccCompatible(acc, drone)) {
+            warnings.push({
+              level: "warn",
+              text: `Lưu ý điện áp/kích cỡ: "${acc["Tên sản phẩm"]}" (${acc["Điện áp / Size"]}) không khớp nhãn tương thích của "${drone["Tên dòng"]}" (${drone["Điện áp"]} / ${drone["Size khung/Cánh"]}).`
+            });
+          }
+        });
+      }
+
+      // Khử trùng lặp
+      const seen = new Set();
+      return warnings.filter(w => {
+        if (seen.has(w.text)) return false;
+        seen.add(w.text);
+        return true;
+      });
+    }
+
+    function parseComboItems(str) {
+      return String(str || "")
+        .split(",")
+        .map(part => part.trim())
+        .filter(Boolean)
+        .map(part => {
+          const m = part.match(/^([A-Za-z0-9-_]+)\s*\(x(\d+)\)$/i);
+          if (m) return { sku: m[1].trim(), qty: parseInt(m[2], 10) || 1 };
+          return { sku: part, qty: 1 };
+        });
+    }
+
+    function resolveSkuName(sku) {
+      const d = getDroneBySku(sku);
+      if (d) return d["Tên dòng"];
+      const a = getAccBySku(sku);
+      if (a) return a["Tên sản phẩm"];
+      const s = getSrvByCode(sku);
+      if (s) return s["Tên dịch vụ"];
+      return sku;
+    }
+
+    /* =====================================================================
+       TOTALS & CART
+       ===================================================================== */
+    function getCartLines() {
+      const lines = [];
+      let total = 0;
+      let hasVariable = false;
+
+      if (state.selectedDroneSku) {
+        const d = getDroneBySku(state.selectedDroneSku);
+        if (d) {
+          const price = parseVND(d["Giá bán (VND)"]);
+          total += price;
+          lines.push({
+            type: "drone",
+            id: d.SKU,
+            name: d["Tên dòng"],
+            sub: `${d.SKU} • ${d["Phiên bản"]} • ${d["Điện áp"]} / ${d["Size khung/Cánh"]} • ${d["Hệ thống VTX"]}`,
+            qty: 1,
+            unitPrice: price,
+            lineTotal: price,
+            priceNote: ""
+          });
+        }
+      }
+
+      Object.keys(state.accessories).forEach(sku => {
+        const qty = state.accessories[sku];
+        if (!qty || qty <= 0) return;
+        const a = getAccBySku(sku);
+        if (!a) return;
+        const price = parseVND(a["Giá bán (VND)"]);
+        const lt = price * qty;
+        total += lt;
+        lines.push({
+          type: "acc",
+          id: a.SKU,
+          name: a["Tên sản phẩm"],
+          sub: `${a.SKU} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`,
+          qty,
+          unitPrice: price,
+          lineTotal: lt,
+          priceNote: ""
+        });
+      });
+
+      state.services.forEach(code => {
+        const s = getSrvByCode(code);
+        if (!s) return;
+        const price = parseVND(s["Giá tham khảo (VND)"]);
+        const kind = String(s["Kiểu giá"] || "Cố định").trim();
+        const isVar = kind !== "Cố định";
+        if (isVar) hasVariable = true;
+        total += price;
+        lines.push({
+          type: "srv",
+          id: code,
+          name: s["Tên dịch vụ"],
+          sub: `${code} • ${kind} • ${s["Thời gian xử lý"] || ""}`.replace(/ • $/, ""),
+          qty: 1,
+          unitPrice: price,
+          lineTotal: price,
+          priceNote: isVar ? `(${kind.toLowerCase()})` : ""
+        });
+      });
+
+      state.combos.forEach(code => {
+        const c = getComboByCode(code);
+        if (!c) return;
+        const price = parseVND(c["Giá combo (VND)"]);
+        total += price;
+        lines.push({
+          type: "combo",
+          id: code,
+          name: c["Tên gói"],
+          sub: `${code} • ${c["Điện áp / Size"]}`,
+          qty: 1,
+          unitPrice: price,
+          lineTotal: price,
+          priceNote: ""
+        });
+      });
+
+      const count = lines.reduce((sum, l) => sum + l.qty, 0);
+      return { lines, total, count, hasVariable };
+    }
+
+    function buildZaloMessage() {
+      const { lines, total, hasVariable } = getCartLines();
+      const cfg = getActiveConfig();
+      const custName = (document.getElementById("custName")?.value || "").trim();
+      const custPhone = (document.getElementById("custPhone")?.value || "").trim();
+      const custNote = (document.getElementById("custNote")?.value || "").trim();
+      const nowStr = new Date().toLocaleString("vi-VN", {
+        hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric"
+      });
+
+      const out = [];
+      out.push(`🚁 YÊU CẦU BÁO GIÁ - ${cfg.shopName.toUpperCase()}`);
+      out.push(`Thời gian: ${nowStr}`);
+      if (custName || custPhone) {
+        out.push(`Khách hàng: ${[custName, custPhone].filter(Boolean).join(" - ")}`);
+      }
+      out.push("----------------------------");
+
+      const groups = [
+        { key: "combo", label: "📦 GÓI COMBO" },
+        { key: "drone", label: "🛸 DRONE CHÍNH" },
+        { key: "acc", label: "🔋 PHỤ KIỆN THÊM" },
+        { key: "srv", label: "🛠️ DỊCH VỤ" }
+      ];
+      groups.forEach(g => {
+        const items = lines.filter(l => l.type === g.key);
+        if (!items.length) return;
+        out.push(`${g.label}:`);
+        items.forEach(l => {
+          const qtyTxt = l.qty > 1 ? ` x${l.qty}` : "";
+          const noteTxt = l.priceNote ? ` ${l.priceNote}` : "";
+          out.push(`• ${l.name} [${l.id}]${qtyTxt}: ${fmtVND(l.lineTotal)}${noteTxt}`);
+        });
+      });
+
+      out.push("----------------------------");
+      out.push(`TẠM TÍNH: ${hasVariable ? "~ " : ""}${fmtVND(total)}${hasVariable ? " (chưa gồm chênh lệch dịch vụ báo giá sau/từ mức)" : ""}`);
+
+      const warnings = getWarnings();
+      if (warnings.length) {
+        out.push("");
+        out.push("⚠️ LƯU Ý KỸ THUẬT:");
+        warnings.forEach(w => out.push(`- ${w.text}`));
+      }
+
+      if (custNote) {
+        out.push("");
+        out.push(`Ghi chú thêm: ${custNote}`);
+      }
+      out.push("");
+      out.push("Nhờ shop kiểm tra tồn kho & chốt đơn giúp mình nhé!");
+      return out.join("\n");
+    }
+
+    /* =====================================================================
+       RENDERING
+       ===================================================================== */
+    function renderCounts() {
+      ["Drones", "Accessories", "Services", "Combos"].forEach(tab => {
+        const visible = state.data[tab].filter(r => !getStatusInfo(r["Trạng thái"]).hidden).length;
+        const el = document.getElementById(`cnt-${tab}`);
+        if (el) el.textContent = visible;
+      });
+    }
+
+    function renderBanner() {
+      const area = document.getElementById("bannerArea");
+      const parts = [];
+      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+      if (drone) {
+        parts.push(`
+          <div class="active-banner">
+            <div class="meta">
+              <div class="kicker">Đang chọn cấu hình theo máy</div>
+              <div class="name">${escapeHtml(drone["Tên dòng"])}</div>
+              <div class="tags">${escapeHtml(drone["Điện áp"])} • ${escapeHtml(drone["Size khung/Cánh"])} • ${escapeHtml(drone["Chuẩn RX"])} • VTX: ${escapeHtml(drone["Hệ thống VTX"])}</div>
+            </div>
+            <button class="clear-btn" id="clearDroneBtn" type="button">Bỏ chọn</button>
+          </div>
+        `);
+      }
+      const warns = getWarnings();
+      warns.forEach(w => {
+        parts.push(`
+          <div class="warn-banner ${w.level === "danger" ? "danger" : ""}">
+            <span>${w.level === "danger" ? "⛔" : "⚠️"}</span>
+            <span>${escapeHtml(w.text)}</span>
+          </div>
+        `);
+      });
+      area.innerHTML = parts.join("");
+      const clearBtn = document.getElementById("clearDroneBtn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          state.selectedDroneSku = null;
+          renderAll();
+        });
+      }
+    }
+
+    function getCategoryOptions(tab) {
+      const rows = state.data[tab].filter(r => !getStatusInfo(r["Trạng thái"]).hidden);
+      let key = "";
+      if (tab === "Drones") key = "Phân khúc";
+      if (tab === "Accessories") key = "Nhóm";
+      if (tab === "Services") key = "Nhóm dịch vụ";
+      if (!key) return [];
+      const set = new Set(["Tất cả"]);
+      rows.forEach(r => { if (r[key]) set.add(r[key]); });
+      return Array.from(set);
+    }
+
+    function renderControls() {
+      const area = document.getElementById("controlsArea");
+      const cats = getCategoryOptions(state.activeTab);
+      if (!cats.includes(state.category)) state.category = "Tất cả";
+      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+
+      let html = `
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="search" value="${escapeHtml(state.search)}" placeholder="Tìm theo tên, SKU, điện áp (1S, 6S), kích cỡ..." />
+        </div>
+      `;
+
+      if (cats.length > 1) {
+        html += `<div class="chips-row">${cats.map(c =>
+          `<button class="chip ${c === state.category ? "active" : ""}" data-cat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`
+        ).join("")}</div>`;
+      }
+
+      if (state.activeTab === "Accessories" && drone) {
+        html += `
+          <div class="compat-toggle">
+            <div>Lọc phụ kiện tương thích với <strong>${escapeHtml(drone["Tên dòng"])}</strong> (${escapeHtml(drone["Điện áp"])} / ${escapeHtml(drone["Size khung/Cánh"])})</div>
+            <label class="switch" aria-label="Bật tắt lọc tương thích">
+              <input id="compatSwitch" type="checkbox" ${state.onlyCompatible ? "checked" : ""} />
+              <span class="slider"></span>
+            </label>
+          </div>
+        `;
+      }
+
+      area.innerHTML = html;
+
+      const sInput = document.getElementById("searchInput");
+      sInput.addEventListener("input", e => {
+        state.search = e.target.value;
+        renderCards();
+      });
+
+      area.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderControls();
+          renderCards();
+        });
+      });
+
+      const sw = document.getElementById("compatSwitch");
+      if (sw) {
+        sw.addEventListener("change", e => {
+          state.onlyCompatible = e.target.checked;
+          renderCards();
+        });
+      }
+    }
+
+    function matchesSearch(obj, q) {
+      if (!q) return true;
+      const needle = q.trim().toLowerCase();
+      return Object.values(obj).some(v => String(v || "").toLowerCase().includes(needle));
+    }
+
+    function renderMediaHtml(url, alt) {
+      const img = safeUrl(url);
+      if (!img) return "";
+      return `<div class="card-media"><img src="${escapeHtml(img)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const titleEl = document.getElementById("sectionTitle");
+      const countEl = document.getElementById("sectionCount");
+      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+
+      const titles = {
+        Drones: "1. Chọn dòng Drone",
+        Accessories: "2. Phụ kiện & linh kiện kèm theo",
+        Services: "3. Dịch vụ build, sửa chữa, tune & in 3D",
+        Combos: "Gói Combo gợi ý tiết kiệm"
+      };
+      titleEl.textContent = titles[state.activeTab];
+
+      let rows = state.data[state.activeTab].filter(r => !getStatusInfo(r["Trạng thái"]).hidden);
+      if (state.category !== "Tất cả") {
+        const key = state.activeTab === "Drones" ? "Phân khúc" : state.activeTab === "Accessories" ? "Nhóm" : "Nhóm dịch vụ";
+        rows = rows.filter(r => r[key] === state.category);
+      }
+      if (state.activeTab === "Accessories" && drone && state.onlyCompatible) {
+        rows = rows.filter(r => isAccCompatible(r, drone));
+      }
+      rows = rows.filter(r => matchesSearch(r, state.search));
+
+      countEl.textContent = `${rows.length} mục`;
+
+      if (!rows.length) {
+        const resetHint = (state.activeTab === "Accessories" && drone && state.onlyCompatible)
+          ? `<button class="act-btn" id="showAllAccBtn" type="button">Hiện toàn bộ phụ kiện</button>`
+          : "";
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.${resetHint ? "<br/>" + resetHint : ""}</div>`;
+        const b = document.getElementById("showAllAccBtn");
+        if (b) b.addEventListener("click", () => { state.onlyCompatible = false; renderControls(); renderCards(); });
+        return;
+      }
+
+      if (state.activeTab === "Drones") {
+        grid.innerHTML = rows.map(d => {
+          const st = getStatusInfo(d["Trạng thái"]);
+          const isSel = state.selectedDroneSku === d.SKU;
+          const vUrl = safeVideoUrl(d["Link video test"]);
+          return `
+            <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
+              ${renderMediaHtml(d["Link ảnh"], d["Tên dòng"])}
+              <div class="card-top">
+                <div>
+                  <h3 class="card-title">${escapeHtml(d["Tên dòng"])}</h3>
+                  <div class="card-sku">${escapeHtml(d.SKU)} • ${escapeHtml(d["Phân khúc"])}</div>
+                </div>
+                <span class="badge ${st.cls}">${escapeHtml(st.label)}</span>
+              </div>
+              <div class="spec-pills">
+                <span class="badge info">${escapeHtml(d["Điện áp"])}</span>
+                <span class="badge neutral">${escapeHtml(d["Size khung/Cánh"])}</span>
+                <span class="badge neutral">${escapeHtml(d["Phiên bản"])}</span>
+                <span class="badge neutral">${escapeHtml(d["Chuẩn RX"])}</span>
+                <span class="badge ${/dji|hd|o3/i.test(d["Hệ thống VTX"]) ? "order" : "neutral"}">VTX: ${escapeHtml(d["Hệ thống VTX"])}</span>
+              </div>
+              <p class="card-note">${escapeHtml(d["Ghi chú ngắn"])}</p>
+              ${vUrl ? `<div class="card-links"><a class="card-link" href="${escapeHtml(vUrl)}" target="_blank" rel="noopener noreferrer">▶ Xem video bay test</a></div>` : ""}
+              <div class="card-foot">
+                <div class="price-box">
+                  <div class="price-main">${fmtVND(parseVND(d["Giá bán (VND)"]))}</div>
+                </div>
+                <button class="act-btn ${isSel ? "selected" : "primary"}" data-pick-drone="${escapeHtml(d.SKU)}" type="button" ${st.blocked ? "disabled" : ""}>
+                  ${st.blocked ? "Hết hàng" : (isSel ? "✓ Đã chọn" : "Chọn máy")}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-pick-drone]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const sku = btn.dataset.pickDrone;
+            if (state.selectedDroneSku === sku) {
+              state.selectedDroneSku = null;
+              showToast("Đã bỏ chọn drone");
+            } else {
+              state.selectedDroneSku = sku;
+              state.onlyCompatible = true;
+              const d = getDroneBySku(sku);
+              showToast(`Đã chọn ${d["Tên dòng"]} — đã bật lọc phụ kiện khớp!`);
+            }
+            renderAll();
+          });
+        });
+      }
+
+      if (state.activeTab === "Accessories") {
+        grid.innerHTML = rows.map(a => {
+          const st = getStatusInfo(a["Trạng thái"]);
+          const qty = state.accessories[a.SKU] || 0;
+          const compat = isAccCompatible(a, drone);
+          return `
+            <article class="card ${qty > 0 ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
+              ${renderMediaHtml(a["Link ảnh"], a["Tên sản phẩm"])}
+              <div class="card-top">
+                <div>
+                  <h3 class="card-title">${escapeHtml(a["Tên sản phẩm"])}</h3>
+                  <div class="card-sku">${escapeHtml(a.SKU)} • ${escapeHtml(a["Nhóm"])}</div>
+                </div>
+                <span class="badge ${st.cls}">${escapeHtml(st.label)}</span>
+              </div>
+              <div class="spec-pills">
+                <span class="badge info">${escapeHtml(a["Điện áp / Size"])}</span>
+                ${drone ? (compat
+                  ? `<span class="badge ok">Khớp ${escapeHtml(drone["Điện áp"])}</span>`
+                  : `<span class="badge order">Khác cấu hình</span>`) : ""}
+              </div>
+              <p class="card-note">${escapeHtml(a["Ghi chú"])}</p>
+              <div class="card-foot">
+                <div class="price-box">
+                  <div class="price-main">${fmtVND(parseVND(a["Giá bán (VND)"]))}</div>
+                </div>
+                ${qty > 0 ? `
+                  <div class="qty-ctrl">
+                    <button type="button" data-acc-dec="${escapeHtml(a.SKU)}" aria-label="Giảm số lượng">−</button>
+                    <span>${qty}</span>
+                    <button type="button" data-acc-inc="${escapeHtml(a.SKU)}" aria-label="Tăng số lượng">+</button>
+                  </div>
+                ` : `
+                  <button class="act-btn primary" data-acc-inc="${escapeHtml(a.SKU)}" type="button" ${st.blocked ? "disabled" : ""}>
+                    ${st.blocked ? "Hết hàng" : "+ Thêm"}
+                  </button>
+                `}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-acc-inc]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const sku = btn.dataset.accInc;
+            state.accessories[sku] = (state.accessories[sku] || 0) + 1;
+            renderAll();
+          });
+        });
+        grid.querySelectorAll("[data-acc-dec]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const sku = btn.dataset.accDec;
+            const next = (state.accessories[sku] || 0) - 1;
+            if (next <= 0) delete state.accessories[sku];
+            else state.accessories[sku] = next;
+            renderAll();
+          });
+        });
+      }
+
+      if (state.activeTab === "Services") {
+        grid.innerHTML = rows.map(s => {
+          const code = s["Mã DV"];
+          const st = getStatusInfo(s["Trạng thái"]);
+          const isSel = state.services.has(code);
+          const kind = String(s["Kiểu giá"] || "Cố định").trim();
+          const prefix = kind === "Từ mức" ? "Từ " : (kind === "Báo sau kiểm tra" ? "Tham khảo " : "");
+          return `
+            <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
+              <div class="card-top">
+                <div>
+                  <h3 class="card-title">${escapeHtml(s["Tên dịch vụ"])}</h3>
+                  <div class="card-sku">${escapeHtml(code)} • ${escapeHtml(s["Nhóm dịch vụ"])}</div>
+                </div>
+                <span class="badge ${st.cls}">${escapeHtml(st.label)}</span>
+              </div>
+              <div class="spec-pills">
+                <span class="badge info">${escapeHtml(s["Áp dụng cho / Điện áp - Size"])}</span>
+                <span class="badge ${kind === "Cố định" ? "neutral" : "order"}">${escapeHtml(kind)}</span>
+                ${s["Thời gian xử lý"] ? `<span class="badge neutral">⏱ ${escapeHtml(s["Thời gian xử lý"])}</span>` : ""}
+              </div>
+              <p class="card-note">${escapeHtml(s["Mô tả phạm vi"])}</p>
+              <div class="card-foot">
+                <div class="price-box">
+                  <div class="price-sub">${escapeHtml(prefix)}</div>
+                  <div class="price-main">${fmtVND(parseVND(s["Giá tham khảo (VND)"]))}</div>
+                </div>
+                <button class="act-btn ${isSel ? "selected" : "primary"}" data-pick-srv="${escapeHtml(code)}" type="button" ${st.blocked ? "disabled" : ""}>
+                  ${st.blocked ? "Tạm ngưng" : (isSel ? "✓ Đã tick" : "+ Chọn DV")}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-pick-srv]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const code = btn.dataset.pickSrv;
+            if (state.services.has(code)) state.services.delete(code);
+            else state.services.add(code);
+            renderAll();
+          });
+        });
+      }
+
+      if (state.activeTab === "Combos") {
+        grid.innerHTML = rows.map(c => {
+          const code = c["Mã Combo"];
+          const st = getStatusInfo(c["Trạng thái"]);
+          const isSel = state.combos.has(code);
+          const orig = parseVND(c["Giá gốc (VND)"]);
+          const price = parseVND(c["Giá combo (VND)"]);
+          const save = Math.max(0, orig - price);
+          const pctText = c["% Giảm"] || (orig > 0 ? ((save / orig) * 100).toFixed(1).replace(".", ",") + "%" : "");
+          const items = parseComboItems(c["Danh sách SKU kèm theo"]);
+          return `
+            <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
+              <div class="card-top">
+                <div>
+                  <h3 class="card-title">${escapeHtml(c["Tên gói"])}</h3>
+                  <div class="card-sku">${escapeHtml(code)} • ${escapeHtml(c["Điện áp / Size"])}</div>
+                </div>
+                <span class="badge ${st.cls}">${escapeHtml(st.label)}</span>
+              </div>
+              <p class="card-note">${escapeHtml(c["Mô tả ngắn"])}</p>
+              <div class="combo-items">
+                <strong>Gồm có (${items.length} mục):</strong>
+                <ul>
+                  ${items.map(it => `<li>${escapeHtml(resolveSkuName(it.sku))}${it.qty > 1 ? ` <strong>(x${it.qty})</strong>` : ""}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="card-foot">
+                <div class="price-box">
+                  ${orig > price ? `<div><span class="price-strike">${fmtVND(orig)}</span><span class="price-save">-${fmtVND(save)} (${escapeHtml(pctText)})</span></div>` : ""}
+                  <div class="price-main">${fmtVND(price)}</div>
+                </div>
+                <button class="act-btn ${isSel ? "selected" : "primary"}" data-pick-cmb="${escapeHtml(code)}" type="button" ${st.blocked ? "disabled" : ""}>
+                  ${st.blocked ? "Tạm ngưng" : (isSel ? "✓ Đã chọn" : "Chọn combo")}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-pick-cmb]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const code = btn.dataset.pickCmb;
+            if (state.combos.has(code)) state.combos.delete(code);
+            else state.combos.add(code);
+            renderAll();
+          });
+        });
+      }
+    }
+
+    function renderBottomBar() {
+      const { total, count, hasVariable } = getCartLines();
+      document.getElementById("selCountText").textContent = count > 0
+        ? `Đã chọn ${count} món${hasVariable ? " • gồm DV báo giá sau/từ mức" : ""}`
+        : "Chưa chọn món nào";
+      document.getElementById("totalPriceText").textContent = `${hasVariable ? "~ " : ""}${fmtVND(total)}`;
+      document.getElementById("openQuoteBtn").disabled = count === 0;
+    }
+
+    function renderAll() {
+      renderCounts();
+      renderBanner();
+      renderControls();
+      renderCards();
+      renderBottomBar();
+    }
+
+    /* =====================================================================
+       QUOTE MODAL & CLIPBOARD (có fallback an toàn cho WebView Zalo/FB)
+       ===================================================================== */
+    function renderQuoteModal() {
+      const { lines, total, hasVariable } = getCartLines();
+      const warnings = getWarnings();
+      document.getElementById("quoteWarnings").innerHTML = warnings.map(w => `
+        <div class="warn-banner ${w.level === "danger" ? "danger" : ""}" style="margin-top:0;">
+          <span>${w.level === "danger" ? "⛔" : "⚠️"}</span>
+          <span>${escapeHtml(w.text)}</span>
+        </div>
+      `).join("");
+
+      const listEl = document.getElementById("quoteSummaryList");
+      if (!lines.length) {
+        listEl.innerHTML = `<div class="empty">Chưa có món nào trong báo giá.</div>`;
+      } else {
+        listEl.innerHTML = lines.map(l => `
+          <div class="summary-item">
+            <div class="left">
+              <div class="title">${escapeHtml(l.name)}${l.qty > 1 ? ` × ${l.qty}` : ""}</div>
+              <div class="sub">${escapeHtml(l.sub)}</div>
+            </div>
+            <div class="right">
+              <span>${fmtVND(l.lineTotal)}</span>
+              ${l.priceNote ? `<span style="font-size:10.5px;color:#fcd34d;font-weight:600;">${escapeHtml(l.priceNote)}</span>` : ""}
+              <button class="rm-btn" type="button" data-rm-type="${l.type}" data-rm-id="${escapeHtml(l.id)}">Bỏ</button>
+            </div>
+          </div>
+        `).join("") + `
+          <div class="summary-item" style="border-color:rgba(34,211,238,0.45);background:rgba(34,211,238,0.08);">
+            <div class="left"><div class="title">Tổng tạm tính</div></div>
+            <div class="right" style="color:var(--cyan);font-size:15px;">${hasVariable ? "~ " : ""}${fmtVND(total)}</div>
+          </div>
+        `;
+
+        listEl.querySelectorAll("[data-rm-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const { rmType, rmId } = btn.dataset;
+            if (rmType === "drone") state.selectedDroneSku = null;
+            if (rmType === "acc") delete state.accessories[rmId];
+            if (rmType === "srv") state.services.delete(rmId);
+            if (rmType === "combo") state.combos.delete(rmId);
+            renderAll();
+            renderQuoteModal();
+          });
+        });
+      }
+
+      document.getElementById("quotePreview").value = buildZaloMessage();
+
+      // Hiển thị nút Mở Zalo nếu chủ shop đã cấu hình SĐT
+      const cfg = getActiveConfig();
+      const zaloBtn = document.getElementById("openZaloLink");
+      const cleanPhone = cfg.zaloPhone.replace(/[^\d]/g, "");
+      if (cleanPhone.length >= 9) {
+        zaloBtn.href = `https://zalo.me/${cleanPhone}`;
+        zaloBtn.style.display = "inline-flex";
+      } else {
+        zaloBtn.style.display = "none";
+      }
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      // Fallback cho trình duyệt trong app Zalo / Facebook / HTTP / file://
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    /* =====================================================================
+       EVENT BINDINGS
+       ===================================================================== */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeTab = btn.dataset.tab;
+        state.category = "Tất cả";
+        state.search = "";
+        renderBanner();
+        renderControls();
+        renderCards();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const quoteModal = document.getElementById("quoteModal");
+    document.getElementById("openQuoteBtn").addEventListener("click", () => {
+      renderQuoteModal();
+      quoteModal.classList.add("open");
+    });
+    document.getElementById("closeQuoteBtn").addEventListener("click", () => quoteModal.classList.remove("open"));
+    quoteModal.addEventListener("click", e => { if (e.target === quoteModal) quoteModal.classList.remove("open"); });
+
+    ["custName", "custPhone", "custNote"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("quotePreview").value = buildZaloMessage();
+      });
+    });
+
+    document.getElementById("copyQuoteBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("quotePreview").value;
+      const ok = await copyTextSafe(msg);
+      if (ok) {
+        showToast("Đã copy báo giá! Hãy dán vào khung chat Zalo shop.");
+      } else {
+        const preview = document.getElementById("quotePreview");
+        preview.focus();
+        preview.select();
+        showToast("Trình duyệt chặn copy tự động — bạn hãy bấm giữ rồi chọn Sao chép nhé.");
+      }
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      state.selectedDroneSku = null;
+      state.accessories = {};
+      state.services.clear();
+      state.combos.clear();
+      renderAll();
+      quoteModal.classList.remove("open");
+      showToast("Đã xóa toàn bộ lựa chọn.");
+    });
+
+    const settingsModal = document.getElementById("settingsModal");
+    function openSettings() {
+      const cfg = getActiveConfig();
+      document.getElementById("cfgZalo").value = cfg.zaloPhone;
+      document.getElementById("cfgSheetId").value = cfg.googleSheetId;
+      document.getElementById("cfgCsvDrones").value = cfg.csvUrls.Drones;
+      document.getElementById("cfgCsvAccessories").value = cfg.csvUrls.Accessories;
+      document.getElementById("cfgCsvServices").value = cfg.csvUrls.Services;
+      document.getElementById("cfgCsvCombos").value = cfg.csvUrls.Combos;
+      updateSyncBoxUI();
+      settingsModal.classList.add("open");
+    }
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+    settingsModal.addEventListener("click", e => { if (e.target === settingsModal) settingsModal.classList.remove("open"); });
+
+    document.getElementById("saveReloadBtn").addEventListener("click", async () => {
+      const next = {
+        zaloPhone: document.getElementById("cfgZalo").value.trim(),
+        googleSheetId: extractSheetId(document.getElementById("cfgSheetId").value),
+        csvUrls: {
+          Drones: document.getElementById("cfgCsvDrones").value.trim(),
+          Accessories: document.getElementById("cfgCsvAccessories").value.trim(),
+          Services: document.getElementById("cfgCsvServices").value.trim(),
+          Combos: document.getElementById("cfgCsvCombos").value.trim()
+        }
+      };
+      try { localStorage.setItem(LS_KEY, JSON.stringify(next)); } catch (_) {}
+      settingsModal.classList.remove("open");
+      showToast("Đang tải dữ liệu mới từ Google Sheets...");
+      await loadAllData(true);
+      showToast(state.syncMode === "live" ? "Đã đồng bộ Live từ Google Sheets!" : "Chưa đọc được Sheets — đang giữ dữ liệu mẫu.");
+    });
+
+    document.getElementById("resetSettingsBtn").addEventListener("click", async () => {
+      try { localStorage.removeItem(LS_KEY); } catch (_) {}
+      settingsModal.classList.remove("open");
+      await loadAllData(true);
+      showToast("Đã khôi phục cấu hình mặc định.");
+    });
+
+    // Khởi chạy
+    renderAll();
+    loadAllData(false);
+  </script>
+</body>
+</html>
