@@ -914,14 +914,6 @@
  </div>
  </div>
  </div>
- <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="Cấu hình dữ liệu">
- <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
- <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
- <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
- <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
- </svg>
- <span>Dữ liệu</span>
- </button>
  </div>
  </header>
 
@@ -1022,54 +1014,6 @@
  </div>
  </div>
 
- <!-- DATA SETTINGS MODAL -->
- <div class="backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
- <div class="sheet">
- <div class="sheet-head">
- <h3 id="settingsModalTitle">Nguồn dữ liệu Google Sheets</h3>
- <button class="close-btn" id="closeSettingsBtn" type="button" aria-label="Đóng">×</button>
- </div>
- <div class="sheet-body">
- <div class="hint-box" id="syncStatusBox">
- Trạng thái hiện tại: <strong>Đang kiểm tra...</strong>
- </div>
- <div class="hint-box">
- <strong>Mẹo cho chủ shop:</strong><br/>
- 1. Chỉ cần mở file Google Sheets danh mục 4 tab → bấm <strong>Chia sẻ</strong> → đổi sang <strong>Bất kỳ ai có đường liên kết</strong> (quyền <strong>Người xem</strong>). Web sẽ tự động tải trực tiếp cả 4 tab mới nhất.<br/>
- 2. Các ô nhập link CSV bên dưới chỉ lưu tạm trên trình duyệt máy này; nếu muốn đổi cố định cho mọi khách, hãy sửa trực tiếp phần <code>SHOP_CONFIG</code> ở đầu file <code>index.html</code>.
- </div>
- <div class="field">
- <label for="cfgZalo">Số điện thoại Zalo shop (tùy chọn)</label>
- <input id="cfgZalo" type="tel" placeholder="Ví dụ: 0901234567" />
- </div>
- <div class="field">
- <label for="cfgSheetId">Mã Google Sheet (tự động đọc 4 tab)</label>
- <input id="cfgSheetId" type="text" placeholder="Để trống hoặc dán ID / URL Google Sheets" />
- </div>
- <div class="field">
- <label for="cfgCsvDrones">Link CSV tab Drones (tùy chọn, ưu tiên hơn Sheet ID)</label>
- <input id="cfgCsvDrones" type="url" placeholder="https://docs.google.com/...output=csv" />
- </div>
- <div class="field">
- <label for="cfgCsvAccessories">Link CSV tab Accessories</label>
- <input id="cfgCsvAccessories" type="url" placeholder="https://docs.google.com/...output=csv" />
- </div>
- <div class="field">
- <label for="cfgCsvServices">Link CSV tab Services</label>
- <input id="cfgCsvServices" type="url" placeholder="https://docs.google.com/...output=csv" />
- </div>
- <div class="field">
- <label for="cfgCsvCombos">Link CSV tab Combos</label>
- <input id="cfgCsvCombos" type="url" placeholder="https://docs.google.com/...output=csv" />
- </div>
- </div>
- <div class="sheet-foot">
- <button class="sheet-btn" id="resetSettingsBtn" type="button" style="flex:0 0 auto;min-width:110px;">Mặc định</button>
- <button class="sheet-btn primary" id="saveReloadBtn" type="button">Lưu & Tải lại</button>
- </div>
- </div>
- </div>
-
  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
  <script>
@@ -1135,7 +1079,6 @@
  ]
  };
 
- const LS_KEY = "fpv_shop_config_override_v1";
 
  /* =====================================================================
  STATE
@@ -1279,19 +1222,15 @@
  }
 
  function getActiveConfig() {
- let saved = {};
- try {
- saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
- } catch (_) {}
  return {
  shopName: SHOP_CONFIG.shopName,
- zaloPhone: (saved.zaloPhone !== undefined ? saved.zaloPhone : SHOP_CONFIG.zaloPhone) || "",
- googleSheetId: extractSheetId(saved.googleSheetId !== undefined ? saved.googleSheetId : SHOP_CONFIG.googleSheetId),
+ zaloPhone: SHOP_CONFIG.zaloPhone || "",
+ googleSheetId: extractSheetId(SHOP_CONFIG.googleSheetId),
  csvUrls: {
- Drones: (saved.csvUrls && saved.csvUrls.Drones) || SHOP_CONFIG.csvUrls.Drones || "",
- Accessories: (saved.csvUrls && saved.csvUrls.Accessories) || SHOP_CONFIG.csvUrls.Accessories || "",
- Services: (saved.csvUrls && saved.csvUrls.Services) || SHOP_CONFIG.csvUrls.Services || "",
- Combos: (saved.csvUrls && saved.csvUrls.Combos) || SHOP_CONFIG.csvUrls.Combos || ""
+ Drones: SHOP_CONFIG.csvUrls.Drones || "",
+ Accessories: SHOP_CONFIG.csvUrls.Accessories || "",
+ Services: SHOP_CONFIG.csvUrls.Services || "",
+ Combos: SHOP_CONFIG.csvUrls.Combos || ""
  }
  };
  }
@@ -1386,13 +1325,6 @@
  if (!d || getStatusInfo(d["Trạng thái"]).hidden) state.selectedDroneSku = null;
  }
  renderAll();
- updateSyncBoxUI();
- }
-
- function updateSyncBoxUI() {
- const box = document.getElementById("syncStatusBox");
- if (!box) return;
- box.innerHTML = `Trạng thái hiện tại: <strong>${escapeHtml(state.syncMsg)}</strong>`;
  }
 
  /* =====================================================================
@@ -2172,47 +2104,6 @@
  renderAll();
  quoteModal.classList.remove("open");
  showToast("Đã xóa toàn bộ lựa chọn.");
- });
-
- const settingsModal = document.getElementById("settingsModal");
- function openSettings() {
- const cfg = getActiveConfig();
- document.getElementById("cfgZalo").value = cfg.zaloPhone;
- document.getElementById("cfgSheetId").value = cfg.googleSheetId;
- document.getElementById("cfgCsvDrones").value = cfg.csvUrls.Drones;
- document.getElementById("cfgCsvAccessories").value = cfg.csvUrls.Accessories;
- document.getElementById("cfgCsvServices").value = cfg.csvUrls.Services;
- document.getElementById("cfgCsvCombos").value = cfg.csvUrls.Combos;
- updateSyncBoxUI();
- settingsModal.classList.add("open");
- }
- document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
- document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
- settingsModal.addEventListener("click", e => { if (e.target === settingsModal) settingsModal.classList.remove("open"); });
-
- document.getElementById("saveReloadBtn").addEventListener("click", async () => {
- const next = {
- zaloPhone: document.getElementById("cfgZalo").value.trim(),
- googleSheetId: extractSheetId(document.getElementById("cfgSheetId").value),
- csvUrls: {
- Drones: document.getElementById("cfgCsvDrones").value.trim(),
- Accessories: document.getElementById("cfgCsvAccessories").value.trim(),
- Services: document.getElementById("cfgCsvServices").value.trim(),
- Combos: document.getElementById("cfgCsvCombos").value.trim()
- }
- };
- try { localStorage.setItem(LS_KEY, JSON.stringify(next)); } catch (_) {}
- settingsModal.classList.remove("open");
- showToast("Đang tải dữ liệu mới từ Google Sheets...");
- await loadAllData(true);
- showToast(state.syncMode === "live" ? "Đã đồng bộ Live từ Google Sheets!" : "Chưa đọc được Sheets — đang giữ dữ liệu mẫu.");
- });
-
- document.getElementById("resetSettingsBtn").addEventListener("click", async () => {
- try { localStorage.removeItem(LS_KEY); } catch (_) {}
- settingsModal.classList.remove("open");
- await loadAllData(true);
- showToast("Đã khôi phục cấu hình mặc định.");
  });
 
  // Khởi chạy
