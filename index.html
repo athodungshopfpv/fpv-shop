@@ -33,7 +33,17 @@
   "url": "https://lkiet1773-cell.github.io/fpv-shop/",
   "description": "A THỢ ĐỤNG FPV SHOP — chuyên lắp ráp, build custom, sửa chữa mạch FC/ESC, cài đặt Betaflight/ELRS, tune PID Blackbox, in 3D phụ kiện và cung cấp các dòng drone FPV (Tiny Whoop, Toothpick, Cinewhoop, Freestyle) cùng phụ kiện tương thích.",
   "logo": "https://lkiet1773-cell.github.io/fpv-shop/images/logo.png",
-  "image": "https://lkiet1773-cell.github.io/fpv-shop/images/logo.png"
+  "image": "https://lkiet1773-cell.github.io/fpv-shop/images/logo.png",
+  "telephone": "+84967922047",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+84967922047",
+    "contactType": "customer service",
+    "areaServed": "VN",
+    "availableLanguage": [
+      "Vietnamese"
+    ]
+  }
 }
   </script>
   <style>
@@ -763,14 +773,31 @@
       color: var(--text-muted);
     }
 
-    /* Cards Grid */
+    /* Cards Grid — giữ khung ảnh 1:1 đúng chuẩn 554x554 trên laptop/desktop */
     .cards {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 16px;
+      max-width: 584px;
+      margin: 0 auto;
     }
-    @media (min-width: 640px) {
-      .cards { grid-template-columns: repeat(2, 1fr); }
+    .section-head {
+      max-width: 584px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (min-width: 1720px) {
+      .container, .topbar-inner, .tabs, .bottom-inner, .site-footer {
+        max-width: 1212px;
+      }
+      .cards {
+        grid-template-columns: repeat(2, 584px);
+        justify-content: center;
+        max-width: none;
+      }
+      .section-head {
+        max-width: none;
+      }
     }
 
     .card {
@@ -778,7 +805,7 @@
       border: 1px solid var(--border);
       border-top: 2px solid rgba(240, 249, 255, 0.22);
       border-radius: var(--radius);
-      padding: 13px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -805,8 +832,12 @@
     .card.disabled { opacity: 0.6; }
     .card-media {
       width: 100%;
-      height: 152px;
-      border-radius: 10px;
+      max-width: 554px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      max-height: 554px;
+      margin: 0 auto;
+      border-radius: 12px;
       overflow: hidden;
       background: #071412;
       border: 1px solid var(--border);
@@ -1262,11 +1293,16 @@
       color: var(--text-dim);
     }
 
-    /* Product Card Media & Multi-photo Gallery */
+    /* Product Card Media & Multi-photo Gallery (1:1 • 554x554px) */
     .card-media {
       position: relative;
       cursor: zoom-in;
-      height: 168px;
+      width: 100%;
+      max-width: 554px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      max-height: 554px;
+      margin: 0 auto;
     }
     .card-media img {
       transition: transform 0.28s ease;
@@ -1401,8 +1437,129 @@
       white-space: nowrap;
     }
 
+    /* Zalo Direct Link Pill */
+    .zalo-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0068ff, #0052cc);
+      border: 1px solid rgba(186, 230, 253, 0.55);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 104, 255, 0.35);
+      transition: transform 0.14s, filter 0.14s;
+    }
+    .zalo-pill-link:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .footer-zalo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #7dd3fc;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-zalo:hover { text-decoration: underline; }
+
+    /* Desktop Left & Right Christmas Side Decorations */
+    .side-deco {
+      position: fixed;
+      top: 136px;
+      bottom: 68px;
+      width: clamp(140px, calc((100vw - 836px) / 2), 340px);
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .side-deco.side-left {
+      left: 0;
+      align-items: flex-start;
+      background: radial-gradient(ellipse at 0% 50%, rgba(16, 185, 129, 0.08), transparent 68%);
+    }
+    .side-deco.side-right {
+      right: 0;
+      align-items: flex-end;
+      background: radial-gradient(ellipse at 100% 50%, rgba(220, 38, 38, 0.08), transparent 68%);
+    }
+    .side-deco .deco-top {
+      width: 100%;
+      max-height: 220px;
+      flex-shrink: 0;
+    }
+    .side-deco .deco-mid {
+      width: 96%;
+      max-height: 210px;
+      margin: 0 auto;
+      flex-shrink: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .side-deco .deco-bottom {
+      width: 100%;
+      max-height: 280px;
+      flex-shrink: 0;
+    }
+    .side-deco svg {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      display: block;
+    }
+    @media (min-width: 1100px) {
+      .side-deco { display: flex; }
+    }
+    @media (min-width: 1720px) {
+      .side-deco {
+        width: clamp(190px, calc((100vw - 1228px) / 2), 350px);
+      }
+    }
+    @media (max-height: 700px) {
+      .side-deco .deco-mid { display: none; }
+    }
+    .deco-sway-a {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: decoSwayA 4.6s ease-in-out infinite;
+    }
+    .deco-sway-b {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: decoSwayB 5.2s ease-in-out infinite;
+    }
+    .deco-float {
+      animation: decoFloat 4.8s ease-in-out infinite;
+    }
+    .deco-twinkle {
+      animation: decoTwinkle 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes decoSwayA {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes decoSwayB {
+      0%, 100% { transform: rotate(3deg); }
+      50% { transform: rotate(-3deg); }
+    }
+    @keyframes decoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes decoTwinkle {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .brand-title, .snow-toggle .flake-icon, .bulb, .xmas-ornament { animation: none; }
+      .brand-title, .snow-toggle .flake-icon, .bulb, .xmas-ornament,
+      .deco-sway-a, .deco-sway-b, .deco-float, .deco-twinkle { animation: none; }
     }
   </style>
 </head>
@@ -1410,6 +1567,352 @@
 
   <!-- FALLING SNOW EFFECT (starts immediately on load) -->
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- DESKTOP CHRISTMAS SIDE DECORATIONS (left & right gutters on wide screens) -->
+  <aside class="side-deco side-left" aria-hidden="true">
+    <div class="deco-top"><svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="lbGlowG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.85"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lbGlowR" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fb7185" stop-opacity="0.85"/><stop offset="100%" stop-color="#dc2626" stop-opacity="0"/></radialGradient>
+    <radialGradient id="baubleRedL" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="40%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+    <radialGradient id="baubleGoldL" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="45%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></radialGradient>
+    <radialGradient id="baubleGrnL" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="50%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/></radialGradient>
+  </defs>
+  <!-- Cascading evergreen pine boughs -->
+  <path d="M-8 6 Q65 18 148 12 Q205 8 242 26" stroke="#052e23" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M-8 6 Q65 18 148 12 Q205 8 242 26" stroke="#065f46" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M-6 4 Q58 26 112 68 Q138 92 162 110" stroke="#042f2e" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M-6 4 Q58 26 112 68" stroke="#047857" stroke-width="12" stroke-linecap="round" stroke-dasharray="9 6" fill="none"/>
+  <!-- Pine needles texture -->
+  <g stroke="#10b981" stroke-width="2.2" stroke-linecap="round" opacity="0.78">
+    <path d="M18 12 L8 30 M28 14 L22 35 M42 15 L38 36 M58 16 L54 38 M76 16 L76 37 M95 16 L98 36 M115 14 L120 33 M135 12 L144 30 M155 11 L168 28 M176 12 L192 26 M196 14 L214 28"/>
+    <path d="M10 24 L2 46 M26 32 L18 54 M44 40 L34 62 M64 50 L54 74 M82 62 L76 86"/>
+  </g>
+  <!-- Frost snow dusting on boughs -->
+  <g fill="#f0f9ff" opacity="0.65">
+    <ellipse cx="42" cy="5" rx="22" ry="4.5"/><ellipse cx="105" cy="4" rx="26" ry="4"/><ellipse cx="166" cy="5" rx="18" ry="3.8"/><ellipse cx="214" cy="14" rx="14" ry="3.5"/>
+    <ellipse cx="32" cy="24" rx="13" ry="3.2" transform="rotate(24 32 24)"/>
+  </g>
+  <!-- Holly leaves & red berries -->
+  <g transform="translate(88,22)">
+    <path d="M0 0 C-14 -12 -28 -4 -22 8 C-14 4 -6 6 0 0Z" fill="#047857" stroke="#6ee7b7" stroke-width="0.9"/>
+    <path d="M0 0 C14 -12 28 -4 22 8 C14 4 6 6 0 0Z" fill="#059669" stroke="#6ee7b7" stroke-width="0.9"/>
+    <circle cx="-4" cy="2" r="4.2" fill="#ef4444"/><circle cx="4" cy="2" r="4.2" fill="#dc2626"/><circle cx="0" cy="-3" r="4.2" fill="#f87171"/>
+    <circle cx="-5.5" cy="0.6" r="1.1" fill="#fff" opacity="0.6"/><circle cx="2.5" cy="0.6" r="1.1" fill="#fff" opacity="0.6"/>
+  </g>
+  <!-- Curved fairy light wire -->
+  <path d="M-4 36 Q78 88 158 46 Q210 22 252 44" stroke="#36534a" stroke-width="1.6" fill="none"/>
+  <g class="deco-twinkle">
+    <circle cx="38" cy="56" r="11" fill="url(#lbGlowG)"/><circle cx="38" cy="56" r="3.4" fill="#fef3c7"/>
+    <circle cx="110" cy="60" r="11" fill="url(#lbGlowR)"/><circle cx="110" cy="60" r="3.4" fill="#fecdd3"/>
+    <circle cx="176" cy="40" r="10" fill="url(#lbGlowG)"/><circle cx="176" cy="40" r="3.1" fill="#fde68a"/>
+    <circle cx="228" cy="36" r="10" fill="url(#lbGlowR)"/><circle cx="228" cy="36" r="3.1" fill="#fda4af"/>
+  </g>
+  <!-- Hanging Baubles (swaying smoothly) -->
+  <g class="deco-sway-a" transform-origin="56 18">
+    <line x1="56" y1="18" x2="56" y2="112" stroke="#fbbf24" stroke-width="1.3" opacity="0.8"/>
+    <rect x="49" y="109" width="14" height="7" rx="2" fill="#fbbf24"/>
+    <circle cx="56" cy="138" r="24" fill="url(#baubleRedL)" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.55"/>
+    <path d="M33 140 Q56 128 79 140" stroke="#fef3c7" stroke-width="2" stroke-dasharray="3 3" fill="none" opacity="0.75"/>
+    <ellipse cx="47" cy="128" rx="6" ry="3.5" fill="#fff" opacity="0.34" transform="rotate(-28 47 128)"/>
+  </g>
+  <g class="deco-sway-b" transform-origin="148 16">
+    <line x1="148" y1="16" x2="148" y2="86" stroke="#fde68a" stroke-width="1.2" opacity="0.75"/>
+    <rect x="142" y="83" width="12" height="6" rx="1.8" fill="#fde68a"/>
+    <circle cx="148" cy="107" r="19" fill="url(#baubleGoldL)" stroke="#fef3c7" stroke-width="1" stroke-opacity="0.55"/>
+    <path d="M130 107 Q148 117 166 107" stroke="#fffdf5" stroke-width="1.7" fill="none" opacity="0.55"/>
+    <ellipse cx="141" cy="99" rx="4.8" ry="2.8" fill="#fff" opacity="0.4" transform="rotate(-26 141 99)"/>
+  </g>
+  <g class="deco-sway-a" transform-origin="214 20">
+    <line x1="214" y1="20" x2="214" y2="122" stroke="#6ee7b7" stroke-width="1.1" opacity="0.7"/>
+    <rect x="209" y="119" width="10" height="5" rx="1.5" fill="#fbbf24"/>
+    <circle cx="214" cy="138" r="15" fill="url(#baubleGrnL)" stroke="#fef3c7" stroke-width="1" stroke-opacity="0.5"/>
+    <ellipse cx="208" cy="132" rx="3.8" ry="2.2" fill="#fff" opacity="0.36" transform="rotate(-25 208 132)"/>
+  </g>
+  <!-- Crisp snowflake charms -->
+  <g stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.72" transform="translate(106,162)">
+    <path d="M0 -13 L0 13 M-11 -6.5 L11 6.5 M11 -6.5 L-11 6.5"/>
+    <path d="M-3 -9 L0 -12 L3 -9 M-3 9 L0 12 L3 9"/>
+  </g>
+  <circle cx="190" cy="176" r="2.2" fill="#fde68a" opacity="0.8"/>
+  <circle cx="26" cy="182" r="2.6" fill="#e0f2fe" opacity="0.65"/>
+</svg></div>
+    <div class="deco-mid"><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="droneHalo" cx="50%" cy="46%" r="50%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+    <linearGradient id="giftBodyM" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient>
+  </defs>
+  <circle cx="118" cy="88" r="88" fill="url(#droneHalo)"/>
+  <!-- Sparkle flight trail -->
+  <path d="M12 152 Q52 126 86 92" stroke="#fde68a" stroke-width="1.8" stroke-dasharray="4 6" fill="none" opacity="0.5"/>
+  <circle cx="26" cy="142" r="2.5" fill="#fef3c7" opacity="0.8"/>
+  <circle cx="48" cy="126" r="1.8" fill="#6ee7b7" opacity="0.8"/>
+  <circle cx="64" cy="112" r="2.8" fill="#fbbf24" opacity="0.75"/>
+  <!-- Hovering Festive FPV Quadcopter carrying a Christmas gift -->
+  <g class="deco-float" transform="translate(120,76) rotate(-7)">
+    <!-- Gift hanging under drone -->
+    <line x1="-14" y1="16" x2="-10" y2="52" stroke="#fde68a" stroke-width="1.3"/>
+    <line x1="14" y1="16" x2="10" y2="52" stroke="#fde68a" stroke-width="1.3"/>
+    <g transform="translate(-20,50)">
+      <rect x="0" y="6" width="40" height="34" rx="5" fill="url(#giftBodyM)" stroke="#fde68a" stroke-width="1.2"/>
+      <rect x="-3" y="0" width="46" height="9" rx="3" fill="#b91c1c" stroke="#fde68a" stroke-width="1"/>
+      <rect x="16" y="0" width="8" height="40" fill="#fbbf24"/>
+      <rect x="0" y="20" width="40" height="6" fill="#fbbf24"/>
+      <path d="M20 0 C8 -12 2 -2 12 2Z" fill="#fde68a"/>
+      <path d="M20 0 C32 -12 38 -2 28 2Z" fill="#fde68a"/>
+    </g>
+    <!-- Carbon arms -->
+    <line x1="-56" y1="-26" x2="56" y2="26" stroke="#1f2937" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="56" y1="-26" x2="-56" y2="26" stroke="#1f2937" stroke-width="7.5" stroke-linecap="round"/>
+    <!-- Blurred spinning prop arcs -->
+    <ellipse cx="-56" cy="-26" rx="26" ry="9" fill="#e0f2fe" fill-opacity="0.16" stroke="#bae6fd" stroke-width="1.6" stroke-dasharray="12 6"/>
+    <ellipse cx="56" cy="-26" rx="26" ry="9" fill="#e0f2fe" fill-opacity="0.16" stroke="#bae6fd" stroke-width="1.6" stroke-dasharray="12 6"/>
+    <ellipse cx="-56" cy="26" rx="26" ry="9" fill="#fca5a5" fill-opacity="0.15" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="12 6"/>
+    <ellipse cx="56" cy="26" rx="26" ry="9" fill="#6ee7b7" fill-opacity="0.15" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="12 6"/>
+    <!-- Motors -->
+    <circle cx="-56" cy="-26" r="6" fill="#fbbf24"/><circle cx="56" cy="-26" r="6" fill="#fbbf24"/>
+    <circle cx="-56" cy="26" r="6" fill="#fbbf24"/><circle cx="56" cy="26" r="6" fill="#fbbf24"/>
+    <!-- Frame body -->
+    <rect x="-18" y="-22" width="36" height="44" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+    <circle cx="0" cy="4" r="6.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3"/>
+    <circle cx="-2" cy="2" r="2" fill="#fff" opacity="0.8"/>
+    <!-- Santa Hat on top of FPV drone! -->
+    <g transform="translate(-14,-44) rotate(10)">
+      <path d="M2 24 C4 8 15 1 25 3 C31 4 34 8 36 13 C28 12 24 16 24 24Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.1"/>
+      <rect x="0" y="21" width="27" height="6.5" rx="3.25" fill="#f8fafc"/>
+      <circle cx="36" cy="13.5" r="4" fill="#f8fafc"/>
+    </g>
+  </g>
+  <!-- Twinkling stars around -->
+  <path d="M196 34 L199 42 L207 45 L199 48 L196 56 L193 48 L185 45 L193 42Z" fill="#fde68a" opacity="0.85" class="deco-twinkle"/>
+  <path d="M38 42 L40 47 L45 49 L40 51 L38 56 L36 51 L31 49 L36 47Z" fill="#e0f2fe" opacity="0.72"/>
+  <path d="M188 158 L190 163 L195 165 L190 167 L188 172 L186 167 L181 165 L186 163Z" fill="#6ee7b7" opacity="0.75"/>
+</svg></div>
+    <div class="deco-bottom"><svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="starGlowL" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+    <linearGradient id="treeL1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+    <linearGradient id="treeL2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#042f2e"/></linearGradient>
+    <linearGradient id="snowL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.2"/></linearGradient>
+  </defs>
+  <!-- Ambient glow behind tree -->
+  <circle cx="96" cy="148" r="105" fill="#10b981" opacity="0.12"/>
+  <circle cx="96" cy="48" r="38" fill="url(#starGlowL)" opacity="0.75"/>
+  <!-- Snowbank ground -->
+  <path d="M-12 246 Q68 212 152 238 Q220 256 286 244 L286 288 L-12 288 Z" fill="url(#snowL)"/>
+  <!-- Christmas Tree trunk -->
+  <rect x="82" y="218" width="28" height="32" rx="4" fill="#5c3a21"/>
+  <!-- Layered Pine Tree -->
+  <polygon points="96,46 44,122 148,122" fill="url(#treeL1)"/>
+  <polygon points="96,86 30,172 162,172" fill="url(#treeL2)"/>
+  <polygon points="96,126 14,226 178,226" fill="url(#treeL1)"/>
+  <!-- Snow caps on tree edges -->
+  <path d="M96 46 L76 76 Q88 70 96 78 Q105 70 116 76 Z" fill="#f0f9ff" opacity="0.82"/>
+  <path d="M44 122 L62 114 Q74 126 96 116 Q118 126 132 114 L148 122 Q122 132 96 124 Q70 132 44 122Z" fill="#e0f2fe" opacity="0.78"/>
+  <path d="M30 172 L52 162 Q72 176 96 164 Q120 176 140 162 L162 172 Q130 184 96 174 Q62 184 30 172Z" fill="#e0f2fe" opacity="0.74"/>
+  <!-- Gold tree star -->
+  <path d="M96 20 L102 36 L119 36 L105 46 L110 62 L96 52 L82 62 L87 46 L73 36 L90 36Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" class="deco-twinkle"/>
+  <!-- Tree garland ribbons -->
+  <path d="M62 108 Q96 128 134 104" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="6 4" fill="none" opacity="0.9"/>
+  <path d="M44 156 Q96 184 152 148" stroke="#f87171" stroke-width="2.8" fill="none" opacity="0.85"/>
+  <path d="M26 206 Q96 236 168 198" stroke="#fbbf24" stroke-width="2.6" stroke-dasharray="7 5" fill="none" opacity="0.9"/>
+  <!-- Tree ornaments -->
+  <g class="deco-twinkle">
+    <circle cx="80" cy="100" r="6" fill="#ef4444"/><circle cx="114" cy="110" r="5.5" fill="#fde68a"/>
+    <circle cx="66" cy="150" r="6.5" fill="#fde68a"/><circle cx="102" cy="144" r="6" fill="#f43f5e"/><circle cx="132" cy="160" r="6" fill="#bae6fd"/>
+    <circle cx="52" cy="198" r="7" fill="#ef4444"/><circle cx="94" cy="196" r="6.5" fill="#fbbf24"/><circle cx="142" cy="202" r="7" fill="#f43f5e"/><circle cx="118" cy="182" r="5" fill="#e0f2fe"/>
+  </g>
+  <!-- Candy cane -->
+  <g transform="translate(208,192) rotate(16)">
+    <path d="M0 54 L0 12 A10 10 0 0 1 20 12 L20 16" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M0 54 L0 12 A10 10 0 0 1 20 12 L20 16" stroke="#dc2626" stroke-width="8" stroke-dasharray="6 7" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Wrapped Gift Boxes -->
+  <g transform="translate(128,214)">
+    <rect x="0" y="10" width="54" height="44" rx="5" fill="#dc2626" stroke="#fecaca" stroke-width="1"/>
+    <rect x="-3" y="2" width="60" height="11" rx="3" fill="#b91c1c"/>
+    <rect x="22" y="2" width="10" height="52" fill="#fbbf24"/>
+    <rect x="0" y="28" width="54" height="8" fill="#fbbf24"/>
+    <path d="M27 2 C16 -12 8 -2 20 4Z" fill="#fde68a"/><path d="M27 2 C38 -12 46 -2 34 4Z" fill="#fde68a"/>
+  </g>
+  <g transform="translate(18,224)">
+    <rect x="0" y="8" width="46" height="36" rx="4" fill="#047857" stroke="#6ee7b7" stroke-width="1"/>
+    <rect x="-2" y="2" width="50" height="9" rx="3" fill="#065f46"/>
+    <rect x="19" y="2" width="8" height="42" fill="#f8fafc"/>
+    <path d="M23 2 C14 -10 8 -2 17 3Z" fill="#f43f5e"/><path d="M23 2 C32 -10 38 -2 29 3Z" fill="#f43f5e"/>
+  </g>
+  <g transform="translate(182,232)">
+    <rect x="0" y="6" width="38" height="30" rx="4" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+    <rect x="15" y="6" width="8" height="30" fill="#dc2626"/>
+    <path d="M19 6 C11 -6 6 1 14 7Z" fill="#ef4444"/><path d="M19 6 C27 -6 32 1 24 7Z" fill="#ef4444"/>
+  </g>
+</svg></div>
+  </aside>
+  <aside class="side-deco side-right" aria-hidden="true">
+    <div class="deco-top"><svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="rbGlowG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.88"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rbGlowI" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#bae6fd" stop-opacity="0.82"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="baubleGoldR" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="45%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></radialGradient>
+  </defs>
+  <!-- Cascading evergreen pine boughs (mirrored right edge) -->
+  <path d="M268 6 Q195 18 112 12 Q55 8 18 26" stroke="#052e23" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M268 6 Q195 18 112 12 Q55 8 18 26" stroke="#065f46" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M266 4 Q202 26 148 68 Q122 92 98 110" stroke="#042f2e" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M266 4 Q202 26 148 68" stroke="#047857" stroke-width="12" stroke-linecap="round" stroke-dasharray="9 6" fill="none"/>
+  <!-- Needles -->
+  <g stroke="#10b981" stroke-width="2.2" stroke-linecap="round" opacity="0.78">
+    <path d="M242 12 L252 30 M232 14 L238 35 M218 15 L222 36 M202 16 L206 38 M184 16 L184 37 M165 16 L162 36 M145 14 L140 33 M125 12 L116 30 M105 11 L92 28 M84 12 L68 26 M64 14 L46 28"/>
+    <path d="M250 24 L258 46 M234 32 L242 54 M216 40 L226 62 M196 50 L206 74 M178 62 L184 86"/>
+  </g>
+  <!-- Frost snow -->
+  <g fill="#f0f9ff" opacity="0.65">
+    <ellipse cx="216" cy="5" rx="22" ry="4.5"/><ellipse cx="154" cy="4" rx="26" ry="4"/><ellipse cx="94" cy="5" rx="18" ry="3.8"/><ellipse cx="46" cy="14" rx="14" ry="3.5"/>
+  </g>
+  <!-- Fairy light wire -->
+  <path d="M264 36 Q182 88 102 46 Q50 22 8 44" stroke="#36534a" stroke-width="1.6" fill="none"/>
+  <g class="deco-twinkle">
+    <circle cx="222" cy="56" r="11" fill="url(#rbGlowG)"/><circle cx="222" cy="56" r="3.4" fill="#fef3c7"/>
+    <circle cx="150" cy="60" r="11" fill="url(#rbGlowI)"/><circle cx="150" cy="60" r="3.4" fill="#e0f2fe"/>
+    <circle cx="84" cy="40" r="10" fill="url(#rbGlowG)"/><circle cx="84" cy="40" r="3.1" fill="#fde68a"/>
+    <circle cx="32" cy="36" r="10" fill="url(#rbGlowI)"/><circle cx="32" cy="36" r="3.1" fill="#bae6fd"/>
+  </g>
+  <!-- Hanging Christmas Wreath with Crimson Bow & Bells -->
+  <g class="deco-sway-b" transform-origin="166 16">
+    <line x1="166" y1="16" x2="166" y2="74" stroke="#fbbf24" stroke-width="1.4"/>
+    <circle cx="166" cy="126" r="44" fill="none" stroke="#064e3b" stroke-width="20"/>
+    <circle cx="166" cy="126" r="44" fill="none" stroke="#059669" stroke-width="13" stroke-dasharray="10 5"/>
+    <circle cx="166" cy="126" r="44" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 14" opacity="0.9"/>
+    <!-- Wreath berries -->
+    <circle cx="128" cy="108" r="4" fill="#ef4444"/><circle cx="125" cy="116" r="3.6" fill="#dc2626"/>
+    <circle cx="204" cy="108" r="4" fill="#ef4444"/><circle cx="207" cy="116" r="3.6" fill="#dc2626"/>
+    <circle cx="138" cy="162" r="4" fill="#ef4444"/><circle cx="194" cy="162" r="4" fill="#ef4444"/>
+    <!-- Bow at top of wreath -->
+    <path d="M166 84 C144 64 130 82 152 94 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1"/>
+    <path d="M166 84 C188 64 202 82 180 94 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1"/>
+    <path d="M160 88 L148 112 M172 88 L184 112" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="166" cy="84" r="6" fill="#fbbf24"/>
+    <!-- Hanging gold bells inside wreath -->
+    <path d="M153 122 Q158 106 165 122 Z" fill="#fbbf24" stroke="#92400e" stroke-width="0.8"/>
+    <path d="M167 122 Q174 106 179 122 Z" fill="#fde047" stroke="#92400e" stroke-width="0.8"/>
+    <circle cx="159" cy="123" r="2.2" fill="#92400e"/><circle cx="173" cy="123" r="2.2" fill="#92400e"/>
+  </g>
+  <!-- Secondary Gold Bauble left of wreath -->
+  <g class="deco-sway-a" transform-origin="68 20">
+    <line x1="68" y1="20" x2="68" y2="108" stroke="#fde68a" stroke-width="1.2" opacity="0.75"/>
+    <rect x="63" y="105" width="10" height="5" rx="1.5" fill="#fde68a"/>
+    <circle cx="68" cy="124" r="16" fill="url(#baubleGoldR)" stroke="#fef3c7" stroke-width="1" stroke-opacity="0.55"/>
+    <ellipse cx="62" cy="117" rx="4" ry="2.2" fill="#fff" opacity="0.4" transform="rotate(-24 62 117)"/>
+  </g>
+  <!-- Crystal snowflake -->
+  <g stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.75" transform="translate(88,180)">
+    <path d="M0 -13 L0 13 M-11 -6.5 L11 6.5 M11 -6.5 L-11 6.5"/>
+  </g>
+</svg></div>
+    <div class="deco-mid"><svg viewBox="0 0 240 205" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="smGlow" cx="50%" cy="55%" r="50%"><stop offset="0%" stop-color="#bae6fd" stop-opacity="0.22"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snowBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+  </defs>
+  <circle cx="122" cy="112" r="88" fill="url(#smGlow)"/>
+  <!-- Snowman holding a mini FPV radio transmitter! -->
+  <g class="deco-float" transform="translate(0,4)">
+    <!-- Soft snow shadow under snowman -->
+    <ellipse cx="122" cy="176" rx="48" ry="10" fill="#e0f2fe" opacity="0.28"/>
+    <!-- Stick arms -->
+    <path d="M90 124 L54 114 L46 106 M54 114 L44 120" stroke="#78350f" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M154 124 L190 108 L198 96 M190 108 L200 112" stroke="#78350f" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Lower & upper body -->
+    <circle cx="122" cy="144" r="34" fill="url(#snowBody)" stroke="#e0f2fe" stroke-width="1"/>
+    <circle cx="122" cy="96" r="24" fill="url(#snowBody)" stroke="#e0f2fe" stroke-width="1"/>
+    <!-- Buttons -->
+    <circle cx="122" cy="134" r="3" fill="#0f172a"/><circle cx="122" cy="146" r="3" fill="#0f172a"/><circle cx="122" cy="158" r="3" fill="#0f172a"/>
+    <!-- Cozy red scarf -->
+    <path d="M100 114 Q122 126 144 114 Q146 122 138 124 Q122 134 102 122Z" fill="#dc2626"/>
+    <rect x="128" y="121" width="11" height="30" rx="4" fill="#b91c1c"/>
+    <path d="M128 143 H139" stroke="#fbbf24" stroke-width="2.5"/>
+    <!-- Eyes, smile & carrot nose -->
+    <circle cx="114" cy="90" r="2.6" fill="#0f172a"/><circle cx="130" cy="90" r="2.6" fill="#0f172a"/>
+    <polygon points="122,95 140,98 122,102" fill="#f97316"/>
+    <path d="M113 106 Q122 112 131 106" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- Santa Hat on Snowman -->
+    <g transform="translate(100,52) rotate(-6)">
+      <path d="M3 25 C6 6 22 0 36 4 C43 6 47 12 48 18 C38 16 34 20 34 25Z" fill="#dc2626" stroke="#991b1b" stroke-width="1"/>
+      <rect x="0" y="21" width="40" height="7" rx="3.5" fill="#f8fafc"/>
+      <circle cx="48" cy="18" r="4.8" fill="#f8fafc"/>
+    </g>
+    <!-- Mini FPV Radio Controller held in hand -->
+    <g transform="translate(26,90) rotate(-10)">
+      <rect x="0" y="0" width="38" height="26" rx="7" fill="#1e293b" stroke="#fbbf24" stroke-width="1.4"/>
+      <rect x="14" y="5" width="10" height="6" rx="1.5" fill="#38bdf8" opacity="0.8"/>
+      <circle cx="10" cy="15" r="4.5" fill="#0b1218" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="28" cy="15" r="4.5" fill="#0b1218" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="19" y1="0" x2="19" y2="-9" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Twinkling ice stars -->
+  <path d="M52 44 L54.5 50 L60.5 52.5 L54.5 55 L52 61 L49.5 55 L43.5 52.5 L49.5 50Z" fill="#fde68a" opacity="0.85" class="deco-twinkle"/>
+  <path d="M196 58 L198 63 L203 65 L198 67 L196 72 L194 67 L189 65 L194 63Z" fill="#e0f2fe" opacity="0.8"/>
+</svg></div>
+    <div class="deco-bottom"><svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="starGlowR" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+    <linearGradient id="treeR1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+    <linearGradient id="treeR2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#042f2e"/></linearGradient>
+    <linearGradient id="snowR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.2"/></linearGradient>
+  </defs>
+  <circle cx="186" cy="148" r="105" fill="#10b981" opacity="0.12"/>
+  <circle cx="186" cy="48" r="38" fill="url(#starGlowR)" opacity="0.75"/>
+  <!-- Snowbank -->
+  <path d="M-6 244 Q60 258 128 238 Q212 212 292 246 L292 288 L-6 288 Z" fill="url(#snowR)"/>
+  <!-- Trunk -->
+  <rect x="172" y="218" width="28" height="32" rx="4" fill="#5c3a21"/>
+  <!-- Layered Tree -->
+  <polygon points="186,46 134,122 238,122" fill="url(#treeR2)"/>
+  <polygon points="186,86 120,172 252,172" fill="url(#treeR1)"/>
+  <polygon points="186,126 104,226 268,226" fill="url(#treeR2)"/>
+  <!-- Snow caps -->
+  <path d="M186 46 L166 76 Q178 70 186 78 Q195 70 206 76 Z" fill="#f0f9ff" opacity="0.82"/>
+  <path d="M134 122 L152 114 Q164 126 186 116 Q208 126 222 114 L238 122 Q212 132 186 124 Q160 132 134 122Z" fill="#e0f2fe" opacity="0.78"/>
+  <path d="M120 172 L142 162 Q162 176 186 164 Q210 176 230 162 L252 172 Q220 184 186 174 Q152 184 120 172Z" fill="#e0f2fe" opacity="0.74"/>
+  <!-- Gold star -->
+  <path d="M186 20 L192 36 L209 36 L195 46 L200 62 L186 52 L172 62 L177 46 L163 36 L180 36Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" class="deco-twinkle"/>
+  <!-- Garland -->
+  <path d="M148 104 Q186 128 220 108" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="6 4" fill="none" opacity="0.9"/>
+  <path d="M130 148 Q186 184 238 156" stroke="#f87171" stroke-width="2.8" fill="none" opacity="0.85"/>
+  <path d="M114 198 Q186 236 256 206" stroke="#fbbf24" stroke-width="2.6" stroke-dasharray="7 5" fill="none" opacity="0.9"/>
+  <!-- Ornaments -->
+  <g class="deco-twinkle">
+    <circle cx="170" cy="110" r="5.5" fill="#fde68a"/><circle cx="204" cy="100" r="6" fill="#ef4444"/>
+    <circle cx="150" cy="160" r="6" fill="#bae6fd"/><circle cx="182" cy="144" r="6" fill="#f43f5e"/><circle cx="216" cy="150" r="6.5" fill="#fde68a"/>
+    <circle cx="140" cy="202" r="7" fill="#f43f5e"/><circle cx="188" cy="196" r="6.5" fill="#fbbf24"/><circle cx="230" cy="198" r="7" fill="#ef4444"/><circle cx="164" cy="182" r="5" fill="#e0f2fe"/>
+  </g>
+  <!-- Candy cane -->
+  <g transform="translate(52,194) rotate(-14)">
+    <path d="M0 54 L0 12 A10 10 0 0 1 20 12 L20 16" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M0 54 L0 12 A10 10 0 0 1 20 12 L20 16" stroke="#dc2626" stroke-width="8" stroke-dasharray="6 7" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Gift Boxes -->
+  <g transform="translate(96,214)">
+    <rect x="0" y="10" width="54" height="44" rx="5" fill="#047857" stroke="#6ee7b7" stroke-width="1"/>
+    <rect x="-3" y="2" width="60" height="11" rx="3" fill="#065f46"/>
+    <rect x="22" y="2" width="10" height="52" fill="#fbbf24"/>
+    <rect x="0" y="28" width="54" height="8" fill="#fbbf24"/>
+    <path d="M27 2 C16 -12 8 -2 20 4Z" fill="#fde68a"/><path d="M27 2 C38 -12 46 -2 34 4Z" fill="#fde68a"/>
+  </g>
+  <g transform="translate(216,222)">
+    <rect x="0" y="8" width="46" height="36" rx="4" fill="#dc2626" stroke="#fecaca" stroke-width="1"/>
+    <rect x="-2" y="2" width="50" height="9" rx="3" fill="#b91c1c"/>
+    <rect x="19" y="2" width="8" height="42" fill="#f8fafc"/>
+    <path d="M23 2 C14 -10 8 -2 17 3Z" fill="#fde68a"/><path d="M23 2 C32 -10 38 -2 29 3Z" fill="#fde68a"/>
+  </g>
+  <g transform="translate(60,232)">
+    <rect x="0" y="6" width="38" height="30" rx="4" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+    <rect x="15" y="6" width="8" height="30" fill="#f8fafc"/>
+    <path d="M19 6 C11 -6 6 1 14 7Z" fill="#ef4444"/><path d="M19 6 C27 -6 32 1 24 7Z" fill="#ef4444"/>
+  </g>
+</svg></div>
+  </aside>
 
   <!-- TOP BAR -->
   <header class="topbar">
@@ -1476,6 +1979,7 @@
         <span class="xmas-kicker">❄ Mùa Giáng Sinh 2026</span>
         <h2 class="xmas-title">Merry Christmas &amp; Happy Flying!</h2>
         <p class="xmas-desc">Chọn nhanh dòng drone FPV, tự lọc phụ kiện tương thích điện áp/size, tick dịch vụ build/tune/in 3D rồi copy báo giá gửi Zalo.</p>
+        <a class="zalo-pill-link" href="https://zalo.me/0967922047" target="_blank" rel="noopener noreferrer">💬 Zalo tư vấn &amp; đặt hàng: 0967922047</a>
       </div>
       <svg class="xmas-ornament" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="32" y1="0" x2="32" y2="14" stroke="#fbbf24" stroke-width="2"/>
@@ -1520,7 +2024,7 @@
 
   <footer class="site-footer">
     <strong>🎄 A THỢ ĐỤNG FPV SHOP</strong> — Drone FPV (Tiny Whoop, Toothpick, Cinewhoop, Freestyle) • Phụ kiện tương thích • Dịch vụ build custom, sửa chữa, cài Betaflight/ELRS, tune PID Blackbox &amp; in 3D.
-    <div class="footer-note">Merry Christmas 2026 • Báo giá cập nhật trực tiếp từ hệ thống bảng giá shop.</div>
+    <div class="footer-note">Merry Christmas 2026 • Zalo shop: <a class="footer-zalo" href="https://zalo.me/0967922047" target="_blank" rel="noopener noreferrer">0967922047</a> • Báo giá cập nhật trực tiếp từ bảng giá shop.</div>
   </footer>
 
   <!-- STICKY BOTTOM BAR -->
@@ -1545,7 +2049,7 @@
   <div class="backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
     <div class="sheet">
       <div class="sheet-head">
-        <h3 id="quoteModalTitle">🎁 Báo giá gửi Zalo</h3>
+        <h3 id="quoteModalTitle">🎁 Báo giá gửi Zalo (0967922047)</h3>
         <button class="close-btn" id="closeQuoteBtn" type="button" aria-label="Đóng">×</button>
       </div>
       <div class="sheet-body">
@@ -1608,7 +2112,7 @@
       // Ảnh đại diện (logo) của shop: đặt file logo.png vào thư mục images/ cạnh index.html
       // (nếu chưa kịp tải ảnh lên, web tự dùng bản dự phòng nhúng sẵn trong file này).
       logoUrl: "images/logo.png",
-      zaloPhone: "0967922047", // Điền SĐT Zalo nhận đơn, ví dụ: "0901234567" (bỏ trống nếu chỉ muốn nút Copy)
+      zaloPhone: "0967922047",
       // ID của file Google Sheets 4 tab (Drones, Accessories, Services, Combos).
       googleSheetId: "1TsnvR6tQ-tMUVF4K-8IWGa3eEEmYEsm-u0BM2WL83q8",
       // (Tùy chọn) Link xuất bản CSV cho 4 tab (ưu tiên hơn googleSheetId nếu điền).
