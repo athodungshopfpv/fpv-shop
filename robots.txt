@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lkiet1773-cell.github.io/fpv-shop/sitemap.xml
