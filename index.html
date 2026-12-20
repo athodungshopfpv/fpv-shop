@@ -2,28 +2,38 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#071412" />
-  <title>A THỢ ĐỤNG FPV SHOP — Build Custom, Sửa Chữa &amp; Phụ Kiện Drone FPV (Giáng Sinh)</title>
+  <title>A THỢ ĐỤNG FPV SHOP — Build Custom, Sửa Chữa &amp; Phụ Kiện Drone FPV (Phiên Bản Giáng Sinh)</title>
   <meta name="description" content="A THỢ ĐỤNG FPV SHOP chuyên lắp ráp, build custom, sửa chữa mạch FC/ESC, cài đặt Betaflight/ELRS, tune PID Blackbox, in 3D phụ kiện và cung cấp drone FPV (Tiny Whoop, Toothpick, Cinewhoop, Freestyle) kèm phụ kiện tương thích. Chọn cấu hình và copy báo giá gửi Zalo nhanh." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://athodungshopfpv.github.io/fpv-shop/" />
+  <link rel="canonical" href="https://lkiet1773-cell.github.io/fpv-shop/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:site_name" content="A THỢ ĐỤNG FPV SHOP" />
   <meta property="og:title" content="A THỢ ĐỤNG FPV SHOP — Chọn Cấu Hình &amp; Báo Giá Drone FPV" />
   <meta property="og:description" content="Tự chọn dòng drone FPV, lọc phụ kiện tương thích theo điện áp/size, thêm dịch vụ build/sửa/tune/in 3D và nhận báo giá nhanh qua Zalo." />
-  <meta property="og:url" content="https://athodungshopfpv.github.io/fpv-shop/" />
+  <meta property="og:url" content="https://lkiet1773-cell.github.io/fpv-shop/" />
+  <link rel="icon" type="image/png" sizes="512x512" href="images/logo.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="images/logo.png" />
+  <meta property="og:image" content="https://lkiet1773-cell.github.io/fpv-shop/images/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Ảnh đại diện A THỢ ĐỤNG FPV SHOP" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="A THỢ ĐỤNG FPV SHOP — Chọn Cấu Hình &amp; Báo Giá Drone FPV" />
   <meta name="twitter:description" content="Chuyên build custom, sửa chữa, cài Betaflight/ELRS, tune PID, in 3D và cung cấp drone FPV kèm phụ kiện tương thích." />
+  <meta name="twitter:image" content="https://lkiet1773-cell.github.io/fpv-shop/images/logo.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "OnlineStore",
   "name": "A THỢ ĐỤNG FPV SHOP",
-  "url": "https://athodungshopfpv.github.io/fpv-shop/",
-  "description": "A THỢ ĐỤNG FPV SHOP — chuyên lắp ráp, build custom, sửa chữa mạch FC/ESC, cài đặt Betaflight/ELRS, tune PID Blackbox, in 3D phụ kiện và cung cấp các dòng drone FPV (Tiny Whoop, Toothpick, Cinewhoop, Freestyle) cùng phụ kiện tương thích."
+  "url": "https://lkiet1773-cell.github.io/fpv-shop/",
+  "description": "A THỢ ĐỤNG FPV SHOP — chuyên lắp ráp, build custom, sửa chữa mạch FC/ESC, cài đặt Betaflight/ELRS, tune PID Blackbox, in 3D phụ kiện và cung cấp các dòng drone FPV (Tiny Whoop, Toothpick, Cinewhoop, Freestyle) cùng phụ kiện tương thích.",
+  "logo": "https://lkiet1773-cell.github.io/fpv-shop/images/logo.png",
+  "image": "https://lkiet1773-cell.github.io/fpv-shop/images/logo.png"
 }
   </script>
   <style>
@@ -39,7 +49,7 @@
       --text-dim: #75988b;
       --red: #dc2626;
       --red-bright: #f43f5e;
-      --red-soft: rgba(220, 38, 38, 0.18);
+      --red-soft: rgba(220, 38, 38, 0.17);
       --gold: #fbbf24;
       --gold-deep: #d97706;
       --gold-soft: rgba(251, 191, 36, 0.15);
@@ -47,132 +57,33 @@
       --emerald-soft: rgba(16, 185, 129, 0.15);
       --snow: #f0f9ff;
       --ice: #bae6fd;
-      --radius: 16px;
+      --radius: 15px;
       --radius-sm: 11px;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
-      --max-w: 1180px;
-      --bar-h: 82px;
+      --bar-h: 78px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    html {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
-      color: var(--text);
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 38px);
-      background: var(--bg);
-      background-image:
-        radial-gradient(ellipse at 6% 0%, rgba(16, 185, 129, 0.16), transparent 44%),
-        radial-gradient(ellipse at 94% 4%, rgba(220, 38, 38, 0.18), transparent 38%),
-        radial-gradient(ellipse at 50% 22%, rgba(251, 191, 36, 0.06), transparent 46%),
-        radial-gradient(ellipse at 4% 62%, rgba(220, 38, 38, 0.14), transparent 32%),
-        radial-gradient(ellipse at 96% 68%, rgba(16, 185, 129, 0.15), transparent 34%),
-        radial-gradient(circle at 80% 88%, rgba(186, 230, 253, 0.06), transparent 40%);
-      background-attachment: fixed;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 32px);
+      background-image:
+        radial-gradient(ellipse at 10% 0%, rgba(16, 185, 129, 0.14), transparent 42%),
+        radial-gradient(ellipse at 92% 4%, rgba(220, 38, 38, 0.15), transparent 36%),
+        radial-gradient(ellipse at 50% 24%, rgba(251, 191, 36, 0.06), transparent 44%),
+        radial-gradient(circle at 80% 78%, rgba(186, 230, 253, 0.04), transparent 40%);
+      background-attachment: fixed;
       min-height: 100vh;
-      overflow-x: clip;
-    }
-
-    img, svg { max-width: 100%; }
-
-    /* =====================================================================
-       DECORATIVE CHRISTMAS SIDE RAILS (Desktop only — zero overlap!)
-       ===================================================================== */
-    .xmas-side-decor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-    .side-ambient {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 220px;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    .side-ambient.left {
-      left: 0;
-      background: linear-gradient(90deg, rgba(153, 27, 27, 0.24) 0%, rgba(6, 78, 59, 0.10) 48%, transparent 100%);
-    }
-    .side-ambient.right {
-      right: 0;
-      background: linear-gradient(270deg, rgba(6, 78, 59, 0.26) 0%, rgba(153, 27, 27, 0.11) 48%, transparent 100%);
-    }
-
-    .xmas-rail {
-      position: absolute;
-      top: 102px;
-      bottom: 66px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      pointer-events: none;
-    }
-    .xmas-rail.left { left: 2px; align-items: flex-start; }
-    .xmas-rail.right { right: 2px; align-items: flex-end; }
-    .xmas-rail svg.garland-svg {
-      width: 100%;
-      height: auto;
-      max-height: 100%;
-      display: block;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-    }
-
-    .side-pine-corner {
-      position: absolute;
-      bottom: 62px;
-      display: none;
-      opacity: 0.78;
-      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.55));
-    }
-    .side-pine-corner.left { left: -10px; }
-    .side-pine-corner.right { right: -10px; transform: scaleX(-1); }
-
-    .rail-bulb {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: twinkle 2.6s ease-in-out infinite alternate;
-    }
-    .rail-bulb.d2 { animation-delay: 0.65s; }
-    .rail-bulb.d3 { animation-delay: 1.3s; }
-    .rail-bulb.d4 { animation-delay: 1.95s; }
-
-    .rail-hang {
-      transform-box: fill-box;
-      transform-origin: top center;
-      animation: swingGentle 4.8s ease-in-out infinite;
-    }
-    .rail-hang.alt { animation-delay: 1.4s; }
-
-    @media (min-width: 1200px) {
-      .side-ambient { opacity: 0.9; }
-    }
-    @media (min-width: 1320px) {
-      .xmas-rail {
-        display: flex;
-        width: clamp(64px, calc((100vw - var(--max-w)) / 2 - 6px), 155px);
-      }
-      .side-pine-corner {
-        display: block;
-        width: clamp(100px, calc((100vw - var(--max-w)) / 2 + 12px), 220px);
-        height: auto;
-      }
+      overflow-x: hidden;
     }
 
     /* Fullscreen Snow Canvas */
@@ -194,41 +105,32 @@
     button { cursor: pointer; }
 
     .container {
-      max-width: var(--max-w);
+      max-width: 820px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 14px;
       position: relative;
       z-index: 2;
     }
-    @media (max-width: 480px) {
-      .container { padding: 0 12px; }
-    }
 
-    /* =====================================================================
-       UNIFIED STICKY CHROME (ZERO gap / ZERO overlap on iOS & Desktop!)
-       ===================================================================== */
-    .sticky-chrome {
+    /* Header & Twinkling Fairy Lights */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: linear-gradient(180deg, rgba(7, 22, 18, 0.97) 0%, rgba(8, 25, 21, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(8, 24, 20, 0.96), rgba(10, 28, 23, 0.9));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(251, 191, 36, 0.25);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.36);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
-    .topbar { border-bottom: 1px solid rgba(251, 191, 36, 0.16); }
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 16px 10px;
-      max-width: var(--max-w);
+      padding: 11px 14px 12px;
+      max-width: 820px;
       margin: 0 auto;
-    }
-    @media (max-width: 480px) {
-      .topbar-inner { padding: 10px 12px 9px; }
     }
     .brand {
       display: flex;
@@ -238,31 +140,41 @@
     }
     .brand-mark {
       position: relative;
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(16, 185, 129, 0.22));
-      border: 1px solid rgba(251, 191, 36, 0.55);
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       color: var(--gold);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.16);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+      overflow: visible;
+    }
+    .brand-mark img.brand-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10.5px;
+      display: block;
     }
     .santa-hat {
       position: absolute;
-      top: -11px;
-      right: -8px;
-      width: 24px;
-      height: 20px;
+      top: -12px;
+      right: -9px;
+      width: 25px;
+      height: 21px;
       transform: rotate(18deg);
       pointer-events: none;
+      z-index: 2;
       filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
     }
     .brand-text { min-width: 0; }
     .brand-title {
       margin: 0;
-      font-size: clamp(13.5px, 2.2vw, 17px);
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.25px;
       white-space: nowrap;
@@ -302,15 +214,15 @@
       border: 1px solid rgba(186, 230, 253, 0.35);
       color: var(--snow);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 6px 11px;
+      font-size: 11.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       white-space: nowrap;
       flex-shrink: 0;
-      min-height: 36px;
+      min-height: 34px;
       transition: all 0.16s;
     }
     .snow-toggle:hover { border-color: var(--gold); background: rgba(251, 191, 36, 0.12); }
@@ -334,8 +246,8 @@
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 0 8px;
-      margin-top: -1px;
+      padding: 0 6px;
+      margin-top: -2px;
     }
     .lights-garland::before {
       content: "";
@@ -377,24 +289,29 @@
     }
 
     /* Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 79px;
+      z-index: 32;
+      background: rgba(7, 20, 18, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
     .tabs {
-      max-width: var(--max-w);
+      max-width: 820px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      padding: 7px 16px 8px;
-    }
-    @media (max-width: 480px) {
-      .tabs { padding: 6px 10px 7px; gap: 4px; }
+      padding: 8px 14px;
     }
     .tab-btn {
-      min-width: 0;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 11px;
-      padding: 7px 4px;
-      font-size: clamp(11px, 2.5vw, 13px);
+      padding: 8px 4px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
       display: flex;
@@ -402,17 +319,8 @@
       align-items: center;
       gap: 2px;
       transition: all 0.16s;
-      min-height: 46px;
+      min-height: 48px;
       justify-content: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tab-btn > span:first-child {
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
     .tab-btn .tab-count {
       font-size: 10px;
@@ -420,27 +328,27 @@
       color: var(--text-dim);
     }
     .tab-btn.active {
-      background: linear-gradient(180deg, rgba(220, 38, 38, 0.25), rgba(16, 38, 32, 0.92));
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.24), rgba(16, 38, 32, 0.9));
       border-color: rgba(251, 191, 36, 0.55);
       color: #fef3c7;
-      box-shadow: 0 3px 12px rgba(220, 38, 38, 0.2);
+      box-shadow: 0 3px 12px rgba(220, 38, 38, 0.18);
     }
     .tab-btn.active .tab-count { color: var(--gold); }
 
     /* Festive Greeting Strip */
     .xmas-greeting {
-      margin-top: 16px;
+      margin-top: 14px;
       position: relative;
       overflow: hidden;
       background: linear-gradient(125deg, rgba(153, 27, 27, 0.36) 0%, rgba(16, 38, 32, 0.92) 52%, rgba(6, 78, 59, 0.42) 100%);
       border: 1px solid rgba(251, 191, 36, 0.38);
-      border-top: 2px solid rgba(240, 249, 255, 0.62);
+      border-top: 2px solid rgba(240, 249, 255, 0.6);
       border-radius: var(--radius);
-      padding: 14px 18px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
     .xmas-greeting-copy { min-width: 0; position: relative; z-index: 2; }
@@ -460,21 +368,21 @@
       margin-bottom: 5px;
     }
     .xmas-title {
-      font-size: clamp(14.5px, 2.6vw, 17px);
+      font-size: 14.5px;
       font-weight: 800;
       color: #fffdf5;
       margin: 0;
     }
     .xmas-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #d6e7e0;
       margin: 3px 0 0;
     }
     .xmas-ornament {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
-      opacity: 0.94;
+      opacity: 0.92;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
       animation: swingGentle 4.2s ease-in-out infinite;
       transform-origin: top center;
@@ -486,13 +394,13 @@
 
     /* 4-Card Category Showcase Grid */
     .cat-showcase {
-      margin-top: 13px;
+      margin-top: 12px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
     }
-    @media (min-width: 680px) {
-      .cat-showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 640px) {
+      .cat-showcase { grid-template-columns: repeat(4, 1fr); gap: 10px; }
     }
     .cat-mini-card {
       position: relative;
@@ -532,18 +440,18 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(7, 20, 18, 0.10) 0%, rgba(7, 20, 18, 0.56) 56%, rgba(7, 20, 18, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(7, 20, 18, 0.12) 0%, rgba(7, 20, 18, 0.58) 56%, rgba(7, 20, 18, 0.92) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 9px 11px;
+      padding: 8px 10px;
     }
     .cat-mini-top-badge {
       position: absolute;
-      top: 7px;
-      right: 7px;
+      top: 6px;
+      right: 6px;
       z-index: 3;
-      background: rgba(7, 20, 18, 0.8);
+      background: rgba(7, 20, 18, 0.78);
       border: 1px solid rgba(251, 191, 36, 0.45);
       color: var(--gold);
       border-radius: 999px;
@@ -553,14 +461,14 @@
       backdrop-filter: blur(4px);
     }
     .cat-mini-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #fff;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
       line-height: 1.2;
     }
     .cat-mini-sub {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #d6e9e1;
       white-space: nowrap;
       overflow: hidden;
@@ -571,11 +479,11 @@
 
     /* Full-width Active Category Hero Banner */
     .cat-hero {
-      margin-top: 14px;
+      margin-top: 13px;
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      min-height: 162px;
+      min-height: 158px;
       border: 1px solid rgba(251, 191, 36, 0.42);
       border-top: 2.5px solid rgba(240, 249, 255, 0.65);
       background: var(--bg-card);
@@ -583,7 +491,9 @@
       display: flex;
       align-items: flex-end;
     }
-    @media (min-width: 720px) { .cat-hero { min-height: 224px; } }
+    @media (min-width: 640px) {
+      .cat-hero { min-height: 205px; }
+    }
     .cat-hero .art-bg,
     .cat-hero img.cat-photo {
       position: absolute;
@@ -607,16 +517,16 @@
       z-index: 2;
       background:
         linear-gradient(90deg, rgba(7, 20, 18, 0.94) 0%, rgba(7, 20, 18, 0.78) 44%, rgba(7, 20, 18, 0.25) 78%, rgba(7, 20, 18, 0.12) 100%),
-        linear-gradient(180deg, rgba(7, 20, 18, 0.14) 0%, rgba(7, 20, 18, 0.72) 100%);
+        linear-gradient(180deg, rgba(7, 20, 18, 0.15) 0%, rgba(7, 20, 18, 0.7) 100%);
     }
     .cat-hero-content {
       position: relative;
       z-index: 3;
-      padding: 18px 20px;
-      max-width: 68%;
+      padding: 15px 16px;
+      max-width: 72%;
     }
-    @media (max-width: 520px) {
-      .cat-hero-content { max-width: 92%; padding: 15px 15px; }
+    @media (max-width: 480px) {
+      .cat-hero-content { max-width: 90%; }
     }
     .cat-hero-pill {
       display: inline-flex;
@@ -624,7 +534,7 @@
       gap: 5px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(220, 38, 38, 0.88);
+      background: rgba(220, 38, 38, 0.85);
       border: 1px solid rgba(254, 243, 199, 0.45);
       color: #fff;
       font-size: 10px;
@@ -635,19 +545,22 @@
     }
     .cat-hero-title {
       margin: 0;
-      font-size: clamp(18px, 3vw, 24px);
+      font-size: 20px;
       font-weight: 900;
       color: #fffdf5;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
       letter-spacing: -0.2px;
       line-height: 1.2;
     }
+    @media (max-width: 480px) {
+      .cat-hero-title { font-size: 17px; }
+    }
     .cat-hero-desc {
-      margin: 6px 0 0;
-      font-size: 13px;
+      margin: 5px 0 0;
+      font-size: 12.5px;
       color: #e3f0eb;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-      line-height: 1.42;
+      line-height: 1.4;
     }
     .cat-hero-snowcap {
       position: absolute;
@@ -662,11 +575,11 @@
 
     /* Context Banner (Active Drone & Warnings) */
     .active-banner {
-      margin-top: 13px;
+      margin-top: 12px;
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(16, 38, 32, 0.95));
       border: 1px solid rgba(52, 211, 153, 0.45);
       border-radius: var(--radius);
-      padding: 12px 15px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -681,14 +594,14 @@
       font-weight: 700;
     }
     .active-banner .name {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .active-banner .tags {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -699,7 +612,7 @@
       font-size: 11.5px;
       font-weight: 600;
       color: #fff;
-      padding: 7px 11px;
+      padding: 6px 10px;
       flex-shrink: 0;
     }
 
@@ -708,7 +621,7 @@
       background: var(--gold-soft);
       border: 1px solid rgba(251, 191, 36, 0.48);
       border-radius: var(--radius-sm);
-      padding: 10px 13px;
+      padding: 10px 12px;
       font-size: 12.5px;
       color: #fef3c7;
       display: flex;
@@ -723,19 +636,10 @@
 
     /* Search & Filter bar */
     .controls {
-      margin-top: 13px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    @media (min-width: 820px) {
-      .controls-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .controls-row .search-box { flex: 1 1 360px; max-width: 460px; }
-      .controls-row .chips-row { flex: 1; justify-content: flex-end; padding-bottom: 0; }
+      gap: 9px;
     }
     .search-box {
       position: relative;
@@ -754,12 +658,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 11px 12px 11px 38px;
-      font-size: 14px;
+      font-size: 13.5px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    @media (max-width: 639px) {
-      .search-box input, .field input, .field textarea { font-size: 16px; }
     }
     .search-box input:focus {
       border-color: var(--gold);
@@ -780,7 +681,7 @@
       border: 1px solid var(--border);
       color: var(--text-muted);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
@@ -789,7 +690,7 @@
       transition: all 0.15s;
     }
     .chip.active {
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.30), rgba(185, 28, 28, 0.22));
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(185, 28, 28, 0.22));
       border-color: rgba(251, 191, 36, 0.65);
       color: #fef3c7;
     }
@@ -802,7 +703,7 @@
       background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 9px 13px;
+      padding: 9px 12px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
@@ -847,237 +748,95 @@
     /* Section Header */
     .section-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
-      margin: 18px 2px 12px;
+      margin: 16px 2px 10px;
     }
     .section-head h2 {
       margin: 0;
-      font-size: clamp(15.5px, 2.4vw, 18px);
+      font-size: 15px;
       font-weight: 800;
       color: #fef3c7;
     }
-    .section-head .ratio-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .section-head span {
       font-size: 12px;
       color: var(--text-muted);
-      white-space: nowrap;
     }
 
-    /* =====================================================================
-       SPACIOUS RESPONSIVE PRODUCT CARDS GRID (true 3:4 portrait images!)
-       ===================================================================== */
+    /* Cards Grid */
     .cards {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-    @media (min-width: 580px) {
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-    }
-    @media (min-width: 960px) {
-      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-      .cards.cards-combos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (min-width: 640px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
     }
 
     .card {
       background: linear-gradient(180deg, rgba(19, 46, 39, 0.96), rgba(12, 31, 26, 0.98));
       border: 1px solid var(--border);
-      border-top: 2.5px solid rgba(240, 249, 255, 0.28);
+      border-top: 2px solid rgba(240, 249, 255, 0.22);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-      transition: border-color 0.18s, transform 0.16s, box-shadow 0.18s;
+      gap: 9px;
+      transition: border-color 0.18s, transform 0.14s, box-shadow 0.18s;
       position: relative;
       overflow: hidden;
-    }
-    .card:hover {
-      border-color: rgba(251, 191, 36, 0.42);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
     }
     .card::after {
       content: "";
       position: absolute;
       top: 0;
       right: 0;
-      width: 68px;
-      height: 68px;
-      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.09), transparent 72%);
+      width: 58px;
+      height: 58px;
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.08), transparent 72%);
       pointer-events: none;
     }
     .card.selected {
       border-color: var(--gold);
-      border-top: 3px solid #fef3c7;
-      box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.42), 0 12px 28px rgba(220, 38, 38, 0.24);
-      background: linear-gradient(180deg, rgba(185, 28, 28, 0.20), var(--bg-card) 42%);
+      border-top: 2.5px solid #fef3c7;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4), 0 10px 26px rgba(220, 38, 38, 0.22);
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.20), var(--bg-card) 44%);
     }
-    .card.disabled { opacity: 0.62; }
-
-    /* TRUE 3:4 PORTRAIT MEDIA FRAME + SMART BLUR FILL (zero cropping!) */
+    .card.disabled { opacity: 0.6; }
     .card-media {
-      position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 12px;
+      height: 152px;
+      border-radius: 10px;
       overflow: hidden;
-      background: #081814;
-      border: 1px solid rgba(251, 191, 36, 0.24);
+      background: #071412;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: zoom-in;
-      flex-shrink: 0;
     }
-    /* Keep Combo cards strictly 3:4 (390×520) inside wide 2-col desktop layout */
-    @media (min-width: 960px) {
-      .cards.cards-combos .card-media {
-        max-width: 390px;
-        margin: 0 auto;
-      }
-    }
-    .card-media.is-placeholder {
-      cursor: default;
-      border-style: dashed;
-      border-color: rgba(176, 201, 192, 0.32);
-    }
-    .card-media-blur {
-      position: absolute;
-      inset: -16px;
-      width: calc(100% + 32px);
-      height: calc(100% + 32px);
+    .card-media img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      filter: blur(22px) saturate(1.06);
-      opacity: 0.85;
-      pointer-events: none;
-      z-index: 1;
       display: block;
     }
-    .card-media-main {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.28s ease;
-    }
-    .card-media:not(.is-placeholder):hover .card-media-main {
-      transform: scale(1.03);
-    }
-    .card-media-placeholder {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-    }
-    .card-media-placeholder svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .placeholder-label {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(7, 20, 18, 0.84);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: var(--text-muted);
-      border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 10.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      max-width: calc(100% - 16px);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      backdrop-filter: blur(4px);
-    }
-
-    .media-zoom-pill {
-      position: absolute;
-      right: 9px;
-      bottom: 9px;
-      z-index: 4;
-      background: rgba(7, 20, 18, 0.82);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fef3c7;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      pointer-events: none;
-      backdrop-filter: blur(4px);
-    }
-    .media-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 5;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      background: rgba(7, 20, 18, 0.84);
-      color: #fef3c7;
-      font-size: 17px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      padding: 0;
-    }
-    .media-nav-btn.prev { left: 8px; }
-    .media-nav-btn.next { right: 8px; }
-    .media-count-pill {
-      position: absolute;
-      left: 9px;
-      top: 9px;
-      z-index: 4;
-      background: rgba(7, 20, 18, 0.82);
-      border: 1px solid rgba(240, 249, 255, 0.35);
-      color: #f0f9ff;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      pointer-events: none;
-    }
-
     .card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
     }
-    .card-top > div { min-width: 0; }
     .card-title {
-      font-size: 15.5px;
-      font-weight: 750;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--text);
       margin: 0;
-      line-height: 1.3;
     }
     .card-sku {
       font-size: 10.5px;
       color: var(--text-dim);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       margin-top: 2px;
-      word-break: break-word;
     }
 
     .badge {
@@ -1098,16 +857,16 @@
     .badge.neutral { background: var(--bg-soft); color: var(--text-muted); border-color: var(--border); }
 
     .spec-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-    .card-note { font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.45; }
+    .card-note { font-size: 12.5px; color: var(--text-muted); margin: 0; }
     .combo-items {
       background: rgba(7, 20, 18, 0.72);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 11px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
     }
-    .combo-items ul { margin: 5px 0 0; padding-left: 17px; }
+    .combo-items ul { margin: 4px 0 0; padding-left: 16px; }
     .combo-items li { margin: 2px 0; }
 
     .card-links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -1124,18 +883,17 @@
 
     .card-foot {
       margin-top: auto;
-      padding-top: 10px;
+      padding-top: 9px;
       border-top: 1px dashed rgba(176, 201, 192, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
     }
     .price-box { min-width: 0; }
     .price-main {
-      font-size: 17px;
-      font-weight: 850;
+      font-size: 16px;
+      font-weight: 800;
       color: #fffdf5;
       letter-spacing: -0.2px;
     }
@@ -1153,7 +911,7 @@
       border: 1px solid var(--border-strong);
       color: var(--text);
       border-radius: 10px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       font-size: 12.5px;
       font-weight: 700;
       min-height: 40px;
@@ -1214,7 +972,7 @@
     }
     .empty button { margin-top: 10px; }
 
-    /* Festive Candy-Cane Bottom Bar */
+    /* Festive Candy-Cane Sparkle Bottom Bar */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -1224,7 +982,7 @@
       background: rgba(8, 22, 19, 0.96);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      padding: 12px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 14px calc(10px + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.45);
     }
     .bottom-bar::before {
@@ -1245,10 +1003,10 @@
         #f8fafc 28px,
         #f8fafc 36px
       );
-      opacity: 0.9;
+      opacity: 0.88;
     }
     .bottom-inner {
-      max-width: var(--max-w);
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -1264,7 +1022,7 @@
       gap: 6px;
     }
     .total-value {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 900;
       color: var(--gold);
       letter-spacing: -0.3px;
@@ -1275,7 +1033,7 @@
       color: #1c1002;
       border: none;
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 12px 16px;
       font-size: 13.5px;
       font-weight: 800;
       min-height: 46px;
@@ -1335,7 +1093,9 @@
       overflow: hidden;
       box-shadow: var(--shadow);
     }
-    @media (min-width: 640px) { .sheet { border-radius: 18px; } }
+    @media (min-width: 640px) {
+      .sheet { border-radius: 18px; }
+    }
     .sheet-head {
       display: flex;
       align-items: center;
@@ -1355,7 +1115,6 @@
       font-size: 18px;
       display: grid;
       place-items: center;
-      flex-shrink: 0;
     }
     .sheet-body {
       padding: 14px 16px;
@@ -1430,7 +1189,7 @@
 
     .sheet-btn {
       flex: 1;
-      min-width: 125px;
+      min-width: 130px;
       min-height: 44px;
       border-radius: 11px;
       font-size: 13px;
@@ -1461,23 +1220,129 @@
       color: #fecdd3;
     }
 
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #0a1f1a;
+      border: 1px solid var(--gold);
+      color: #fef3c7;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow);
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Footer SEO info */
+    .site-footer {
+      max-width: 820px;
+      margin: 24px auto 0;
+      padding: 16px 14px 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-dim);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .site-footer strong { color: #fde68a; }
+    .site-footer .footer-note {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Product Card Media & Multi-photo Gallery */
+    .card-media {
+      position: relative;
+      cursor: zoom-in;
+      height: 168px;
+    }
+    .card-media img {
+      transition: transform 0.28s ease;
+    }
+    .card-media:hover img {
+      transform: scale(1.03);
+    }
+    .media-zoom-pill {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 3;
+      background: rgba(7, 20, 18, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .media-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(7, 20, 18, 0.82);
+      color: #fef3c7;
+      font-size: 14px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+    .media-nav-btn.prev { left: 7px; }
+    .media-nav-btn.next { right: 7px; }
+    .media-count-pill {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      z-index: 3;
+      background: rgba(7, 20, 18, 0.8);
+      border: 1px solid rgba(240, 249, 255, 0.35);
+      color: #f0f9ff;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      pointer-events: none;
+    }
+
     /* Fullscreen Image Lightbox Modal */
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 10, 9, 0.90);
+      background: rgba(3, 10, 9, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 85;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
     .lightbox-backdrop.open { display: flex; }
     .lightbox-card {
       width: 100%;
-      max-width: 600px;
+      max-width: 680px;
       background: var(--bg-elev);
       border: 1px solid rgba(251, 191, 36, 0.5);
       border-radius: 16px;
@@ -1511,12 +1376,11 @@
       align-items: center;
       justify-content: center;
       min-height: 240px;
-      max-height: 70vh;
-      touch-action: pan-y;
+      max-height: 68vh;
     }
     .lightbox-stage img {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 68vh;
       object-fit: contain;
       display: block;
     }
@@ -1537,251 +1401,72 @@
       white-space: nowrap;
     }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: 90px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: #0a1f1a;
-      border: 1px solid var(--gold);
-      color: #fef3c7;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 95;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow);
-      max-width: calc(100vw - 28px);
-      text-align: center;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Footer SEO info */
-    .site-footer {
-      max-width: var(--max-w);
-      margin: 26px auto 0;
-      padding: 16px 16px 10px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-dim);
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-    .site-footer strong { color: #fde68a; }
-    .site-footer .footer-note {
-      margin-top: 5px;
-      font-size: 11px;
-      color: var(--text-dim);
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .brand-title, .snow-toggle .flake-icon, .bulb, .xmas-ornament, .rail-bulb, .rail-hang { animation: none; }
+      .brand-title, .snow-toggle .flake-icon, .bulb, .xmas-ornament { animation: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- DECORATIVE CHRISTMAS SIDE RAILS (Desktop widescreen only — zero overlap!) -->
-  <div class="xmas-side-decor" aria-hidden="true">
-    <div class="side-ambient left"></div>
-    <div class="side-ambient right"></div>
-
-    <!-- Left hanging pine garland + baubles + fairy lights -->
-    <div class="xmas-rail left">
-      <svg class="garland-svg" viewBox="0 0 100 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin meet">
-        <path d="M22 -10 Q50 105 24 215 T30 445 T24 685 T30 910" stroke="#064e3b" stroke-width="11" stroke-linecap="round"/>
-        <path d="M22 -10 Q50 105 24 215 T30 445 T24 685 T30 910" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 14" opacity="0.74"/>
-        <path d="M32 62 L70 96 M34 142 L64 170 M26 248 L66 280 M30 342 L60 370 M32 458 L70 492 M26 558 L64 590 M26 672 L66 704 M30 778 L62 806" stroke="#065f46" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M32 62 L70 96 M26 248 L66 280 M32 458 L70 492 M26 672 L66 704" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" opacity="0.48"/>
-        <circle class="rail-bulb" cx="40" cy="48" r="4.5" fill="#fde68a"/>
-        <circle class="rail-bulb d2" cx="56" cy="166" r="4" fill="#fb7185"/>
-        <circle class="rail-bulb d3" cx="28" cy="282" r="4.5" fill="#e0f2fe"/>
-        <circle class="rail-bulb d4" cx="54" cy="368" r="4" fill="#6ee7b7"/>
-        <circle class="rail-bulb" cx="34" cy="502" r="4.5" fill="#fde68a"/>
-        <circle class="rail-bulb d2" cx="58" cy="586" r="4" fill="#fb7185"/>
-        <circle class="rail-bulb d3" cx="28" cy="712" r="4.5" fill="#e0f2fe"/>
-        <circle class="rail-bulb d4" cx="52" cy="804" r="4" fill="#6ee7b7"/>
-        <g class="rail-hang">
-          <line x1="66" y1="92" x2="66" y2="122" stroke="#fbbf24" stroke-width="1.5"/>
-          <rect x="61" y="121" width="10" height="5" rx="1.5" fill="#fbbf24"/>
-          <circle cx="66" cy="140" r="14" fill="#dc2626" stroke="#fde68a" stroke-width="1.4"/>
-          <circle cx="61" cy="134" r="2.8" fill="#fff" opacity="0.38"/>
-        </g>
-        <g class="rail-hang alt">
-          <line x1="60" y1="276" x2="60" y2="306" stroke="#fbbf24" stroke-width="1.4"/>
-          <polygon points="60,306 64,316 75,316 66,323 70,334 60,327 50,334 54,323 45,316 56,316" fill="#fbbf24" stroke="#fef3c7" stroke-width="1"/>
-        </g>
-        <g class="rail-hang">
-          <line x1="66" y1="488" x2="66" y2="518" stroke="#fbbf24" stroke-width="1.5"/>
-          <rect x="61" y="517" width="10" height="5" rx="1.5" fill="#fbbf24"/>
-          <circle cx="66" cy="536" r="13.5" fill="#059669" stroke="#fde68a" stroke-width="1.4"/>
-          <circle cx="61" cy="530" r="2.6" fill="#fff" opacity="0.35"/>
-        </g>
-        <g class="rail-hang alt">
-          <line x1="62" y1="700" x2="62" y2="730" stroke="#fbbf24" stroke-width="1.4"/>
-          <circle cx="62" cy="746" r="13" fill="#d97706" stroke="#fef3c7" stroke-width="1.3"/>
-          <circle cx="57" cy="741" r="2.5" fill="#fff" opacity="0.38"/>
-        </g>
-        <g stroke="#e0f2fe" stroke-width="1.4" opacity="0.68" transform="translate(46,412)">
-          <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
-          <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="7" y1="-7" x2="-7" y2="7"/>
-        </g>
-        <g stroke="#fde68a" stroke-width="1.3" opacity="0.62" transform="translate(48,638)">
-          <line x1="-8" y1="0" x2="8" y2="0"/><line x1="0" y1="-8" x2="0" y2="8"/>
-          <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="6" y1="-6" x2="-6" y2="6"/>
-        </g>
-      </svg>
-    </div>
-
-    <!-- Right hanging pine garland + baubles + fairy lights -->
-    <div class="xmas-rail right">
-      <svg class="garland-svg" viewBox="0 0 100 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin meet">
-        <g transform="scale(-1,1) translate(-100,0)">
-          <path d="M22 -10 Q50 105 24 215 T30 445 T24 685 T30 910" stroke="#064e3b" stroke-width="11" stroke-linecap="round"/>
-          <path d="M22 -10 Q50 105 24 215 T30 445 T24 685 T30 910" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 14" opacity="0.74"/>
-          <path d="M32 62 L70 96 M34 142 L64 170 M26 248 L66 280 M30 342 L60 370 M32 458 L70 492 M26 558 L64 590 M26 672 L66 704 M30 778 L62 806" stroke="#065f46" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M32 62 L70 96 M26 248 L66 280 M32 458 L70 492 M26 672 L66 704" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" opacity="0.48"/>
-          <circle class="rail-bulb d2" cx="40" cy="48" r="4.5" fill="#fb7185"/>
-          <circle class="rail-bulb d3" cx="56" cy="166" r="4" fill="#fde68a"/>
-          <circle class="rail-bulb" cx="28" cy="282" r="4.5" fill="#6ee7b7"/>
-          <circle class="rail-bulb d4" cx="54" cy="368" r="4" fill="#e0f2fe"/>
-          <circle class="rail-bulb d2" cx="34" cy="502" r="4.5" fill="#fb7185"/>
-          <circle class="rail-bulb d3" cx="58" cy="586" r="4" fill="#fde68a"/>
-          <circle class="rail-bulb" cx="28" cy="712" r="4.5" fill="#e0f2fe"/>
-          <circle class="rail-bulb d4" cx="52" cy="804" r="4" fill="#6ee7b7"/>
-          <g class="rail-hang alt">
-            <line x1="66" y1="92" x2="66" y2="122" stroke="#fbbf24" stroke-width="1.5"/>
-            <rect x="61" y="121" width="10" height="5" rx="1.5" fill="#e2e8f0"/>
-            <circle cx="66" cy="140" r="14" fill="#d97706" stroke="#fef3c7" stroke-width="1.4"/>
-            <circle cx="61" cy="134" r="2.8" fill="#fff" opacity="0.4"/>
-          </g>
-          <g class="rail-hang">
-            <line x1="60" y1="276" x2="60" y2="306" stroke="#fbbf24" stroke-width="1.4"/>
-            <circle cx="60" cy="322" r="13.5" fill="#b91c1c" stroke="#fef3c7" stroke-width="1.4"/>
-            <path d="M47 322 Q60 314 73 322" stroke="#fde68a" stroke-width="2" stroke-dasharray="3 2"/>
-            <circle cx="55" cy="316" r="2.6" fill="#fff" opacity="0.35"/>
-          </g>
-          <g class="rail-hang alt">
-            <line x1="66" y1="488" x2="66" y2="518" stroke="#fbbf24" stroke-width="1.5"/>
-            <polygon points="66,518 70,528 81,528 72,535 76,546 66,539 56,546 60,535 51,528 62,528" fill="#fde68a" stroke="#fff" stroke-width="0.9"/>
-          </g>
-          <g class="rail-hang">
-            <line x1="62" y1="700" x2="62" y2="730" stroke="#fbbf24" stroke-width="1.4"/>
-            <circle cx="62" cy="746" r="13" fill="#059669" stroke="#fde68a" stroke-width="1.3"/>
-            <circle cx="57" cy="741" r="2.5" fill="#fff" opacity="0.35"/>
-          </g>
-          <g stroke="#e0f2fe" stroke-width="1.4" opacity="0.68" transform="translate(46,412)">
-            <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
-            <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="7" y1="-7" x2="-7" y2="7"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-
-    <!-- Bottom-left & Bottom-right Snow-Dusted Pine Trees -->
-    <svg class="side-pine-corner left" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="76" y="182" width="18" height="38" rx="3" fill="#3f2718"/>
-      <polygon points="85,18 28,96 142,96" fill="#0b4635" stroke="#10b981" stroke-width="1" stroke-opacity="0.35"/>
-      <polygon points="85,18 60,52 110,52" fill="#e0f2fe" opacity="0.38"/>
-      <polygon points="85,62 18,148 152,148" fill="#08382b" stroke="#10b981" stroke-width="1" stroke-opacity="0.3"/>
-      <polygon points="85,62 56,98 114,98" fill="#e0f2fe" opacity="0.28"/>
-      <polygon points="85,108 6,192 164,192" fill="#062c22"/>
-      <polygon points="85,10 89,20 100,20 91,26 95,36 85,30 75,36 79,26 70,20 81,20" fill="#fbbf24"/>
-      <circle class="rail-bulb" cx="62" cy="84" r="3.6" fill="#fb7185"/>
-      <circle class="rail-bulb d2" cx="104" cy="116" r="3.6" fill="#fde68a"/>
-      <circle class="rail-bulb d3" cx="54" cy="154" r="3.6" fill="#e0f2fe"/>
-      <circle class="rail-bulb d4" cx="122" cy="168" r="3.8" fill="#fb7185"/>
-      <circle class="rail-bulb" cx="88" cy="138" r="3.5" fill="#6ee7b7"/>
-    </svg>
-    <svg class="side-pine-corner right" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="76" y="182" width="18" height="38" rx="3" fill="#3f2718"/>
-      <polygon points="85,18 28,96 142,96" fill="#0b4635" stroke="#10b981" stroke-width="1" stroke-opacity="0.35"/>
-      <polygon points="85,18 60,52 110,52" fill="#e0f2fe" opacity="0.38"/>
-      <polygon points="85,62 18,148 152,148" fill="#08382b" stroke="#10b981" stroke-width="1" stroke-opacity="0.3"/>
-      <polygon points="85,62 56,98 114,98" fill="#e0f2fe" opacity="0.28"/>
-      <polygon points="85,108 6,192 164,192" fill="#062c22"/>
-      <polygon points="85,10 89,20 100,20 91,26 95,36 85,30 75,36 79,26 70,20 81,20" fill="#fde68a"/>
-      <circle class="rail-bulb d2" cx="62" cy="84" r="3.6" fill="#fde68a"/>
-      <circle class="rail-bulb d3" cx="104" cy="116" r="3.6" fill="#fb7185"/>
-      <circle class="rail-bulb d4" cx="54" cy="154" r="3.6" fill="#6ee7b7"/>
-      <circle class="rail-bulb" cx="122" cy="168" r="3.8" fill="#e0f2fe"/>
-      <circle class="rail-bulb d2" cx="88" cy="138" r="3.5" fill="#fbbf24"/>
-    </svg>
-  </div>
-
   <!-- FALLING SNOW EFFECT (starts immediately on load) -->
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- UNIFIED STICKY HEADER + TABS (zero overlap/gap across iOS & Desktop) -->
-  <div class="sticky-chrome" id="stickyChrome">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg class="santa-hat" viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 19C6 10 13 4 21 5C25 5.5 27 8 28 11C23 11 21 14 21 19H5Z" fill="#dc2626" stroke="#991b1b" stroke-width="1"/>
-              <rect x="3" y="17.5" width="20" height="5.5" rx="2.75" fill="#f8fafc"/>
-              <circle cx="28" cy="11.5" r="3.4" fill="#f8fafc"/>
-            </svg>
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="5" cy="5" r="2.8"></circle>
-              <circle cx="19" cy="5" r="2.8"></circle>
-              <circle cx="5" cy="19" r="2.8"></circle>
-              <circle cx="19" cy="19" r="2.8"></circle>
-              <path d="M7.2 7.2 10 10M16.8 7.2 14 10M7.2 16.8 10 14M16.8 16.8 14 14"></path>
-              <rect x="9.5" y="9.5" width="5" height="5" rx="1.2"></rect>
-            </svg>
-          </div>
-          <div class="brand-text">
-            <h1 class="brand-title" id="shopTitle">A THỢ ĐỤNG FPV SHOP</h1>
-            <div class="brand-sub">
-              <span class="sync-dot" id="syncDot"></span>
-              <span id="syncText">Đang tải dữ liệu...</span>
-            </div>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg class="santa-hat" aria-hidden="true" viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 19C6 10 13 4 21 5C25 5.5 27 8 28 11C23 11 21 14 21 19H5Z" fill="#dc2626" stroke="#991b1b" stroke-width="1"/>
+            <rect x="3" y="17.5" width="20" height="5.5" rx="2.75" fill="#f8fafc"/>
+            <circle cx="28" cy="11.5" r="3.4" fill="#f8fafc"/>
+          </svg>
+          <img class="brand-avatar" id="shopAvatarImg" src="images/logo.png" alt="Ảnh đại diện A THỢ ĐỤNG FPV SHOP" />
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title" id="shopTitle">A THỢ ĐỤNG FPV SHOP</h1>
+          <div class="brand-sub">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">Đang tải dữ liệu...</span>
           </div>
         </div>
-        <button class="snow-toggle" id="snowToggleBtn" type="button" aria-pressed="true" aria-label="Bật hoặc tắt hiệu ứng tuyết rơi">
-          <span class="flake-icon">❄</span>
-          <span id="snowToggleLabel">Tuyết</span>
-        </button>
       </div>
-      <!-- Twinkling Christmas Lights Garland -->
-      <div class="lights-garland" aria-hidden="true">
-        <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
-        <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
-        <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
-        <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
-        <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
-        <span class="bulb b-gold"></span><span class="bulb b-red"></span>
-      </div>
-    </header>
+      <button class="snow-toggle" id="snowToggleBtn" type="button" aria-pressed="true" aria-label="Bật hoặc tắt hiệu ứng tuyết rơi">
+        <span class="flake-icon">❄</span>
+        <span id="snowToggleLabel">Tuyết</span>
+      </button>
+    </div>
+    <!-- Twinkling Christmas Lights Garland -->
+    <div class="lights-garland" aria-hidden="true">
+      <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
+      <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
+      <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
+      <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-grn"></span><span class="bulb b-ice"></span>
+      <span class="bulb b-gold"></span><span class="bulb b-red"></span>
+    </div>
+  </header>
 
-    <nav aria-label="Danh mục">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="Drones" type="button">
-          <span>🎄 Drones</span>
-          <span class="tab-count" id="cnt-Drones">0</span>
-        </button>
-        <button class="tab-btn" data-tab="Accessories" type="button">
-          <span>🔋 Phụ kiện</span>
-          <span class="tab-count" id="cnt-Accessories">0</span>
-        </button>
-        <button class="tab-btn" data-tab="Services" type="button">
-          <span>🛠️ Dịch vụ</span>
-          <span class="tab-count" id="cnt-Services">0</span>
-        </button>
-        <button class="tab-btn" data-tab="Combos" type="button">
-          <span>🎁 Combo</span>
-          <span class="tab-count" id="cnt-Combos">0</span>
-        </button>
-      </div>
-    </nav>
-  </div>
+  <!-- TABS -->
+  <nav class="tabs-wrap" aria-label="Danh mục">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="Drones" type="button">
+        <span>🎄 Drones</span>
+        <span class="tab-count" id="cnt-Drones">0</span>
+      </button>
+      <button class="tab-btn" data-tab="Accessories" type="button">
+        <span>🔋 Phụ kiện</span>
+        <span class="tab-count" id="cnt-Accessories">0</span>
+      </button>
+      <button class="tab-btn" data-tab="Services" type="button">
+        <span>🛠️ Dịch vụ</span>
+        <span class="tab-count" id="cnt-Services">0</span>
+      </button>
+      <button class="tab-btn" data-tab="Combos" type="button">
+        <span>🎁 Combo</span>
+        <span class="tab-count" id="cnt-Combos">0</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- MAIN CONTENT -->
   <main class="container">
@@ -1822,9 +1507,7 @@
     <div class="controls" id="controlsArea"></div>
     <div class="section-head">
       <h2 id="sectionTitle">Chọn dòng Drone</h2>
-      <div class="ratio-hint">
-        <span id="sectionCount"></span>
-      </div>
+      <span id="sectionCount"></span>
     </div>
     <section class="cards" id="cardsGrid"></section>
 
@@ -1841,7 +1524,7 @@
   </footer>
 
   <!-- STICKY BOTTOM BAR -->
-  <div class="bottom-bar" id="bottomBar">
+  <div class="bottom-bar">
     <div class="bottom-inner">
       <div class="total-meta">
         <div class="total-label">
@@ -1902,7 +1585,7 @@
         <h3 class="lightbox-title" id="lbTitle">Ảnh sản phẩm</h3>
         <button class="close-btn" id="closeLbBtn" type="button" aria-label="Đóng ảnh">×</button>
       </div>
-      <div class="lightbox-stage" id="lbStage">
+      <div class="lightbox-stage">
         <button class="media-nav-btn prev" id="lbPrevBtn" type="button" aria-label="Ảnh trước" style="display:none;width:36px;height:36px;font-size:18px;">‹</button>
         <img id="lbImg" src="" alt="" />
         <button class="media-nav-btn next" id="lbNextBtn" type="button" aria-label="Ảnh tiếp" style="display:none;width:36px;height:36px;font-size:18px;">›</button>
@@ -1922,6 +1605,9 @@
        ===================================================================== */
     const SHOP_CONFIG = {
       shopName: "A THỢ ĐỤNG FPV SHOP",
+      // Ảnh đại diện (logo) của shop: đặt file logo.png vào thư mục images/ cạnh index.html
+      // (nếu chưa kịp tải ảnh lên, web tự dùng bản dự phòng nhúng sẵn trong file này).
+      logoUrl: "images/logo.png",
       zaloPhone: "0967922047", // Điền SĐT Zalo nhận đơn, ví dụ: "0901234567" (bỏ trống nếu chỉ muốn nút Copy)
       // ID của file Google Sheets 4 tab (Drones, Accessories, Services, Combos).
       googleSheetId: "1TsnvR6tQ-tMUVF4K-8IWGa3eEEmYEsm-u0BM2WL83q8",
@@ -1978,24 +1664,22 @@
       }
     };
 
-    let _catSvgUid = 0;
     function getCategorySvg(cat) {
-      const uid = ++_catSvgUid;
       if (cat === "Drones") {
         return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <linearGradient id="bgD_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="bgD" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#061612"/>
               <stop offset="55%" stop-color="#0f2f26"/>
               <stop offset="100%" stop-color="#2c1014"/>
             </linearGradient>
-            <radialGradient id="glD_${uid}" cx="72%" cy="32%" r="48%">
+            <radialGradient id="glD" cx="72%" cy="32%" r="48%">
               <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
               <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <rect width="640" height="360" fill="url(#bgD_${uid})"/>
-          <circle cx="465" cy="115" r="175" fill="url(#glD_${uid})"/>
+          <rect width="640" height="360" fill="url(#bgD)"/>
+          <circle cx="465" cy="115" r="175" fill="url(#glD)"/>
           <circle cx="400" cy="60" r="4" fill="#fde68a" opacity="0.8"/>
           <circle cx="520" cy="75" r="6" fill="#fbbf24" opacity="0.45"/>
           <circle cx="585" cy="52" r="3" fill="#f8fafc" opacity="0.75"/>
@@ -2037,13 +1721,13 @@
       if (cat === "Accessories") {
         return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <linearGradient id="bgA_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#071512"/>
               <stop offset="60%" stop-color="#132a24"/>
               <stop offset="100%" stop-color="#351118"/>
             </linearGradient>
           </defs>
-          <rect width="640" height="360" fill="url(#bgA_${uid})"/>
+          <rect width="640" height="360" fill="url(#bgA)"/>
           <circle cx="515" cy="88" r="145" fill="#fbbf24" opacity="0.14"/>
           <path d="M0 280 Q240 245 640 278 L640 360 L0 360 Z" fill="#091a16"/>
           <!-- Festive ribbon wave -->
@@ -2084,13 +1768,13 @@
       if (cat === "Services") {
         return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <linearGradient id="bgS_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#061412"/>
               <stop offset="55%" stop-color="#0e2a24"/>
               <stop offset="100%" stop-color="#221708"/>
             </linearGradient>
           </defs>
-          <rect width="640" height="360" fill="url(#bgS_${uid})"/>
+          <rect width="640" height="360" fill="url(#bgS)"/>
           <circle cx="485" cy="180" r="155" fill="#fbbf24" opacity="0.16"/>
           <!-- Anti-static mat lines -->
           <rect x="290" y="45" width="330" height="270" rx="16" fill="#091b18" stroke="#1f453b" stroke-width="2"/>
@@ -2132,13 +1816,13 @@
       }
       return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="bgC_${uid}" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#071512"/>
             <stop offset="50%" stop-color="#1e1415"/>
             <stop offset="100%" stop-color="#450a0a"/>
           </linearGradient>
         </defs>
-        <rect width="640" height="360" fill="url(#bgC_${uid})"/>
+        <rect width="640" height="360" fill="url(#bgC)"/>
         <circle cx="485" cy="175" r="165" fill="#fbbf24" opacity="0.22"/>
         <!-- Gift Box Body -->
         <g transform="translate(382,118)">
@@ -2417,40 +2101,7 @@
         imgEl.src = src.replace(/\.png$/i, ".jpg");
         return;
       }
-      imgEl.onerror = null;
       imgEl.style.display = "none";
-    }
-
-    function handleProductImgError(imgEl) {
-      imgEl.onerror = null;
-      const box = imgEl.closest(".card-media");
-      if (!box) return;
-      box.classList.add("is-placeholder");
-      box.removeAttribute("data-media-urls");
-      const tab = box.dataset.placeholderTab || state.activeTab;
-      box.innerHTML = buildPlaceholderInner(tab, "Không tải được ảnh · Khung 3:4");
-    }
-
-    function buildPlaceholderInner(tabName, labelText = "Chưa có ảnh · Khung 3:4") {
-      return `
-        <div class="card-media-placeholder" aria-hidden="true">
-          ${getCategorySvg(tabName)}
-          <span class="placeholder-label">${escapeHtml(labelText)}</span>
-        </div>
-      `;
-    }
-
-    function syncLayoutOffsets() {
-      const bar = document.getElementById("bottomBar");
-      if (bar) {
-        const h = Math.max(76, Math.ceil(bar.getBoundingClientRect().height));
-        document.documentElement.style.setProperty("--bar-h", `${h}px`);
-      }
-      const chrome = document.getElementById("stickyChrome");
-      if (chrome) {
-        const th = Math.ceil(chrome.getBoundingClientRect().height);
-        document.getElementById("toast").style.top = `${th + 10}px`;
-      }
     }
 
     function switchTab(tabName, scrollToSection = false) {
@@ -2468,10 +2119,8 @@
       renderCards();
       if (scrollToSection) {
         const heroEl = document.getElementById("catHeroArea");
-        const chrome = document.getElementById("stickyChrome");
-        const offset = chrome ? chrome.getBoundingClientRect().height + 12 : 132;
         if (heroEl) {
-          const y = heroEl.getBoundingClientRect().top + window.scrollY - offset;
+          const y = heroEl.getBoundingClientRect().top + window.scrollY - 132;
           window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
         }
       }
@@ -2906,18 +2555,19 @@
       const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
 
       let html = `
-        <div class="controls-row">
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input id="searchInput" type="search" value="${escapeHtml(state.search)}" placeholder="Tìm theo tên, SKU, điện áp (1S, 6S), kích cỡ..." />
-          </div>
-          ${cats.length > 1 ? `<div class="chips-row">${cats.map(c =>
-            `<button class="chip ${c === state.category ? "active" : ""}" data-cat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`
-          ).join("")}</div>` : ""}
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="search" value="${escapeHtml(state.search)}" placeholder="Tìm theo tên, SKU, điện áp (1S, 6S), kích cỡ..." />
         </div>
       `;
+
+      if (cats.length > 1) {
+        html += `<div class="chips-row">${cats.map(c =>
+          `<button class="chip ${c === state.category ? "active" : ""}" data-cat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`
+        ).join("")}</div>`;
+      }
 
       if (state.activeTab === "Accessories" && drone) {
         html += `
@@ -2987,16 +2637,10 @@
       document.getElementById("lbNextBtn").style.display = showNav ? "grid" : "none";
     }
 
-    function renderMediaHtml(row, alt, caption = "", priceText = "", tabName = state.activeTab) {
+    function renderMediaHtml(row, alt, caption = "", priceText = "") {
       const rawField = row ? (row["Link ảnh"] || row["Ảnh"] || "") : "";
       const urls = parseImageList(rawField);
-      if (!urls.length) {
-        return `
-          <div class="card-media is-placeholder" data-placeholder-tab="${escapeHtml(tabName)}">
-            ${buildPlaceholderInner(tabName, "Chưa có ảnh · Khung 3:4")}
-          </div>
-        `;
-      }
+      if (!urls.length) return "";
       const encodedUrls = escapeHtml(JSON.stringify(urls));
       const multiControls = urls.length > 1 ? `
         <span class="media-count-pill" data-media-count>1/${urls.length}</span>
@@ -3004,9 +2648,8 @@
         <button class="media-nav-btn next" type="button" data-media-dir="1" aria-label="Ảnh sau">›</button>
       ` : "";
       return `
-        <div class="card-media" data-placeholder-tab="${escapeHtml(tabName)}" data-media-urls="${encodedUrls}" data-media-idx="0" data-media-title="${escapeHtml(alt)}" data-media-caption="${escapeHtml(caption)}" data-media-price="${escapeHtml(priceText)}">
-          <img class="card-media-blur" src="${escapeHtml(urls[0])}" alt="" aria-hidden="true" loading="lazy" onerror="this.style.display='none'" />
-          <img class="card-media-main" src="${escapeHtml(urls[0])}" alt="${escapeHtml(alt)}" loading="lazy" onerror="handleProductImgError(this)" />
+        <div class="card-media" data-media-urls="${encodedUrls}" data-media-idx="0" data-media-title="${escapeHtml(alt)}" data-media-caption="${escapeHtml(caption)}" data-media-price="${escapeHtml(priceText)}">
+          <img src="${escapeHtml(urls[0])}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.parentElement.style.display='none'" />
           ${multiControls}
           <span class="media-zoom-pill">🔍 Xem ảnh</span>
         </div>
@@ -3018,8 +2661,6 @@
       const titleEl = document.getElementById("sectionTitle");
       const countEl = document.getElementById("sectionCount");
       const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
-
-      grid.classList.toggle("cards-combos", state.activeTab === "Combos");
 
       const titles = {
         Drones: "1. Chọn dòng Drone",
@@ -3039,7 +2680,7 @@
       }
       rows = rows.filter(r => matchesSearch(r, state.search));
 
-      countEl.textContent = `${rows.length} mục • Ảnh 3:4`;
+      countEl.textContent = `${rows.length} mục`;
 
       if (!rows.length) {
         const resetHint = (state.activeTab === "Accessories" && drone && state.onlyCompatible)
@@ -3058,7 +2699,7 @@
           const vUrl = safeVideoUrl(d["Link video test"]);
           return `
             <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(d, d["Tên dòng"], `${d.SKU} • ${d["Điện áp"]} / ${d["Size khung/Cánh"]} • VTX: ${d["Hệ thống VTX"]}`, fmtVND(parseVND(d["Giá bán (VND)"])), "Drones")}
+              ${renderMediaHtml(d, d["Tên dòng"], `${d.SKU} • ${d["Điện áp"]} / ${d["Size khung/Cánh"]} • VTX: ${d["Hệ thống VTX"]}`, fmtVND(parseVND(d["Giá bán (VND)"])))}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">${escapeHtml(d["Tên dòng"])}</h3>
@@ -3112,7 +2753,7 @@
           const compat = isAccCompatible(a, drone);
           return `
             <article class="card ${qty > 0 ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(a, a["Tên sản phẩm"], `${a.SKU} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`, fmtVND(parseVND(a["Giá bán (VND)"])), "Accessories")}
+              ${renderMediaHtml(a, a["Tên sản phẩm"], `${a.SKU} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`, fmtVND(parseVND(a["Giá bán (VND)"])))}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">${escapeHtml(a["Tên sản phẩm"])}</h3>
@@ -3175,7 +2816,7 @@
           const prefix = kind === "Từ mức" ? "Từ " : (kind === "Báo sau kiểm tra" ? "Tham khảo " : "");
           return `
             <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(s, s["Tên dịch vụ"], `${code} • ${s["Nhóm dịch vụ"]} • ${s["Áp dụng cho / Điện áp - Size"]}`, `${prefix}${fmtVND(parseVND(s["Giá tham khảo (VND)"]))}`, "Services")}
+              ${renderMediaHtml(s, s["Tên dịch vụ"], `${code} • ${s["Nhóm dịch vụ"]} • ${s["Áp dụng cho / Điện áp - Size"]}`, `${prefix}${fmtVND(parseVND(s["Giá tham khảo (VND)"]))}`)}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">${escapeHtml(s["Tên dịch vụ"])}</h3>
@@ -3228,7 +2869,7 @@
           const items = parseComboItems(c["Danh sách SKU kèm theo"]);
           return `
             <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(c, c["Tên gói"], `${code} • ${c["Điện áp / Size"]}`, fmtVND(price), "Combos")}
+              ${renderMediaHtml(c, c["Tên gói"], `${code} • ${c["Điện áp / Size"]}`, fmtVND(price))}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">🎁 ${escapeHtml(c["Tên gói"])}</h3>
@@ -3278,7 +2919,6 @@
         : "Chưa chọn món nào";
       document.getElementById("totalPriceText").textContent = `${hasVariable ? "~ " : ""}${fmtVND(total)}`;
       document.getElementById("openQuoteBtn").disabled = count === 0;
-      syncLayoutOffsets();
     }
 
     function renderAll() {
@@ -3378,7 +3018,7 @@
     }
 
     /* =====================================================================
-       SNOWFALL CANVAS ENGINE
+       SNOWFALL CANVAS ENGINE (smooth dual-layer falling snow on load)
        ===================================================================== */
     const snowEngine = (() => {
       const canvas = document.getElementById("snowCanvas");
@@ -3392,12 +3032,12 @@
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function createFlake(randomY = true) {
-        const layer = Math.random();
+        const layer = Math.random(); // 0..1 depth
         return {
           x: Math.random() * width,
           y: randomY ? Math.random() * height : -12 - Math.random() * 40,
-          r: 1.0 + layer * 3.0,
-          speedY: 0.45 + layer * 1.4,
+          r: 1.0 + layer * 3.1,
+          speedY: 0.45 + layer * 1.45,
           swayAmp: 0.4 + layer * 1.2,
           swayFreq: 0.006 + Math.random() * 0.012,
           phase: Math.random() * Math.PI * 2,
@@ -3417,7 +3057,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const targetCount = reduced
           ? 24
-          : Math.min(95, Math.max(40, Math.floor((width * height) / 14500)));
+          : Math.min(95, Math.max(42, Math.floor((width * height) / 14500)));
         while (flakes.length < targetCount) flakes.push(createFlake(true));
         if (flakes.length > targetCount) flakes.length = targetCount;
       }
@@ -3485,10 +3125,7 @@
       }
 
       toggleBtn.addEventListener("click", () => setEnabled(!running));
-      window.addEventListener("resize", () => {
-        resize();
-        syncLayoutOffsets();
-      });
+      window.addEventListener("resize", resize);
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) cancelAnimationFrame(rafId);
         else if (running) rafId = requestAnimationFrame(step);
@@ -3545,7 +3182,7 @@
       showToast("Đã xóa toàn bộ lựa chọn.");
     });
 
-    // Event delegation cho ảnh sản phẩm 3:4 (chuyển ảnh nhiều góc & phóng to Lightbox)
+    // Event delegation cho ảnh sản phẩm (chuyển ảnh nhiều góc & phóng to Lightbox)
     document.getElementById("cardsGrid").addEventListener("click", e => {
       const navBtn = e.target.closest("[data-media-dir]");
       if (navBtn) {
@@ -3559,22 +3196,16 @@
         const cur = parseInt(box.dataset.mediaIdx || "0", 10) || 0;
         const next = (cur + dir + urls.length) % urls.length;
         box.dataset.mediaIdx = String(next);
-        const mainImg = box.querySelector(".card-media-main");
-        const blurImg = box.querySelector(".card-media-blur");
-        if (mainImg) mainImg.src = urls[next];
-        if (blurImg) {
-          blurImg.style.display = "block";
-          blurImg.src = urls[next];
-        }
+        const img = box.querySelector("img");
+        if (img) img.src = urls[next];
         const cnt = box.querySelector("[data-media-count]");
         if (cnt) cnt.textContent = `${next + 1}/${urls.length}`;
         return;
       }
       const mediaBox = e.target.closest(".card-media");
-      if (mediaBox && !mediaBox.classList.contains("is-placeholder") && mediaBox.dataset.mediaUrls) {
+      if (mediaBox) {
         let urls = [];
         try { urls = JSON.parse(mediaBox.dataset.mediaUrls || "[]"); } catch (_) {}
-        if (!urls.length) return;
         const idx = parseInt(mediaBox.dataset.mediaIdx || "0", 10) || 0;
         openImageLightbox(
           urls,
@@ -3599,30 +3230,9 @@
       lightboxState.index = (lightboxState.index + 1) % lightboxState.urls.length;
       updateLightboxUI();
     });
-
-    // Swipe gesture on Lightbox for mobile phones
-    let touchStartX = null;
-    const lbStage = document.getElementById("lbStage");
-    lbStage.addEventListener("touchstart", e => {
-      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    lbStage.addEventListener("touchend", e => {
-      if (touchStartX === null || lightboxState.urls.length < 2) { touchStartX = null; return; }
-      const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchStartX;
-      const dx = endX - touchStartX;
-      touchStartX = null;
-      if (Math.abs(dx) > 45) {
-        lightboxState.index = (lightboxState.index + (dx < 0 ? 1 : -1) + lightboxState.urls.length) % lightboxState.urls.length;
-        updateLightboxUI();
-      }
-    }, { passive: true });
-
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        if (imgLightbox.classList.contains("open")) imgLightbox.classList.remove("open");
-        else if (quoteModal.classList.contains("open")) quoteModal.classList.remove("open");
-      }
       if (!imgLightbox.classList.contains("open")) return;
+      if (e.key === "Escape") imgLightbox.classList.remove("open");
       if (e.key === "ArrowLeft" && lightboxState.urls.length > 1) {
         lightboxState.index = (lightboxState.index - 1 + lightboxState.urls.length) % lightboxState.urls.length;
         updateLightboxUI();
@@ -3633,15 +3243,28 @@
       }
     });
 
-    if (window.ResizeObserver) {
-      const ro = new ResizeObserver(syncLayoutOffsets);
-      ro.observe(document.getElementById("bottomBar"));
-      ro.observe(document.getElementById("stickyChrome"));
-    }
+    // Ảnh đại diện dự phòng nhúng sẵn (tự hiện nếu chưa tải file images/logo.png lên hosting)
+    const SHOP_AVATAR_FALLBACK = "data:image/jpeg;base64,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";
+    (function setupShopAvatar() {
+      const avatarEl = document.getElementById("shopAvatarImg");
+      if (!avatarEl) return;
+      const targetSrc = safeUrl(SHOP_CONFIG.logoUrl) || "images/logo.png";
+      let usedFallback = false;
+      function applyFallback() {
+        if (usedFallback) return;
+        usedFallback = true;
+        avatarEl.src = SHOP_AVATAR_FALLBACK;
+      }
+      avatarEl.addEventListener("error", applyFallback);
+      if (avatarEl.getAttribute("src") !== targetSrc) {
+        avatarEl.src = targetSrc;
+      } else if (avatarEl.complete && avatarEl.naturalWidth === 0) {
+        applyFallback();
+      }
+    })();
 
     // Khởi chạy
     renderAll();
-    syncLayoutOffsets();
     loadAllData(false);
   </script>
 </body>
