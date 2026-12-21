@@ -219,6 +219,72 @@
     .sync-dot.live { background: #34d399; box-shadow: 0 0 8px #34d399; }
     .sync-dot.err { background: var(--red-bright); }
 
+    .topbar-inner {
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+    .brand {
+      flex: 0 1 auto;
+      max-width: 100%;
+    }
+    .topbar-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 240px;
+      max-width: 440px;
+      min-width: 180px;
+      margin: 0 8px;
+    }
+    .topbar-search svg {
+      position: absolute;
+      left: 11px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .topbar-search input {
+      width: 100%;
+      background: rgba(6, 18, 16, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 32px 8px 34px;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .topbar-search input:focus {
+      border-color: var(--gold);
+      background: rgba(6, 18, 16, 0.98);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.18);
+    }
+    .topbar-search input::placeholder { color: var(--text-dim); }
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      line-height: 1;
+      display: none;
+      place-items: center;
+      padding: 0;
+    }
+    .search-clear-btn:hover { background: rgba(251, 191, 36, 0.28); color: #fef3c7; }
+    .search-clear-btn.show { display: grid; }
+    @media (max-width: 767px) {
+      .brand { flex: 1 1 auto; }
+      .topbar-search {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+      }
+    }
     .topbar-actions {
       display: flex;
       align-items: center;
@@ -718,6 +784,13 @@
       scrollbar-width: none;
     }
     .chips-row::-webkit-scrollbar { display: none; }
+    @media (min-width: 720px) {
+      .chips-row {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+    }
     .chip {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -805,30 +878,37 @@
       color: var(--text-muted);
     }
 
-    /* Cards Grid — giữ khung ảnh 1:1 đúng chuẩn 554x554 trên laptop/desktop */
+    /* Cards Grid — 4 sản phẩm trên 1 hàng (desktop >= 1024px) */
     .cards {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-      max-width: 584px;
+      gap: 12px;
+      max-width: none;
       margin: 0 auto;
     }
     .section-head {
-      max-width: 584px;
+      max-width: none;
       margin-left: auto;
       margin-right: auto;
     }
-    @media (min-width: 1720px) {
+    @media (min-width: 500px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 720px) {
       .container, .topbar-inner, .tabs, .bottom-inner, .site-footer {
-        max-width: 1212px;
+        max-width: 960px;
       }
-      .cards {
-        grid-template-columns: repeat(2, 584px);
-        justify-content: center;
-        max-width: none;
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .container, .topbar-inner, .tabs, .bottom-inner, .site-footer {
+        max-width: 1200px;
       }
-      .section-head {
-        max-width: none;
+      .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1600px) {
+      .container, .topbar-inner, .tabs, .bottom-inner, .site-footer {
+        max-width: 1260px;
       }
     }
 
@@ -837,10 +917,10 @@
       border: 1px solid var(--border);
       border-top: 2px solid rgba(240, 249, 255, 0.22);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 7px;
       transition: border-color 0.18s, transform 0.14s, box-shadow 0.18s;
       position: relative;
       overflow: hidden;
@@ -864,12 +944,12 @@
     .card.disabled { opacity: 0.6; }
     .card-media {
       width: 100%;
-      max-width: 554px;
+      max-width: 100%;
       aspect-ratio: 1 / 1;
       height: auto;
-      max-height: 554px;
-      margin: 0 auto;
-      border-radius: 12px;
+      max-height: none;
+      margin: 0;
+      border-radius: 10px;
       overflow: hidden;
       background: #071412;
       border: 1px solid var(--border);
@@ -887,19 +967,22 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
+    .card-top > div { min-width: 0; }
     .card-title {
-      font-size: 14.5px;
+      font-size: 13px;
+      line-height: 1.3;
       font-weight: 700;
       color: var(--text);
       margin: 0;
     }
     .card-sku {
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: var(--text-dim);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       margin-top: 2px;
+      word-break: break-word;
     }
 
     .badge {
@@ -1325,16 +1408,16 @@
       color: var(--text-dim);
     }
 
-    /* Product Card Media & Multi-photo Gallery (1:1 • 554x554px) */
+    /* Product Card Media & Multi-photo Gallery (1:1 tối ưu cho lưới 4 cột) */
     .card-media {
       position: relative;
       cursor: zoom-in;
       width: 100%;
-      max-width: 554px;
+      max-width: 100%;
       aspect-ratio: 1 / 1;
       height: auto;
-      max-height: 554px;
-      margin: 0 auto;
+      max-height: none;
+      margin: 0;
     }
     .card-media img {
       transition: transform 0.28s ease;
@@ -1545,12 +1628,15 @@
       max-height: 100%;
       display: block;
     }
-    @media (min-width: 1100px) {
-      .side-deco { display: flex; }
-    }
-    @media (min-width: 1720px) {
+    @media (min-width: 1400px) {
       .side-deco {
-        width: clamp(190px, calc((100vw - 1228px) / 2), 350px);
+        display: flex;
+        width: clamp(96px, calc((100vw - 1212px) / 2), 340px);
+      }
+    }
+    @media (min-width: 1600px) {
+      .side-deco {
+        width: clamp(140px, calc((100vw - 1272px) / 2), 340px);
       }
     }
     @media (max-height: 700px) {
@@ -1814,6 +1900,30 @@
       margin: 2px 0 0;
     }
     .guide-reopen-hint strong { color: var(--gold); }
+
+    /* Tinh chỉnh chi tiết thẻ cho lưới 4 sản phẩm / hàng */
+    .cards .badge { font-size: 9.5px; padding: 2px 6px; }
+    .cards .spec-pills { gap: 4px; }
+    .cards .card-note { font-size: 11.5px; line-height: 1.38; }
+    .cards .combo-items { font-size: 11px; padding: 7px 8px; }
+    .cards .cond-switcher { padding: 3px; gap: 4px; }
+    .cards .cond-btn { font-size: 11px; padding: 5px 4px; min-height: 31px; }
+    .cards .used-note-box { font-size: 11px; padding: 6px 8px; }
+    .cards .media-zoom-pill { font-size: 9.5px; padding: 2px 6px; }
+    .cards .media-nav-btn { width: 24px; height: 24px; font-size: 13px; }
+    .cards .card-foot { flex-wrap: wrap; gap: 6px; padding-top: 7px; }
+    .cards .price-main { font-size: 14px; }
+    .cards .price-sub { font-size: 10px; }
+    .cards .price-strike { font-size: 10.5px; }
+    .cards .price-save { font-size: 10px; }
+    .cards .act-btn { font-size: 11.5px; padding: 7px 9px; min-height: 34px; }
+    .cards .qty-ctrl { height: 34px; }
+    .cards .qty-ctrl button { width: 28px; font-size: 15px; }
+    .cards .qty-ctrl span { min-width: 20px; font-size: 12px; }
+    @media (min-width: 1024px) and (max-width: 1160px) {
+      .cards .card-foot { flex-direction: column; align-items: stretch; }
+      .cards .card-foot .act-btn, .cards .card-foot .qty-ctrl { width: 100%; justify-content: center; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .brand-title, .snow-toggle .flake-icon, .bulb, .xmas-ornament,
@@ -2192,6 +2302,13 @@
           </div>
         </div>
       </div>
+      <div class="topbar-search" role="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Tìm sản phẩm, SKU, 1S–6S..." aria-label="Tìm kiếm sản phẩm" />
+        <button id="clearSearchBtn" class="search-clear-btn" type="button" aria-label="Xóa từ khóa tìm kiếm">×</button>
+      </div>
       <div class="topbar-actions">
         <button class="guide-toggle" id="openGuideBtn" type="button" aria-haspopup="dialog" aria-label="Mở hướng dẫn đặt hàng">
           <span aria-hidden="true">📖</span>
@@ -2458,6 +2575,21 @@
       usedDefaultNoteNoPrice: "Chưa niêm yết giá cố định cho bản cũ. Bạn vẫn có thể chọn vào báo giá để shop kiểm tra hàng lướt sẵn kho & báo giá qua Zalo.",
       // Tự động mở bảng Hướng dẫn sử dụng ngay khi khách vào web (true = bật, false = tắt)
       autoOpenGuideOnLoad: true,
+      // Danh sách 12 mục con cố định của tab Phụ kiện (đồng bộ với Google Sheets dropdown)
+      accessoryCategories: [
+        "Pin",
+        "Sạc",
+        "Cánh",
+        "FC và ESC",
+        "Khung Frame Kit",
+        "Động cơ",
+        "Bộ Phát Hình VTX",
+        "GPS",
+        "Antenna FPV",
+        "Camera",
+        "Tay cầm",
+        "Kính/VRX"
+      ],
       categoryImages: {
         Drones: "images/drones.png",
         Accessories: "images/accessories.png",
@@ -2479,17 +2611,17 @@
       },
       Accessories: {
         shortTitle: "Phụ kiện",
-        shortSub: "Pin • Sạc • Cánh • Kính",
+        shortSub: "Pin • FC/ESC • VTX • Cam",
         badge: "🔋 Tương thích thông minh",
         heroTitle: "Phụ kiện & Linh kiện FPV",
-        heroDesc: "Pin LiPo/LiHV đúng đầu cắm BT2.0/XT30/XT60, sạc cân bằng, cánh thay thế, mạch FC, tay cầm ELRS và kính FPV — tự cảnh báo nếu lệch chuẩn VTX."
+        heroDesc: "Đủ nhóm Pin, Sạc, Cánh, FC và ESC, Khung Frame Kit, Động cơ, VTX, GPS, Antenna FPV, Camera, Tay cầm & Kính/VRX — tự cảnh báo nếu lệch chuẩn."
       },
       Services: {
         shortTitle: "Dịch vụ",
-        shortSub: "Build • Sửa • Tune • In 3D",
+        shortSub: "Build • Chống nước • Tune",
         badge: "🛠️ Xưởng kỹ thuật",
         heroTitle: "Build Custom, Sửa Chữa & Tune PID",
-        heroDesc: "Nhận lắp ráp & hàn sạch chuẩn smoke-stopper, sửa mạch FC/ESC, cài Betaflight/ELRS, phân tích Blackbox PIDtoolbox Pro và in 3D mount theo khung."
+        heroDesc: "Nhận lắp ráp & hàn sạch chuẩn smoke-stopper, chống nước mạch điện tử, sửa FC/ESC, cài Betaflight/ELRS, tune PID Blackbox và in 3D mount theo khung."
       },
       Combos: {
         shortTitle: "Combo",
@@ -2694,8 +2826,8 @@
  ===================================================================== */
  const FALLBACK_DATA = {
  Drones: [
- { SKU: "DRN-WHP65-01", "Tên dòng": "Air65 1S Brushless Whoop", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "65mm", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2650000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Bay trong nhà & sân nhỏ, khung nhẹ, FC AIO tích hợp ELRS (giá mẫu)", "Giá cũ (VND)": 1450000, "Ghi chú cũ": "Máy lướt ~95%, bay mượt, đã test đủ 4 motor & VTX; bao test 3 ngày (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "DRN-WHP75-01", "Tên dòng": "Whoop 75mm 1S Pro", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "75mm", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2950000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Linh hoạt bay trong nhà và ngoài trời ít gió (giá mẫu)", "Giá cũ (VND)": 2150000, "Ghi chú cũ": "Ngoại hình 92%, xước nhẹ vòng bảo vệ cánh, bay ổn định; kèm dây BT2.0 zin (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "DRN-WHP65-01", "Tên dòng": "Air65 1S Brushless Whoop", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "65mm", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2850000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Bay trong nhà & sân nhỏ, khung nhẹ, FC AIO tích hợp ELRS (giá mẫu)", "Giá cũ (VND)": 1900000, "Ghi chú cũ": "Máy lướt ~95%, bay mượt, đã test đủ 4 motor & VTX; bao test 3 ngày (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "DRN-WHP75-01", "Tên dòng": "Whoop 75mm 1S Pro", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "75mm", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2950000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Linh hoạt bay trong nhà và ngoài trời ít gió (giá mẫu)", "Giá cũ (VND)": 2000000, "Ghi chú cũ": "Ngoại hình 92%, xước nhẹ vòng bảo vệ cánh, bay ổn định; kèm dây BT2.0 zin (giá mẫu)", "Trạng thái": "Còn hàng" },
  { SKU: "DRN-TPK3-01", "Tên dòng": "Toothpick 3\" 2S Custom", "Phân khúc": "Toothpick", "Phiên bản": "Custom", "Điện áp": "2S", "Size khung/Cánh": "3\"", "Nhãn tương thích": "2S; TOOTH_3; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 3900000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Build nhẹ công viên, có sẵn tune Betaflight cơ bản (giá mẫu)", "Giá cũ (VND)": 2950000, "Ghi chú cũ": "Bản test demo shop, khung còn nguyên vẹn, đã vệ sinh & tune lại (giá mẫu)", "Trạng thái": "Order" },
  { SKU: "DRN-CINE25-01", "Tên dòng": "Cinewhoop 2.5\" 4S Ducted", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "4S", "Size khung/Cánh": "2.5\"", "Nhãn tương thích": "4S; CINE_25; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 7800000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Có vòng bảo vệ cánh, phù hợp quay sự kiện/indoor (giá mẫu)", "Giá cũ (VND)": 5900000, "Ghi chú cũ": "Đã qua sử dụng quay indoor, duct đẹp, kiểm tra O3 & RX ELRS chuẩn (giá mẫu)", "Trạng thái": "Order" },
  { SKU: "DRN-CINE35-01", "Tên dòng": "Cinewhoop 3.5\" 6S HD", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "6S", "Size khung/Cánh": "3.5\"", "Nhãn tương thích": "6S; CINE_35; XT60", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 11500000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Chở camera hành động gọn, kháng gió tốt (giá mẫu)", "Giá cũ (VND)": 8900000, "Ghi chú cũ": "Máy cũ lướt 90%, cánh hơi xước tặng kèm 1 bộ cánh mới (giá mẫu)", "Trạng thái": "Hết" },
@@ -2711,7 +2843,7 @@
  { SKU: "ACC-CHG-ALL", "Nhóm": "Sạc", "Tên sản phẩm": "Sạc cân bằng đa năng 2S–6S XT60", "Điện áp / Size": "2S-6S / XT60", "Nhãn tương thích": "2S; 4S; 6S; XT60; XT30", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Dùng kèm cáp chuyển nếu sạc XT30 (giá mẫu)", "Giá cũ (VND)": 820000, "Ghi chú cũ": "Sạc cân bằng lướt 95%, test sạc chuẩn xác, không kèm dây nguồn phụ (giá mẫu)", "Trạng thái": "Còn hàng" },
  { SKU: "ACC-PRP65-01", "Nhóm": "Cánh", "Tên sản phẩm": "Bộ 4 cánh 31mm trục 1.0mm (3 lá)", "Điện áp / Size": "65mm / 31mm", "Nhãn tương thích": "WHOOP_65", "Giá bán (VND)": 65000, "Link ảnh": "", "Ghi chú": "Thay thế nhanh cho Air65/Whoop 65mm (giá mẫu)", "Trạng thái": "Còn hàng" },
  { SKU: "ACC-PRP5-01", "Nhóm": "Cánh", "Tên sản phẩm": "Bộ 4 cánh 5\" Freestyle (PC bền)", "Điện áp / Size": "5 inch", "Nhãn tương thích": "FREE_5", "Giá bán (VND)": 75000, "Link ảnh": "", "Ghi chú": "Cánh 3 lá bền khi va chạm (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-FC1S-01", "Nhóm": "Linh kiện điện tử", "Tên sản phẩm": "Mạch AIO FC 1S 5A tích hợp ELRS (dự phòng)", "Điện áp / Size": "1S / 25.5x25.5mm", "Nhãn tương thích": "1S; WHOOP_65; WHOOP_75", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Linh kiện thay thế/nâng cấp dòng 1S whoop (giá mẫu)", "Giá cũ (VND)": 820000, "Ghi chú cũ": "Mạch tháo máy đã kiểm tra gyro/OSD/ELRS ngon lành, mối hàn đã làm sạch (giá mẫu)", "Trạng thái": "Order" },
+ { SKU: "ACC-FC1S-01", "Nhóm": "FC và ESC", "Tên sản phẩm": "Mạch AIO FC 1S 5A tích hợp ELRS (dự phòng)", "Điện áp / Size": "1S / 25.5x25.5mm", "Nhãn tương thích": "1S; WHOOP_65; WHOOP_75", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Linh kiện thay thế/nâng cấp dòng 1S whoop (giá mẫu)", "Giá cũ (VND)": 820000, "Ghi chú cũ": "Mạch tháo máy đã kiểm tra gyro/OSD/ELRS ngon lành, mối hàn đã làm sạch (giá mẫu)", "Trạng thái": "Order" },
  { SKU: "ACC-TX-01", "Nhóm": "Tay cầm", "Tên sản phẩm": "Tay điều khiển ELRS 2.4GHz nhỏ gọn", "Điện áp / Size": "Đa dụng", "Nhãn tương thích": "ALL", "Giá bán (VND)": 1950000, "Link ảnh": "", "Ghi chú": "Tương thích toàn bộ máy dùng RX ELRS 2.4GHz (giá mẫu)", "Giá cũ (VND)": 1390000, "Ghi chú cũ": "Tay điều khiển cũ 92%, gimbal nhạy không trôi, nút bấm tốt (giá mẫu)", "Trạng thái": "Còn hàng" },
  { SKU: "ACC-GGL-01", "Nhóm": "Kính/VRX", "Tên sản phẩm": "Kính FPV Analog phổ thông (dành cho người mới)", "Điện áp / Size": "Đa dụng / Analog", "Nhãn tương thích": "ALL", "Giá bán (VND)": 2200000, "Link ảnh": "", "Ghi chú": "Phù hợp các dòng analog 1S–5\" (giá mẫu)", "Giá cũ (VND)": 1550000, "Ghi chú cũ": "Kính Analog lướt 90%, màn rõ không điểm chết, đã thay mút mới (giá mẫu)", "Trạng thái": "Còn hàng" }
  ],
@@ -2722,11 +2854,12 @@
  { "Mã DV": "SRV-SET-01", "Tên dịch vụ": "Cài đặt Betaflight, bind ELRS & cập nhật Firmware", "Nhóm dịch vụ": "Cài đặt & Tune", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 150000, "Thời gian xử lý": "Trong ngày", "Mô tả phạm vi": "Cấu hình mode bay, failsafe, OSD cơ bản và kiểm tra hướng quay motor (giá mẫu)", "Link ảnh": "", "Trạng thái": "Nhận làm" },
  { "Mã DV": "SRV-TUN-01", "Tên dịch vụ": "Phân tích Blackbox & Tune PID / Filter chuyên sâu", "Nhóm dịch vụ": "Cài đặt & Tune", "Áp dụng cho / Điện áp - Size": "1S–6S", "Kiểu giá": "Từ mức", "Giá tham khảo (VND)": 350000, "Thời gian xử lý": "1–2 ngày", "Mô tả phạm vi": "Đọc log bằng PIDtoolbox Pro, tối ưu bộ lọc Gyro/D-term giảm rung/nóng motor (giá mẫu)", "Link ảnh": "", "Trạng thái": "Nhận làm" },
  { "Mã DV": "SRV-3DP-01", "Tên dịch vụ": "In 3D phụ kiện FPV (Canopy, Mount GPS/Cam, Vỏ hộp)", "Nhóm dịch vụ": "In 3D", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Báo sau kiểm tra", "Giá tham khảo (VND)": 60000, "Thời gian xử lý": "1–2 ngày", "Mô tả phạm vi": "In TPU/PLA theo file có sẵn hoặc đo vẽ tùy chỉnh theo kích thước khung (giá mẫu)", "Link ảnh": "", "Trạng thái": "Nhận làm" },
- { "Mã DV": "SRV-INS-01", "Tên dịch vụ": "Gói bảo dưỡng & vệ sinh định kỳ sau crash", "Nhóm dịch vụ": "Sửa chữa", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 120000, "Thời gian xử lý": "Trong ngày", "Mô tả phạm vi": "Kiểm tra độ rơ motor, mối hàn, khung nứt, thay cánh và test lại (giá mẫu)", "Link ảnh": "", "Trạng thái": "Nhận làm" }
+ { "Mã DV": "SRV-INS-01", "Tên dịch vụ": "Gói bảo dưỡng & vệ sinh định kỳ sau crash", "Nhóm dịch vụ": "Sửa chữa", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 120000, "Thời gian xử lý": "Trong ngày", "Mô tả phạm vi": "Kiểm tra độ rơ motor, mối hàn, khung nứt, thay cánh và test lại (giá mẫu)", "Link ảnh": "", "Trạng thái": "Nhận làm" },
+ { "Mã DV": "SRV-WPF-01", "Tên dịch vụ": "Dịch vụ chống nước (Phủ nano/keo chống ẩm mạch)", "Nhóm dịch vụ": "Chống nước", "Áp dụng cho / Điện áp - Size": "1S–6S / Tất cả", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 200000, "Thời gian xử lý": "1–2 ngày", "Mô tả phạm vi": "Phủ lớp bảo vệ chống ẩm/nước cho mạch FC, ESC, VTX và RX (chừa cổng USB, khe thẻ, cảm biến áp suất/mic); test hoạt động trước khi bàn giao.", "Link ảnh": "", "Trạng thái": "Nhận làm" }
  ],
  Combos: [
- { "Mã Combo": "CMB-1S-RTF", "Tên gói": "Gói Tập Bay 1S Whoop Đủ Bộ (RTF)", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, ACC-TX-01, ACC-GGL-01, SRV-SET-01", "Giá gốc (VND)": 8045000, "Giá combo (VND)": 7690000, "Tiết kiệm (VND)": 355000, "% Giảm": "4,4%", "Mô tả ngắn": "Đầy đủ máy, 4 pin, sạc, cánh dự phòng, tay cầm, kính và setup sẵn bay (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 5690000, "Ghi chú cũ": "Bộ combo hàng lướt (máy + tay + kính cũ test kỹ, riêng pin/cánh tặng thêm kiểm tra kỹ) (giá mẫu)", "Trạng thái": "Đang bán" },
- { "Mã Combo": "CMB-1S-BNF", "Tên gói": "Gói Whoop 65mm BNF + Pin & Sạc", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, SRV-SET-01", "Giá gốc (VND)": 3895000, "Giá combo (VND)": 3690000, "Tiết kiệm (VND)": 205000, "% Giảm": "5,3%", "Mô tả ngắn": "Phù hợp người đã có kính Analog và tay cầm ELRS 2.4GHz (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 2790000, "Ghi chú cũ": "Gói BNF cũ đầy đủ máy, sạc và 4 pin lướt Storage chuẩn (giá mẫu)", "Trạng thái": "Đang bán" },
+ { "Mã Combo": "CMB-1S-RTF", "Tên gói": "Gói Tập Bay 1S Whoop Đủ Bộ (RTF)", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, ACC-TX-01, ACC-GGL-01, SRV-SET-01", "Giá gốc (VND)": 8245000, "Giá combo (VND)": 6930000, "Tiết kiệm (VND)": 1315000, "% Giảm": "15,9%", "Mô tả ngắn": "Đầy đủ máy, 4 pin, sạc, cánh dự phòng, tay cầm, kính và setup sẵn bay (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 5690000, "Ghi chú cũ": "Bộ combo hàng lướt (máy + tay + kính cũ test kỹ, riêng pin/cánh tặng thêm kiểm tra kỹ) (giá mẫu)", "Trạng thái": "Đang bán" },
+ { "Mã Combo": "CMB-1S-BNF", "Tên gói": "Gói Whoop 65mm BNF + Pin & Sạc", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, SRV-SET-01", "Giá gốc (VND)": 4095000, "Giá combo (VND)": 2990000, "Tiết kiệm (VND)": 1105000, "% Giảm": "27,0%", "Mô tả ngắn": "Phù hợp người đã có kính Analog và tay cầm ELRS 2.4GHz (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 2790000, "Ghi chú cũ": "Gói BNF cũ đầy đủ máy, sạc và 4 pin lướt Storage chuẩn (giá mẫu)", "Trạng thái": "Đang bán" },
  { "Mã Combo": "CMB-5IN-PRO", "Tên gói": "Gói Freestyle 5\" 6S Sẵn Bay", "Điện áp / Size": "6S / 5\"", "Danh sách SKU kèm theo": "DRN-FRS5-01, ACC-BAT6S-01 (x2), ACC-CHG-ALL, ACC-PRP5-01 (x2), SRV-TUN-01", "Giá gốc (VND)": 9910000, "Giá combo (VND)": 9490000, "Tiết kiệm (VND)": 420000, "% Giảm": "4,2%", "Mô tả ngắn": "Bao gồm máy 5\", 2 pin 6S, sạc cân bằng, 2 bộ cánh và tune PID Blackbox (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 6990000, "Ghi chú cũ": "Gói 5\" 6S hàng lướt đã bảo dưỡng & tune PID Blackbox lại toàn bộ (giá mẫu)", "Trạng thái": "Order" },
  { "Mã Combo": "CMB-MAINT", "Tên gói": "Gói Phục Hồi & Tune Sau Crash", "Điện áp / Size": "Tất cả", "Danh sách SKU kèm theo": "SRV-INS-01, SRV-SET-01, SRV-TUN-01", "Giá gốc (VND)": 620000, "Giá combo (VND)": 550000, "Tiết kiệm (VND)": 70000, "% Giảm": "11,3%", "Mô tả ngắn": "Bảo dưỡng sau va chạm, kiểm tra Betaflight/ELRS và tune lại bộ lọc (giá mẫu)", "Link ảnh": "", "Trạng thái": "Đang bán" }
  ]
@@ -3053,6 +3186,10 @@
       state.activeTab = tabName;
       state.category = "Tất cả";
       state.search = "";
+      const si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      const csb = document.getElementById("clearSearchBtn");
+      if (csb) csb.classList.remove("show");
       document.querySelectorAll(".tab-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.tab === tabName);
       });
@@ -3286,7 +3423,7 @@
           cond: pr.cond,
           condLabel: pr.condLabel,
           name: a["Tên sản phẩm"],
-          sub: `${a.SKU} • ${pr.condLabel} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`,
+          sub: `${a.SKU} • ${pr.condLabel} • ${normalizeAccGroup(a["Nhóm"])} • ${a["Điện áp / Size"]}`,
           qty: entry.qty,
           unitPrice: pr.price,
           lineTotal: lt,
@@ -3511,11 +3648,25 @@
       }
     }
 
+    function normalizeAccGroup(group) {
+      const raw = String(group || "").trim();
+      if (/^linh\s*kiện\s*điện\s*tử$/i.test(raw)) return "FC và ESC";
+      return raw;
+    }
+
     function getCategoryOptions(tab) {
       const rows = state.data[tab].filter(r => !getStatusInfo(r["Trạng thái"]).hidden);
+      if (tab === "Accessories") {
+        const preset = Array.isArray(SHOP_CONFIG.accessoryCategories) ? SHOP_CONFIG.accessoryCategories : [];
+        const set = new Set(["Tất cả", ...preset]);
+        rows.forEach(r => {
+          const g = normalizeAccGroup(r["Nhóm"]);
+          if (g) set.add(g);
+        });
+        return Array.from(set);
+      }
       let key = "";
       if (tab === "Drones") key = "Phân khúc";
-      if (tab === "Accessories") key = "Nhóm";
       if (tab === "Services") key = "Nhóm dịch vụ";
       if (!key) return [];
       const set = new Set(["Tất cả"]);
@@ -3529,14 +3680,7 @@
       if (!cats.includes(state.category)) state.category = "Tất cả";
       const drone = getSelectedDroneRow();
 
-      let html = `
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input id="searchInput" type="search" value="${escapeHtml(state.search)}" placeholder="Tìm theo tên, SKU, điện áp (1S, 6S), kích cỡ..." />
-        </div>
-      `;
+      let html = "";
 
       if (cats.length > 1) {
         html += `<div class="chips-row">${cats.map(c =>
@@ -3569,11 +3713,6 @@
       }
 
       area.innerHTML = html;
-
-      document.getElementById("searchInput").addEventListener("input", e => {
-        state.search = e.target.value;
-        renderCards();
-      });
 
       area.querySelectorAll("[data-cat]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -3713,8 +3852,12 @@
 
       let rows = state.data[state.activeTab].filter(r => !getStatusInfo(r["Trạng thái"]).hidden);
       if (state.category !== "Tất cả") {
-        const key = state.activeTab === "Drones" ? "Phân khúc" : state.activeTab === "Accessories" ? "Nhóm" : "Nhóm dịch vụ";
-        rows = rows.filter(r => r[key] === state.category);
+        if (state.activeTab === "Accessories") {
+          rows = rows.filter(r => normalizeAccGroup(r["Nhóm"]) === state.category);
+        } else {
+          const key = state.activeTab === "Drones" ? "Phân khúc" : "Nhóm dịch vụ";
+          rows = rows.filter(r => r[key] === state.category);
+        }
       }
       if (state.activeTab === "Accessories" && drone && state.onlyCompatible) {
         rows = rows.filter(r => isAccCompatible(r, drone));
@@ -3729,12 +3872,17 @@
       countEl.textContent = `${rows.length} mục`;
 
       if (!rows.length) {
-        const resetHint = (state.activeTab === "Accessories" && drone && state.onlyCompatible)
-          ? `<button class="act-btn" id="showAllAccBtn" type="button">Hiện toàn bộ phụ kiện</button>`
-          : "";
-        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.${resetHint ? "<br/>" + resetHint : ""}</div>`;
+        let resetHint = "";
+        if (state.activeTab === "Accessories" && drone && state.onlyCompatible) {
+          resetHint = `<button class="act-btn" id="showAllAccBtn" type="button">Hiện toàn bộ phụ kiện</button>`;
+        } else if (state.category !== "Tất cả") {
+          resetHint = `<button class="act-btn" id="resetCatBtn" type="button">Xem tất cả trong mục này</button>`;
+        }
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Chưa có sản phẩm phù hợp với bộ lọc hiện tại.${resetHint ? "<br/>" + resetHint : ""}</div>`;
         const b = document.getElementById("showAllAccBtn");
         if (b) b.addEventListener("click", () => { state.onlyCompatible = false; renderControls(); renderCards(); });
+        const rc = document.getElementById("resetCatBtn");
+        if (rc) rc.addEventListener("click", () => { state.category = "Tất cả"; renderControls(); renderCards(); });
         return;
       }
 
@@ -3812,11 +3960,11 @@
           const priceLabelForLb = pr.isQuoteNeeded ? "Cũ: Báo giá Zalo" : `${pr.condLabel}: ${fmtVND(pr.price)}`;
           return `
             <article class="card ${(qty > 0 || otherQty > 0) ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(a, a["Tên sản phẩm"], `${a.SKU} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`, priceLabelForLb)}
+              ${renderMediaHtml(a, a["Tên sản phẩm"], `${a.SKU} • ${normalizeAccGroup(a["Nhóm"])} • ${a["Điện áp / Size"]}`, priceLabelForLb)}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">${escapeHtml(a["Tên sản phẩm"])}</h3>
-                  <div class="card-sku">${escapeHtml(a.SKU)} • ${escapeHtml(a["Nhóm"])}</div>
+                  <div class="card-sku">${escapeHtml(a.SKU)} • ${escapeHtml(normalizeAccGroup(a["Nhóm"]))}</div>
                 </div>
                 <span class="badge ${st.cls}">${escapeHtml(st.label)}</span>
               </div>
@@ -4374,6 +4522,47 @@
       if (guideModal.classList.contains("open")) { closeGuideModal(); return; }
       if (quoteModal.classList.contains("open")) { quoteModal.classList.remove("open"); }
     });
+
+    /* --- Thanh tìm kiếm trên đầu trang & đồng bộ vị trí sticky tab bar --- */
+    const headerSearchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    if (headerSearchInput) {
+      headerSearchInput.addEventListener("input", e => {
+        state.search = e.target.value;
+        if (clearSearchBtn) clearSearchBtn.classList.toggle("show", Boolean(state.search));
+        renderCards();
+      });
+      headerSearchInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          const headEl = document.getElementById("sectionTitle");
+          const tb = document.querySelector(".topbar");
+          const tw = document.querySelector(".tabs-wrap");
+          if (headEl) {
+            const offset = ((tb ? tb.offsetHeight : 0) + (tw ? tw.offsetHeight : 0) + 12);
+            const y = headEl.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+          }
+        }
+      });
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener("click", () => {
+        state.search = "";
+        if (headerSearchInput) {
+          headerSearchInput.value = "";
+          headerSearchInput.focus();
+        }
+        clearSearchBtn.classList.remove("show");
+        renderCards();
+      });
+    }
+    function syncStickyHeaderOffset() {
+      const tb = document.querySelector(".topbar");
+      const tw = document.querySelector(".tabs-wrap");
+      if (tb && tw) tw.style.top = `${tb.offsetHeight}px`;
+    }
+    window.addEventListener("resize", syncStickyHeaderOffset);
+    syncStickyHeaderOffset();
 
     // Khởi chạy
     renderAll();
