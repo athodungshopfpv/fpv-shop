@@ -219,6 +219,38 @@
     .sync-dot.live { background: #34d399; box-shadow: 0 0 8px #34d399; }
     .sync-dot.err { background: var(--red-bright); }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .guide-toggle {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(217, 119, 6, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 34px;
+      transition: all 0.16s;
+    }
+    .guide-toggle:hover { background: rgba(251, 191, 36, 0.28); border-color: #fde68a; }
+    .guide-toggle:active { transform: scale(0.96); }
+    .label-short { display: none; }
+    @media (max-width: 460px) {
+      .brand-mark { width: 40px; height: 40px; }
+      .brand-title { font-size: 13.5px; }
+      .guide-toggle, .snow-toggle { padding: 5px 8px; font-size: 11px; min-height: 32px; }
+      .label-full { display: none; }
+      .label-short { display: inline; }
+    }
     .snow-toggle {
       background: rgba(240, 249, 255, 0.08);
       border: 1px solid rgba(186, 230, 253, 0.35);
@@ -1557,6 +1589,232 @@
       100% { opacity: 1; }
     }
 
+    /* Greeting Action Pills Row */
+    .greeting-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .greeting-actions .zalo-pill-link { margin-top: 0; }
+    .guide-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform 0.14s, background 0.14s;
+    }
+    .guide-pill-btn:hover { background: rgba(251, 191, 36, 0.26); transform: translateY(-1px); }
+
+    /* Condition Filter Row (Tất cả / New / Cũ) */
+    .cond-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .cond-filter-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+    .cond-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 30px;
+      transition: all 0.15s;
+    }
+    .cond-chip.active {
+      background: var(--emerald-soft);
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+    .cond-chip.cond-used.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #fef3c7;
+    }
+
+    /* Per-Card New / Cũ Attribute Selector */
+    .cond-switcher-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .cond-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(6, 18, 16, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .cond-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .cond-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .cond-btn.is-new.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.22));
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #ecfdf5;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.18);
+    }
+    .cond-btn.is-used.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(180, 83, 9, 0.25));
+      border-color: rgba(251, 191, 36, 0.75);
+      color: #fef3c7;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.2);
+    }
+    .cond-save-mini {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.85);
+      color: #fff;
+    }
+    .used-note-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(12, 32, 27, 0.92));
+      border: 1px dashed rgba(251, 191, 36, 0.6);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #fef3c7;
+      line-height: 1.45;
+    }
+    .used-note-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .used-note-text { color: #f5ecd2; margin: 0; }
+    .other-cond-hint {
+      font-size: 11px;
+      color: #6ee7b7;
+      font-weight: 600;
+      padding-left: 2px;
+    }
+    .cond-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .cond-badge-inline.new { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .cond-badge-inline.used { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.5); }
+
+    /* Step-by-Step Usage Guide Modal */
+    .guide-backdrop { z-index: 76; }
+    .guide-sheet {
+      max-width: 580px;
+      border-color: rgba(251, 191, 36, 0.6);
+    }
+    .guide-intro {
+      margin: 0;
+      font-size: 13px;
+      color: #d6e9e1;
+      line-height: 1.45;
+    }
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .guide-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e11d48, #b91c1c);
+      border: 1.5px solid rgba(254, 243, 199, 0.7);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+    }
+    .guide-step-body { min-width: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .guide-step-body strong.st-title {
+      display: block;
+      font-size: 13.5px;
+      color: #fef3c7;
+      margin-bottom: 2px;
+    }
+    .guide-legend {
+      background: rgba(6, 18, 16, 0.78);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #d6e9e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-reopen-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 2px 0 0;
+    }
+    .guide-reopen-hint strong { color: var(--gold); }
+
     @media (prefers-reduced-motion: reduce) {
       .brand-title, .snow-toggle .flake-icon, .bulb, .xmas-ornament,
       .deco-sway-a, .deco-sway-b, .deco-float, .deco-twinkle { animation: none; }
@@ -1934,10 +2192,17 @@
           </div>
         </div>
       </div>
-      <button class="snow-toggle" id="snowToggleBtn" type="button" aria-pressed="true" aria-label="Bật hoặc tắt hiệu ứng tuyết rơi">
-        <span class="flake-icon">❄</span>
-        <span id="snowToggleLabel">Tuyết</span>
-      </button>
+      <div class="topbar-actions">
+        <button class="guide-toggle" id="openGuideBtn" type="button" aria-haspopup="dialog" aria-label="Mở hướng dẫn đặt hàng">
+          <span aria-hidden="true">📖</span>
+          <span class="label-full">Hướng dẫn</span>
+          <span class="label-short">H.dẫn</span>
+        </button>
+        <button class="snow-toggle" id="snowToggleBtn" type="button" aria-pressed="true" aria-label="Bật hoặc tắt hiệu ứng tuyết rơi">
+          <span class="flake-icon">❄</span>
+          <span id="snowToggleLabel">Tuyết</span>
+        </button>
+      </div>
     </div>
     <!-- Twinkling Christmas Lights Garland -->
     <div class="lights-garland" aria-hidden="true">
@@ -1979,7 +2244,10 @@
         <span class="xmas-kicker">❄ Mùa Giáng Sinh 2026</span>
         <h2 class="xmas-title">Merry Christmas &amp; Happy Flying!</h2>
         <p class="xmas-desc">Chọn nhanh dòng drone FPV, tự lọc phụ kiện tương thích điện áp/size, tick dịch vụ build/tune/in 3D rồi copy báo giá gửi Zalo.</p>
-        <a class="zalo-pill-link" href="https://zalo.me/0967922047" target="_blank" rel="noopener noreferrer">💬 Zalo tư vấn &amp; đặt hàng: 0967922047</a>
+        <div class="greeting-actions">
+          <a class="zalo-pill-link" href="https://zalo.me/0967922047" target="_blank" rel="noopener noreferrer">💬 Zalo: 0967922047</a>
+          <button class="guide-pill-btn" id="bannerGuideBtn" type="button">📖 Xem hướng dẫn mua</button>
+        </div>
       </div>
       <svg class="xmas-ornament" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="32" y1="0" x2="32" y2="14" stroke="#fbbf24" stroke-width="2"/>
@@ -2101,6 +2369,65 @@
     </div>
   </div>
 
+  <!-- STEP-BY-STEP USAGE GUIDE MODAL (auto-opens on load, closable & reopenable) -->
+  <div class="backdrop guide-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="sheet guide-sheet">
+      <div class="sheet-head">
+        <h3 id="guideModalTitle">📖 Hướng dẫn chọn hàng &amp; gửi Zalo</h3>
+        <button class="close-btn" id="closeGuideBtn" type="button" aria-label="Đóng hướng dẫn">×</button>
+      </div>
+      <div class="sheet-body">
+        <p class="guide-intro">Chào mừng bạn đến với <strong>A THỢ ĐỤNG FPV SHOP</strong>! Làm theo 5 bước nhanh dưới đây để chọn đúng cấu hình và nhận báo giá qua Zalo:</p>
+        <ol class="guide-steps">
+          <li class="guide-step">
+            <span class="guide-num">1</span>
+            <div class="guide-step-body">
+              <strong class="st-title">Chọn danh mục sản phẩm</strong>
+              Chuyển giữa 4 tab <strong>Drones</strong>, <strong>Phụ kiện</strong>, <strong>Dịch vụ</strong> và <strong>Combo</strong> (hoặc chạm thẳng vào 4 thẻ ảnh danh mục phía trên).
+            </div>
+          </li>
+          <li class="guide-step">
+            <span class="guide-num">2</span>
+            <div class="guide-step-body">
+              <strong class="st-title">Chọn phân loại New (Mới) hoặc Cũ</strong>
+              Trên từng thẻ sản phẩm, bấm nút <strong>✨ New</strong> hoặc <strong>♻️ Cũ</strong> — <strong>giá sẽ tự động đổi theo</strong>. Khi chọn <strong>Cũ</strong>, hãy đọc kỹ ô <strong>Ghi chú sản phẩm cũ</strong> ngay bên dưới (tình trạng, phụ kiện kèm theo, bảo hành).
+            </div>
+          </li>
+          <li class="guide-step">
+            <span class="guide-num">3</span>
+            <div class="guide-step-body">
+              <strong class="st-title">Lọc phụ kiện tương thích (nếu chọn Drone)</strong>
+              Khi chọn 1 dòng drone, tab <strong>Phụ kiện</strong> sẽ tự gợi ý pin/sạc/cánh khớp điện áp &amp; size (<code>1S</code>, <code>4S</code>, <code>6S</code>, <code>BT2.0</code>, <code>XT30</code>, <code>XT60</code>) và cảnh báo nếu lệch chuẩn VTX/kính.
+            </div>
+          </li>
+          <li class="guide-step">
+            <span class="guide-num">4</span>
+            <div class="guide-step-body">
+              <strong class="st-title">Thêm dịch vụ &amp; kiểm tra tổng tạm tính</strong>
+              Qua tab <strong>Dịch vụ</strong> tick thêm công build, sửa chữa, cài Betaflight/ELRS, tune PID hoặc in 3D (nếu cần). Xem tổng tiền ở thanh dưới cùng rồi bấm <strong>Xem &amp; Copy Zalo</strong>.
+            </div>
+          </li>
+          <li class="guide-step">
+            <span class="guide-num">5</span>
+            <div class="guide-step-body">
+              <strong class="st-title">Copy báo giá &amp; gửi Zalo chốt đơn</strong>
+              Điền tên/SĐT/ghi chú thêm (không bắt buộc), bấm <strong>Copy báo giá</strong> → bấm <strong>Mở Zalo</strong> (<strong>0967922047</strong>) → <strong>dán (Paste)</strong> tin nhắn vào khung chat gửi shop để kiểm tra kho và chốt đơn!
+            </div>
+          </li>
+        </ol>
+        <div class="guide-legend">
+          <div><span class="cond-badge-inline new" style="margin-left:0;">✨ New</span> Hàng mới nguyên / build mới linh kiện new.</div>
+          <div><span class="cond-badge-inline used" style="margin-left:0;">♻️ Cũ</span> Hàng đã qua sử dụng, đã kiểm tra trước khi giao — xem rõ ghi chú riêng của từng máy.</div>
+        </div>
+        <p class="guide-reopen-hint">Sau khi tắt, bạn luôn có thể mở lại bảng này bằng nút <strong>📖 Hướng dẫn</strong> ở góc trên bên phải.</p>
+      </div>
+      <div class="sheet-foot">
+        <button class="sheet-btn" id="guideCloseSecondaryBtn" type="button" style="flex:0 0 auto;min-width:96px;">Đóng</button>
+        <button class="sheet-btn primary" id="startShopBtn" type="button">Đã hiểu, bắt đầu chọn mua 🎄</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2126,6 +2453,11 @@
       // Đặt 4 ảnh tải về vào thư mục "images/" cạnh file index.html (hỗ trợ cả .png và .jpg),
       // hoặc dán link ảnh trực tiếp / link chia sẻ Google Drive vào đây.
       // Nếu chưa có file ảnh, web tự hiển thị tranh minh họa SVG Giáng sinh cực gọn (không bị lỗi ảnh).
+      // Ghi chú mặc định cho sản phẩm Cũ (tự dùng khi ô "Ghi chú cũ" trên Google Sheets đang để trống)
+      usedDefaultNote: "Hàng đã qua sử dụng, shop đã kiểm tra hoạt động ổn định trước khi giao. Nhắn Zalo 0967922047 để xem ảnh/video thực tế.",
+      usedDefaultNoteNoPrice: "Chưa niêm yết giá cố định cho bản cũ. Bạn vẫn có thể chọn vào báo giá để shop kiểm tra hàng lướt sẵn kho & báo giá qua Zalo.",
+      // Tự động mở bảng Hướng dẫn sử dụng ngay khi khách vào web (true = bật, false = tắt)
+      autoOpenGuideOnLoad: true,
       categoryImages: {
         Drones: "images/drones.png",
         Accessories: "images/accessories.png",
@@ -2362,26 +2694,26 @@
  ===================================================================== */
  const FALLBACK_DATA = {
  Drones: [
- { SKU: "DRN-WHP65-01", "Tên dòng": "Air65 1S Brushless Whoop", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "65mm", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2650000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Bay trong nhà & sân nhỏ, khung nhẹ, FC AIO tích hợp ELRS (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "DRN-WHP75-01", "Tên dòng": "Whoop 75mm 1S Pro", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "75mm", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2950000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Linh hoạt bay trong nhà và ngoài trời ít gió (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "DRN-TPK3-01", "Tên dòng": "Toothpick 3\" 2S Custom", "Phân khúc": "Toothpick", "Phiên bản": "Custom", "Điện áp": "2S", "Size khung/Cánh": "3\"", "Nhãn tương thích": "2S; TOOTH_3; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 3900000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Build nhẹ công viên, có sẵn tune Betaflight cơ bản (giá mẫu)", "Trạng thái": "Order" },
- { SKU: "DRN-CINE25-01", "Tên dòng": "Cinewhoop 2.5\" 4S Ducted", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "4S", "Size khung/Cánh": "2.5\"", "Nhãn tương thích": "4S; CINE_25; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 7800000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Có vòng bảo vệ cánh, phù hợp quay sự kiện/indoor (giá mẫu)", "Trạng thái": "Order" },
- { SKU: "DRN-CINE35-01", "Tên dòng": "Cinewhoop 3.5\" 6S HD", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "6S", "Size khung/Cánh": "3.5\"", "Nhãn tương thích": "6S; CINE_35; XT60", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 11500000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Chở camera hành động gọn, kháng gió tốt (giá mẫu)", "Trạng thái": "Hết" },
- { SKU: "DRN-FRS5-01", "Tên dòng": "Freestyle 5\" 6S Build", "Phân khúc": "Freestyle", "Phiên bản": "Custom", "Điện áp": "6S", "Size khung/Cánh": "5\"", "Nhãn tương thích": "6S; FREE_5; XT60", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 6900000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Khung carbon 5 inch, build & hàn chuẩn sạch, dễ thay linh kiện (giá mẫu)", "Trạng thái": "Còn hàng" }
+ { SKU: "DRN-WHP65-01", "Tên dòng": "Air65 1S Brushless Whoop", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "65mm", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2650000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Bay trong nhà & sân nhỏ, khung nhẹ, FC AIO tích hợp ELRS (giá mẫu)", "Giá cũ (VND)": 1450000, "Ghi chú cũ": "Máy lướt ~95%, bay mượt, đã test đủ 4 motor & VTX; bao test 3 ngày (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "DRN-WHP75-01", "Tên dòng": "Whoop 75mm 1S Pro", "Phân khúc": "Tiny Whoop", "Phiên bản": "BNF", "Điện áp": "1S", "Size khung/Cánh": "75mm", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 2950000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Linh hoạt bay trong nhà và ngoài trời ít gió (giá mẫu)", "Giá cũ (VND)": 2150000, "Ghi chú cũ": "Ngoại hình 92%, xước nhẹ vòng bảo vệ cánh, bay ổn định; kèm dây BT2.0 zin (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "DRN-TPK3-01", "Tên dòng": "Toothpick 3\" 2S Custom", "Phân khúc": "Toothpick", "Phiên bản": "Custom", "Điện áp": "2S", "Size khung/Cánh": "3\"", "Nhãn tương thích": "2S; TOOTH_3; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 3900000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Build nhẹ công viên, có sẵn tune Betaflight cơ bản (giá mẫu)", "Giá cũ (VND)": 2950000, "Ghi chú cũ": "Bản test demo shop, khung còn nguyên vẹn, đã vệ sinh & tune lại (giá mẫu)", "Trạng thái": "Order" },
+ { SKU: "DRN-CINE25-01", "Tên dòng": "Cinewhoop 2.5\" 4S Ducted", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "4S", "Size khung/Cánh": "2.5\"", "Nhãn tương thích": "4S; CINE_25; XT30", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 7800000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Có vòng bảo vệ cánh, phù hợp quay sự kiện/indoor (giá mẫu)", "Giá cũ (VND)": 5900000, "Ghi chú cũ": "Đã qua sử dụng quay indoor, duct đẹp, kiểm tra O3 & RX ELRS chuẩn (giá mẫu)", "Trạng thái": "Order" },
+ { SKU: "DRN-CINE35-01", "Tên dòng": "Cinewhoop 3.5\" 6S HD", "Phân khúc": "Cinewhoop", "Phiên bản": "Custom", "Điện áp": "6S", "Size khung/Cánh": "3.5\"", "Nhãn tương thích": "6S; CINE_35; XT60", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "DJI O3", "Giá bán (VND)": 11500000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Chở camera hành động gọn, kháng gió tốt (giá mẫu)", "Giá cũ (VND)": 8900000, "Ghi chú cũ": "Máy cũ lướt 90%, cánh hơi xước tặng kèm 1 bộ cánh mới (giá mẫu)", "Trạng thái": "Hết" },
+ { SKU: "DRN-FRS5-01", "Tên dòng": "Freestyle 5\" 6S Build", "Phân khúc": "Freestyle", "Phiên bản": "Custom", "Điện áp": "6S", "Size khung/Cánh": "5\"", "Nhãn tương thích": "6S; FREE_5; XT60", "Chuẩn RX": "ELRS 2.4GHz", "Hệ thống VTX": "Analog", "Giá bán (VND)": 6900000, "Link ảnh": "", "Link video test": "", "Ghi chú ngắn": "Khung carbon 5 inch, build & hàn chuẩn sạch, dễ thay linh kiện (giá mẫu)", "Giá cũ (VND)": 4950000, "Ghi chú cũ": "Khung carbon cũ xước nhẹ gầm, mạch FC/ESC zin sạch, bay bốc (giá mẫu)", "Trạng thái": "Còn hàng" }
  ],
  Accessories: [
- { SKU: "ACC-BAT1S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiHV 1S 300mAh BT2.0", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Giá bán (VND)": 110000, "Link ảnh": "", "Ghi chú": "Pin nhỏ nhẹ tối ưu cho 65mm (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-BAT1S-02", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiHV 1S 450mAh BT2.0", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Giá bán (VND)": 135000, "Link ảnh": "", "Ghi chú": "Tăng thời gian bay cho 75mm (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-BAT2S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 2S 550mAh XT30", "Điện áp / Size": "2S / XT30", "Nhãn tương thích": "2S; TOOTH_3; XT30", "Giá bán (VND)": 260000, "Link ảnh": "", "Ghi chú": "Dành cho dòng Toothpick 2S (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-BAT4S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 4S 850mAh XT30", "Điện áp / Size": "4S / XT30", "Nhãn tương thích": "4S; CINE_25; XT30", "Giá bán (VND)": 420000, "Link ảnh": "", "Ghi chú": "Phù hợp Cinewhoop 2.5\" 4S (giá mẫu)", "Trạng thái": "Order" },
- { SKU: "ACC-BAT6S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 6S 1300mAh XT60", "Điện áp / Size": "6S / XT60", "Nhãn tương thích": "6S; CINE_35; FREE_5; XT60", "Giá bán (VND)": 680000, "Link ảnh": "", "Ghi chú": "Xả cao cho Freestyle 5\" / Cinewhoop 3.5\" (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-CHG1S-01", "Nhóm": "Sạc", "Tên sản phẩm": "Sạc 1S 6 cổng BT2.0 (có chế độ Storage)", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; BT2.0", "Giá bán (VND)": 590000, "Link ảnh": "", "Ghi chú": "Tự ngắt, bảo vệ tuổi thọ pin LiHV (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-CHG-ALL", "Nhóm": "Sạc", "Tên sản phẩm": "Sạc cân bằng đa năng 2S–6S XT60", "Điện áp / Size": "2S-6S / XT60", "Nhãn tương thích": "2S; 4S; 6S; XT60; XT30", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Dùng kèm cáp chuyển nếu sạc XT30 (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "ACC-BAT1S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiHV 1S 300mAh BT2.0", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; WHOOP_65; BT2.0", "Giá bán (VND)": 110000, "Link ảnh": "", "Ghi chú": "Pin nhỏ nhẹ tối ưu cho 65mm (giá mẫu)", "Giá cũ (VND)": 65000, "Ghi chú cũ": "Pin lướt ~15 chu kỳ, nội trở ổn, đã lưu điện Storage 3.85V (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "ACC-BAT1S-02", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiHV 1S 450mAh BT2.0", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; WHOOP_75; BT2.0", "Giá bán (VND)": 135000, "Link ảnh": "", "Ghi chú": "Tăng thời gian bay cho 75mm (giá mẫu)", "Giá cũ (VND)": 80000, "Ghi chú cũ": "Pin đã qua sử dụng ~10 chu kỳ, không phồng, xả tốt (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "ACC-BAT2S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 2S 550mAh XT30", "Điện áp / Size": "2S / XT30", "Nhãn tương thích": "2S; TOOTH_3; XT30", "Giá bán (VND)": 260000, "Link ảnh": "", "Ghi chú": "Dành cho dòng Toothpick 2S (giá mẫu)", "Giá cũ (VND)": 175000, "Ghi chú cũ": "Pin cũ còn cứng cell, lệch áp nhỏ hơn 0.02V, jack XT30 chặt (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "ACC-BAT4S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 4S 850mAh XT30", "Điện áp / Size": "4S / XT30", "Nhãn tương thích": "4S; CINE_25; XT30", "Giá bán (VND)": 420000, "Link ảnh": "", "Ghi chú": "Phù hợp Cinewhoop 2.5\" 4S (giá mẫu)", "Giá cũ (VND)": 290000, "Ghi chú cũ": "Pin lướt ~20 chu kỳ, ngoại hình 90%, đã kiểm tra nội trở (giá mẫu)", "Trạng thái": "Order" },
+ { SKU: "ACC-BAT6S-01", "Nhóm": "Pin", "Tên sản phẩm": "Pin LiPo 6S 1300mAh XT60", "Điện áp / Size": "6S / XT60", "Nhãn tương thích": "6S; CINE_35; FREE_5; XT60", "Giá bán (VND)": 680000, "Link ảnh": "", "Ghi chú": "Xả cao cho Freestyle 5\" / Cinewhoop 3.5\" (giá mẫu)", "Giá cũ (VND)": 450000, "Ghi chú cũ": "Pin 6S cũ còn khỏe, không phồng cell, phù hợp tập bay freestyle (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "ACC-CHG1S-01", "Nhóm": "Sạc", "Tên sản phẩm": "Sạc 1S 6 cổng BT2.0 (có chế độ Storage)", "Điện áp / Size": "1S / BT2.0", "Nhãn tương thích": "1S; BT2.0", "Giá bán (VND)": 590000, "Link ảnh": "", "Ghi chú": "Tự ngắt, bảo vệ tuổi thọ pin LiHV (giá mẫu)", "Giá cũ (VND)": 420000, "Ghi chú cũ": "Sạc cũ hoạt động đủ 6 cổng, màn hình sáng rõ, trầy nhẹ vỏ (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "ACC-CHG-ALL", "Nhóm": "Sạc", "Tên sản phẩm": "Sạc cân bằng đa năng 2S–6S XT60", "Điện áp / Size": "2S-6S / XT60", "Nhãn tương thích": "2S; 4S; 6S; XT60; XT30", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Dùng kèm cáp chuyển nếu sạc XT30 (giá mẫu)", "Giá cũ (VND)": 820000, "Ghi chú cũ": "Sạc cân bằng lướt 95%, test sạc chuẩn xác, không kèm dây nguồn phụ (giá mẫu)", "Trạng thái": "Còn hàng" },
  { SKU: "ACC-PRP65-01", "Nhóm": "Cánh", "Tên sản phẩm": "Bộ 4 cánh 31mm trục 1.0mm (3 lá)", "Điện áp / Size": "65mm / 31mm", "Nhãn tương thích": "WHOOP_65", "Giá bán (VND)": 65000, "Link ảnh": "", "Ghi chú": "Thay thế nhanh cho Air65/Whoop 65mm (giá mẫu)", "Trạng thái": "Còn hàng" },
  { SKU: "ACC-PRP5-01", "Nhóm": "Cánh", "Tên sản phẩm": "Bộ 4 cánh 5\" Freestyle (PC bền)", "Điện áp / Size": "5 inch", "Nhãn tương thích": "FREE_5", "Giá bán (VND)": 75000, "Link ảnh": "", "Ghi chú": "Cánh 3 lá bền khi va chạm (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-FC1S-01", "Nhóm": "Linh kiện điện tử", "Tên sản phẩm": "Mạch AIO FC 1S 5A tích hợp ELRS (dự phòng)", "Điện áp / Size": "1S / 25.5x25.5mm", "Nhãn tương thích": "1S; WHOOP_65; WHOOP_75", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Linh kiện thay thế/nâng cấp dòng 1S whoop (giá mẫu)", "Trạng thái": "Order" },
- { SKU: "ACC-TX-01", "Nhóm": "Tay cầm", "Tên sản phẩm": "Tay điều khiển ELRS 2.4GHz nhỏ gọn", "Điện áp / Size": "Đa dụng", "Nhãn tương thích": "ALL", "Giá bán (VND)": 1950000, "Link ảnh": "", "Ghi chú": "Tương thích toàn bộ máy dùng RX ELRS 2.4GHz (giá mẫu)", "Trạng thái": "Còn hàng" },
- { SKU: "ACC-GGL-01", "Nhóm": "Kính/VRX", "Tên sản phẩm": "Kính FPV Analog phổ thông (dành cho người mới)", "Điện áp / Size": "Đa dụng / Analog", "Nhãn tương thích": "ALL", "Giá bán (VND)": 2200000, "Link ảnh": "", "Ghi chú": "Phù hợp các dòng analog 1S–5\" (giá mẫu)", "Trạng thái": "Còn hàng" }
+ { SKU: "ACC-FC1S-01", "Nhóm": "Linh kiện điện tử", "Tên sản phẩm": "Mạch AIO FC 1S 5A tích hợp ELRS (dự phòng)", "Điện áp / Size": "1S / 25.5x25.5mm", "Nhãn tương thích": "1S; WHOOP_65; WHOOP_75", "Giá bán (VND)": 1150000, "Link ảnh": "", "Ghi chú": "Linh kiện thay thế/nâng cấp dòng 1S whoop (giá mẫu)", "Giá cũ (VND)": 820000, "Ghi chú cũ": "Mạch tháo máy đã kiểm tra gyro/OSD/ELRS ngon lành, mối hàn đã làm sạch (giá mẫu)", "Trạng thái": "Order" },
+ { SKU: "ACC-TX-01", "Nhóm": "Tay cầm", "Tên sản phẩm": "Tay điều khiển ELRS 2.4GHz nhỏ gọn", "Điện áp / Size": "Đa dụng", "Nhãn tương thích": "ALL", "Giá bán (VND)": 1950000, "Link ảnh": "", "Ghi chú": "Tương thích toàn bộ máy dùng RX ELRS 2.4GHz (giá mẫu)", "Giá cũ (VND)": 1390000, "Ghi chú cũ": "Tay điều khiển cũ 92%, gimbal nhạy không trôi, nút bấm tốt (giá mẫu)", "Trạng thái": "Còn hàng" },
+ { SKU: "ACC-GGL-01", "Nhóm": "Kính/VRX", "Tên sản phẩm": "Kính FPV Analog phổ thông (dành cho người mới)", "Điện áp / Size": "Đa dụng / Analog", "Nhãn tương thích": "ALL", "Giá bán (VND)": 2200000, "Link ảnh": "", "Ghi chú": "Phù hợp các dòng analog 1S–5\" (giá mẫu)", "Giá cũ (VND)": 1550000, "Ghi chú cũ": "Kính Analog lướt 90%, màn rõ không điểm chết, đã thay mút mới (giá mẫu)", "Trạng thái": "Còn hàng" }
  ],
  Services: [
  { "Mã DV": "SRV-BLD-01", "Tên dịch vụ": "Công lắp ráp & hàn Tiny Whoop / Toothpick", "Nhóm dịch vụ": "Build mới", "Áp dụng cho / Điện áp - Size": "1S–2S / 65mm–3\"", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 250000, "Thời gian xử lý": "1–2 ngày", "Mô tả phạm vi": "Hàn mạch AIO, căn gọn dây, test bay thử bàn giao (giá mẫu)", "Link ảnh": "", "Trạng thái": "Nhận làm" },
@@ -2393,9 +2725,9 @@
  { "Mã DV": "SRV-INS-01", "Tên dịch vụ": "Gói bảo dưỡng & vệ sinh định kỳ sau crash", "Nhóm dịch vụ": "Sửa chữa", "Áp dụng cho / Điện áp - Size": "Tất cả", "Kiểu giá": "Cố định", "Giá tham khảo (VND)": 120000, "Thời gian xử lý": "Trong ngày", "Mô tả phạm vi": "Kiểm tra độ rơ motor, mối hàn, khung nứt, thay cánh và test lại (giá mẫu)", "Link ảnh": "", "Trạng thái": "Nhận làm" }
  ],
  Combos: [
- { "Mã Combo": "CMB-1S-RTF", "Tên gói": "Gói Tập Bay 1S Whoop Đủ Bộ (RTF)", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, ACC-TX-01, ACC-GGL-01, SRV-SET-01", "Giá gốc (VND)": 8045000, "Giá combo (VND)": 7690000, "Tiết kiệm (VND)": 355000, "% Giảm": "4,4%", "Mô tả ngắn": "Đầy đủ máy, 4 pin, sạc, cánh dự phòng, tay cầm, kính và setup sẵn bay (giá mẫu)", "Link ảnh": "", "Trạng thái": "Đang bán" },
- { "Mã Combo": "CMB-1S-BNF", "Tên gói": "Gói Whoop 65mm BNF + Pin & Sạc", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, SRV-SET-01", "Giá gốc (VND)": 3895000, "Giá combo (VND)": 3690000, "Tiết kiệm (VND)": 205000, "% Giảm": "5,3%", "Mô tả ngắn": "Phù hợp người đã có kính Analog và tay cầm ELRS 2.4GHz (giá mẫu)", "Link ảnh": "", "Trạng thái": "Đang bán" },
- { "Mã Combo": "CMB-5IN-PRO", "Tên gói": "Gói Freestyle 5\" 6S Sẵn Bay", "Điện áp / Size": "6S / 5\"", "Danh sách SKU kèm theo": "DRN-FRS5-01, ACC-BAT6S-01 (x2), ACC-CHG-ALL, ACC-PRP5-01 (x2), SRV-TUN-01", "Giá gốc (VND)": 9910000, "Giá combo (VND)": 9490000, "Tiết kiệm (VND)": 420000, "% Giảm": "4,2%", "Mô tả ngắn": "Bao gồm máy 5\", 2 pin 6S, sạc cân bằng, 2 bộ cánh và tune PID Blackbox (giá mẫu)", "Link ảnh": "", "Trạng thái": "Order" },
+ { "Mã Combo": "CMB-1S-RTF", "Tên gói": "Gói Tập Bay 1S Whoop Đủ Bộ (RTF)", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, ACC-TX-01, ACC-GGL-01, SRV-SET-01", "Giá gốc (VND)": 8045000, "Giá combo (VND)": 7690000, "Tiết kiệm (VND)": 355000, "% Giảm": "4,4%", "Mô tả ngắn": "Đầy đủ máy, 4 pin, sạc, cánh dự phòng, tay cầm, kính và setup sẵn bay (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 5690000, "Ghi chú cũ": "Bộ combo hàng lướt (máy + tay + kính cũ test kỹ, riêng pin/cánh tặng thêm kiểm tra kỹ) (giá mẫu)", "Trạng thái": "Đang bán" },
+ { "Mã Combo": "CMB-1S-BNF", "Tên gói": "Gói Whoop 65mm BNF + Pin & Sạc", "Điện áp / Size": "1S / 65mm", "Danh sách SKU kèm theo": "DRN-WHP65-01, ACC-BAT1S-01 (x4), ACC-CHG1S-01, ACC-PRP65-01, SRV-SET-01", "Giá gốc (VND)": 3895000, "Giá combo (VND)": 3690000, "Tiết kiệm (VND)": 205000, "% Giảm": "5,3%", "Mô tả ngắn": "Phù hợp người đã có kính Analog và tay cầm ELRS 2.4GHz (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 2790000, "Ghi chú cũ": "Gói BNF cũ đầy đủ máy, sạc và 4 pin lướt Storage chuẩn (giá mẫu)", "Trạng thái": "Đang bán" },
+ { "Mã Combo": "CMB-5IN-PRO", "Tên gói": "Gói Freestyle 5\" 6S Sẵn Bay", "Điện áp / Size": "6S / 5\"", "Danh sách SKU kèm theo": "DRN-FRS5-01, ACC-BAT6S-01 (x2), ACC-CHG-ALL, ACC-PRP5-01 (x2), SRV-TUN-01", "Giá gốc (VND)": 9910000, "Giá combo (VND)": 9490000, "Tiết kiệm (VND)": 420000, "% Giảm": "4,2%", "Mô tả ngắn": "Bao gồm máy 5\", 2 pin 6S, sạc cân bằng, 2 bộ cánh và tune PID Blackbox (giá mẫu)", "Link ảnh": "", "Giá cũ (VND)": 6990000, "Ghi chú cũ": "Gói 5\" 6S hàng lướt đã bảo dưỡng & tune PID Blackbox lại toàn bộ (giá mẫu)", "Trạng thái": "Order" },
  { "Mã Combo": "CMB-MAINT", "Tên gói": "Gói Phục Hồi & Tune Sau Crash", "Điện áp / Size": "Tất cả", "Danh sách SKU kèm theo": "SRV-INS-01, SRV-SET-01, SRV-TUN-01", "Giá gốc (VND)": 620000, "Giá combo (VND)": 550000, "Tiết kiệm (VND)": 70000, "% Giảm": "11,3%", "Mô tả ngắn": "Bảo dưỡng sau va chạm, kiểm tra Betaflight/ELRS và tune lại bộ lọc (giá mẫu)", "Link ảnh": "", "Trạng thái": "Đang bán" }
  ]
  };
@@ -2411,10 +2743,12 @@
       data: JSON.parse(JSON.stringify(FALLBACK_DATA)),
       syncMode: "sample",
       syncMsg: "Đang dùng dữ liệu mẫu tích hợp sẵn",
-      selectedDroneSku: null,
-      accessories: {},
+      conditionFilter: "all", // "all" | "new" | "used"
+      cardCond: {},           // { ["Tab:ID"]: "new" | "used" }
+      selectedDrone: null,    // null | { sku, cond }
+      accessories: {},        // { ["sku::cond"]: { sku, cond, qty } }
       services: new Set(),
-      combos: new Set()
+      combos: {}              // { [code]: { code, cond } }
     };
 
     /* =====================================================================
@@ -2501,6 +2835,112 @@
       if (s === "hết" || s === "het" || s === "tạm ngưng" || s === "tam ngung") return { hidden: false, blocked: true, cls: "out", label: status || "Hết" };
       if (s.includes("order")) return { hidden: false, blocked: false, cls: "order", label: status };
       return { hidden: false, blocked: false, cls: "ok", label: status || "Còn hàng" };
+    }
+
+    /* --- Phân loại New / Cũ & lấy giá/ghi chú tương ứng --- */
+    function getUsedPriceRaw(row) {
+      if (!row) return 0;
+      const val =
+        row["Giá cũ (VND)"] ??
+        row["Giá hàng cũ (VND)"] ??
+        row["Giá cũ"] ??
+        row["Giá hàng cũ"] ??
+        row["Gia cu"] ??
+        "";
+      return parseVND(val);
+    }
+
+    function getUsedNoteRaw(row) {
+      if (!row) return "";
+      const txt =
+        row["Ghi chú cũ"] ??
+        row["Ghi chú hàng cũ"] ??
+        row["Ghi chú sản phẩm cũ"] ??
+        row["Ghi chu cu"] ??
+        "";
+      return String(txt || "").trim();
+    }
+
+    function getNewPriceRaw(tab, row) {
+      if (!row) return 0;
+      if (tab === "Combos") return parseVND(row["Giá combo (VND)"]);
+      if (tab === "Services") return parseVND(row["Giá tham khảo (VND)"]);
+      return parseVND(row["Giá bán (VND)"]);
+    }
+
+    function rowSupportsCondition(tab, row) {
+      if (tab === "Services") return getUsedPriceRaw(row) > 0;
+      return true; // Drones, Accessories, Combos luôn hỗ trợ chọn New / Cũ
+    }
+
+    function getCardCond(tab, id) {
+      const key = `${tab}:${id}`;
+      if (state.cardCond[key]) return state.cardCond[key];
+      if (state.conditionFilter === "used") return "used";
+      return "new";
+    }
+
+    function getUsedDisplayNote(row) {
+      const custom = getUsedNoteRaw(row);
+      if (custom) return custom;
+      return getUsedPriceRaw(row) > 0
+        ? (SHOP_CONFIG.usedDefaultNote || "Hàng đã qua sử dụng, đã kiểm tra trước khi giao.")
+        : (SHOP_CONFIG.usedDefaultNoteNoPrice || "Chưa có giá cố định hàng cũ — shop sẽ báo giá qua Zalo.");
+    }
+
+    function getItemPricing(tab, row, cond) {
+      const newPrice = getNewPriceRaw(tab, row);
+      const usedPrice = getUsedPriceRaw(row);
+      if (cond === "used") {
+        const hasFixed = usedPrice > 0;
+        return {
+          cond: "used",
+          condLabel: "Cũ",
+          price: hasFixed ? usedPrice : 0,
+          isQuoteNeeded: !hasFixed,
+          comparePrice: (hasFixed && newPrice > usedPrice) ? newPrice : 0,
+          usedNote: getUsedDisplayNote(row)
+        };
+      }
+      return {
+        cond: "new",
+        condLabel: "New",
+        price: newPrice,
+        isQuoteNeeded: false,
+        comparePrice: tab === "Combos" ? parseVND(row["Giá gốc (VND)"]) : 0,
+        usedNote: ""
+      };
+    }
+
+    function getSelectedDroneRow() {
+      return state.selectedDrone ? getDroneBySku(state.selectedDrone.sku) : null;
+    }
+
+    function renderConditionSwitcherHtml(tab, id, row, cond) {
+      if (!rowSupportsCondition(tab, row)) return "";
+      const newP = getNewPriceRaw(tab, row);
+      const usedP = getUsedPriceRaw(row);
+      const pct = (usedP > 0 && newP > usedP) ? Math.round(((newP - usedP) / newP) * 100) : 0;
+      const pricing = getItemPricing(tab, row, cond);
+      const usedNoteBox = cond === "used" ? `
+        <div class="used-note-box">
+          <div class="used-note-title">📝 Ghi chú sản phẩm cũ</div>
+          <p class="used-note-text">${escapeHtml(pricing.usedNote)}</p>
+        </div>
+      ` : "";
+      return `
+        <div class="cond-switcher-wrap">
+          <div class="cond-switcher" role="group" aria-label="Chọn tình trạng New hoặc Cũ">
+            <button type="button" class="cond-btn is-new ${cond === "new" ? "active" : ""}" data-cond-tab="${escapeHtml(tab)}" data-cond-id="${escapeHtml(id)}" data-cond-val="new" aria-pressed="${cond === "new"}">
+              <span>✨ New</span>
+            </button>
+            <button type="button" class="cond-btn is-used ${cond === "used" ? "active" : ""}" data-cond-tab="${escapeHtml(tab)}" data-cond-id="${escapeHtml(id)}" data-cond-val="used" aria-pressed="${cond === "used"}">
+              <span>♻️ Cũ</span>${pct > 0 ? `<span class="cond-save-mini">-${pct}%</span>` : ""}
+            </button>
+          </div>
+          ${usedNoteBox}
+        </div>
+      `;
     }
 
     function parseCSV(text) {
@@ -2698,9 +3138,9 @@
         txt.textContent = "Dữ liệu mẫu";
       }
 
-      if (state.selectedDroneSku) {
-        const d = getDroneBySku(state.selectedDroneSku);
-        if (!d || getStatusInfo(d["Trạng thái"]).hidden) state.selectedDroneSku = null;
+      if (state.selectedDrone) {
+        const d = getDroneBySku(state.selectedDrone.sku);
+        if (!d || getStatusInfo(d["Trạng thái"]).hidden) state.selectedDrone = null;
       }
       renderAll();
     }
@@ -2723,23 +3163,23 @@
 
     function getWarnings() {
       const warnings = [];
-      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+      const drone = getSelectedDroneRow();
 
       const checkVtxList = [];
       if (drone) checkVtxList.push({ label: drone["Tên dòng"], vtx: drone["Hệ thống VTX"] || "" });
 
-      for (const code of state.combos) {
-        const cmb = getComboByCode(code);
-        if (!cmb) continue;
+      Object.values(state.combos).forEach(entry => {
+        const cmb = getComboByCode(entry.code);
+        if (!cmb) return;
         parseComboItems(cmb["Danh sách SKU kèm theo"]).forEach(p => {
           const d = getDroneBySku(p.sku);
           if (d) checkVtxList.push({ label: d["Tên dòng"], vtx: d["Hệ thống VTX"] || "" });
         });
-      }
+      });
 
-      const selectedGoggles = Object.keys(state.accessories)
-        .filter(sku => state.accessories[sku] > 0)
-        .map(getAccBySku)
+      const selectedGoggles = Object.values(state.accessories)
+        .filter(it => it && it.qty > 0)
+        .map(it => getAccBySku(it.sku))
         .filter(a => a && /kính|goggle|vrx/i.test(`${a["Nhóm"]} ${a["Tên sản phẩm"]}`));
 
       selectedGoggles.forEach(g => {
@@ -2757,9 +3197,9 @@
       });
 
       if (drone) {
-        Object.keys(state.accessories).forEach(sku => {
-          if (state.accessories[sku] <= 0) return;
-          const acc = getAccBySku(sku);
+        Object.values(state.accessories).forEach(it => {
+          if (!it || it.qty <= 0) return;
+          const acc = getAccBySku(it.sku);
           if (acc && !isAccCompatible(acc, drone)) {
             warnings.push({
               level: "warn",
@@ -2807,41 +3247,52 @@
       let total = 0;
       let hasVariable = false;
 
-      if (state.selectedDroneSku) {
-        const d = getDroneBySku(state.selectedDroneSku);
+      if (state.selectedDrone) {
+        const d = getDroneBySku(state.selectedDrone.sku);
         if (d) {
-          const price = parseVND(d["Giá bán (VND)"]);
-          total += price;
+          const pr = getItemPricing("Drones", d, state.selectedDrone.cond);
+          if (pr.isQuoteNeeded) hasVariable = true;
+          total += pr.price;
           lines.push({
             type: "drone",
             id: d.SKU,
+            cartKey: d.SKU,
+            cond: pr.cond,
+            condLabel: pr.condLabel,
             name: d["Tên dòng"],
-            sub: `${d.SKU} • ${d["Phiên bản"]} • ${d["Điện áp"]} / ${d["Size khung/Cánh"]} • ${d["Hệ thống VTX"]}`,
+            sub: `${d.SKU} • ${pr.condLabel} • ${d["Phiên bản"]} • ${d["Điện áp"]} / ${d["Size khung/Cánh"]} • ${d["Hệ thống VTX"]}`,
             qty: 1,
-            unitPrice: price,
-            lineTotal: price,
-            priceNote: ""
+            unitPrice: pr.price,
+            lineTotal: pr.price,
+            isQuoteNeeded: pr.isQuoteNeeded,
+            usedNote: pr.usedNote,
+            priceNote: pr.isQuoteNeeded ? "(báo giá Zalo)" : ""
           });
         }
       }
 
-      Object.keys(state.accessories).forEach(sku => {
-        const qty = state.accessories[sku];
-        if (!qty || qty <= 0) return;
-        const a = getAccBySku(sku);
+      Object.entries(state.accessories).forEach(([key, entry]) => {
+        if (!entry || entry.qty <= 0) return;
+        const a = getAccBySku(entry.sku);
         if (!a) return;
-        const price = parseVND(a["Giá bán (VND)"]);
-        const lt = price * qty;
+        const pr = getItemPricing("Accessories", a, entry.cond);
+        if (pr.isQuoteNeeded) hasVariable = true;
+        const lt = pr.price * entry.qty;
         total += lt;
         lines.push({
           type: "acc",
           id: a.SKU,
+          cartKey: key,
+          cond: pr.cond,
+          condLabel: pr.condLabel,
           name: a["Tên sản phẩm"],
-          sub: `${a.SKU} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`,
-          qty,
-          unitPrice: price,
+          sub: `${a.SKU} • ${pr.condLabel} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`,
+          qty: entry.qty,
+          unitPrice: pr.price,
           lineTotal: lt,
-          priceNote: ""
+          isQuoteNeeded: pr.isQuoteNeeded,
+          usedNote: pr.usedNote,
+          priceNote: pr.isQuoteNeeded ? "(báo giá Zalo)" : ""
         });
       });
 
@@ -2856,29 +3307,40 @@
         lines.push({
           type: "srv",
           id: code,
+          cartKey: code,
+          cond: "",
+          condLabel: "",
           name: s["Tên dịch vụ"],
           sub: `${code} • ${kind} • ${s["Thời gian xử lý"] || ""}`.replace(/ • $/, ""),
           qty: 1,
           unitPrice: price,
           lineTotal: price,
+          isQuoteNeeded: false,
+          usedNote: "",
           priceNote: isVar ? `(${kind.toLowerCase()})` : ""
         });
       });
 
-      state.combos.forEach(code => {
-        const c = getComboByCode(code);
+      Object.values(state.combos).forEach(entry => {
+        const c = getComboByCode(entry.code);
         if (!c) return;
-        const price = parseVND(c["Giá combo (VND)"]);
-        total += price;
+        const pr = getItemPricing("Combos", c, entry.cond);
+        if (pr.isQuoteNeeded) hasVariable = true;
+        total += pr.price;
         lines.push({
           type: "combo",
-          id: code,
+          id: entry.code,
+          cartKey: entry.code,
+          cond: pr.cond,
+          condLabel: pr.condLabel,
           name: c["Tên gói"],
-          sub: `${code} • ${c["Điện áp / Size"]}`,
+          sub: `${entry.code} • ${pr.condLabel} • ${c["Điện áp / Size"]}`,
           qty: 1,
-          unitPrice: price,
-          lineTotal: price,
-          priceNote: ""
+          unitPrice: pr.price,
+          lineTotal: pr.price,
+          isQuoteNeeded: pr.isQuoteNeeded,
+          usedNote: pr.usedNote,
+          priceNote: pr.isQuoteNeeded ? "(báo giá Zalo)" : ""
         });
       });
 
@@ -2916,13 +3378,18 @@
         out.push(`${g.label}:`);
         items.forEach(l => {
           const qtyTxt = l.qty > 1 ? ` x${l.qty}` : "";
-          const noteTxt = l.priceNote ? ` ${l.priceNote}` : "";
-          out.push(`• ${l.name} [${l.id}]${qtyTxt}: ${fmtVND(l.lineTotal)}${noteTxt}`);
+          const condTxt = l.condLabel ? ` [${l.condLabel}]` : "";
+          const priceTxt = l.isQuoteNeeded ? "Báo giá Zalo" : fmtVND(l.lineTotal);
+          const noteTxt = (!l.isQuoteNeeded && l.priceNote) ? ` ${l.priceNote}` : "";
+          out.push(`• ${l.name} [${l.id}]${condTxt}${qtyTxt}: ${priceTxt}${noteTxt}`);
+          if (l.cond === "used" && l.usedNote) {
+            out.push(`  ↳ Ghi chú hàng cũ: ${l.usedNote}`);
+          }
         });
       });
 
       out.push("----------------------------");
-      out.push(`TẠM TÍNH: ${hasVariable ? "~ " : ""}${fmtVND(total)}${hasVariable ? " (chưa gồm chênh lệch dịch vụ báo giá sau/từ mức)" : ""}`);
+      out.push(`TẠM TÍNH: ${hasVariable ? "~ " : ""}${fmtVND(total)}${hasVariable ? " (chưa gồm mục hàng cũ / dịch vụ báo giá sau)" : ""}`);
 
       const warnings = getWarnings();
       if (warnings.length) {
@@ -3009,13 +3476,17 @@
     function renderBanner() {
       const area = document.getElementById("bannerArea");
       const parts = [];
-      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+      const drone = getSelectedDroneRow();
       if (drone) {
+        const cond = state.selectedDrone.cond;
+        const badgeHtml = cond === "used"
+          ? `<span class="cond-badge-inline used">♻️ Cũ</span>`
+          : `<span class="cond-badge-inline new">✨ New</span>`;
         parts.push(`
           <div class="active-banner">
             <div class="meta">
               <div class="kicker">🎄 Đang chọn cấu hình theo máy</div>
-              <div class="name">${escapeHtml(drone["Tên dòng"])}</div>
+              <div class="name">${escapeHtml(drone["Tên dòng"])} ${badgeHtml}</div>
               <div class="tags">${escapeHtml(drone["Điện áp"])} • ${escapeHtml(drone["Size khung/Cánh"])} • ${escapeHtml(drone["Chuẩn RX"])} • VTX: ${escapeHtml(drone["Hệ thống VTX"])}</div>
             </div>
             <button class="clear-btn" id="clearDroneBtn" type="button">Bỏ chọn</button>
@@ -3034,7 +3505,7 @@
       const clearBtn = document.getElementById("clearDroneBtn");
       if (clearBtn) {
         clearBtn.addEventListener("click", () => {
-          state.selectedDroneSku = null;
+          state.selectedDrone = null;
           renderAll();
         });
       }
@@ -3056,7 +3527,7 @@
       const area = document.getElementById("controlsArea");
       const cats = getCategoryOptions(state.activeTab);
       if (!cats.includes(state.category)) state.category = "Tất cả";
-      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+      const drone = getSelectedDroneRow();
 
       let html = `
         <div class="search-box">
@@ -3071,6 +3542,18 @@
         html += `<div class="chips-row">${cats.map(c =>
           `<button class="chip ${c === state.category ? "active" : ""}" data-cat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`
         ).join("")}</div>`;
+      }
+
+      if (state.activeTab !== "Services") {
+        const usedPricedCount = state.data[state.activeTab].filter(r => !getStatusInfo(r["Trạng thái"]).hidden && getUsedPriceRaw(r) > 0).length;
+        html += `
+          <div class="cond-filter-bar" role="group" aria-label="Phân loại sản phẩm New và Cũ">
+            <span class="cond-filter-label">Phân loại:</span>
+            <button type="button" class="cond-chip ${state.conditionFilter === "all" ? "active" : ""}" data-cond-filter="all">Tất cả</button>
+            <button type="button" class="cond-chip ${state.conditionFilter === "new" ? "active" : ""}" data-cond-filter="new">✨ New (Mới)</button>
+            <button type="button" class="cond-chip cond-used ${state.conditionFilter === "used" ? "active" : ""}" data-cond-filter="used">♻️ Cũ${usedPricedCount > 0 ? ` (${usedPricedCount} có giá)` : ""}</button>
+          </div>
+        `;
       }
 
       if (state.activeTab === "Accessories" && drone) {
@@ -3095,6 +3578,23 @@
       area.querySelectorAll("[data-cat]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.category = btn.dataset.cat;
+          renderControls();
+          renderCards();
+        });
+      });
+
+      area.querySelectorAll("[data-cond-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.condFilter;
+          state.conditionFilter = val;
+          // Đồng bộ nhanh các thẻ trên tab hiện tại theo phân loại vừa lọc (nhưng vẫn cho đổi riêng từng thẻ)
+          const tab = state.activeTab;
+          if (val === "new" || val === "used") {
+            const idKey = tab === "Combos" ? "Mã Combo" : (tab === "Services" ? "Mã DV" : "SKU");
+            state.data[tab].forEach(r => {
+              if (r[idKey]) state.cardCond[`${tab}:${r[idKey]}`] = val;
+            });
+          }
           renderControls();
           renderCards();
         });
@@ -3160,11 +3660,48 @@
       `;
     }
 
+    function renderPriceBlockHtml(pricing, baseNewPrice, isService = false, servicePrefix = "") {
+      if (isService) {
+        return `
+          <div class="price-box">
+            <div class="price-sub">${escapeHtml(servicePrefix)}</div>
+            <div class="price-main">${fmtVND(baseNewPrice)}</div>
+          </div>
+        `;
+      }
+      if (pricing.cond === "used") {
+        if (pricing.isQuoteNeeded) {
+          return `
+            <div class="price-box">
+              <div class="price-sub">Giá mới: ${fmtVND(baseNewPrice)} • Hàng cũ</div>
+              <div class="price-main" style="color:var(--gold);font-size:14.5px;">Báo giá Zalo</div>
+            </div>
+          `;
+        }
+        const save = pricing.comparePrice > pricing.price ? (pricing.comparePrice - pricing.price) : 0;
+        const pct = save > 0 ? ((save / pricing.comparePrice) * 100).toFixed(1).replace(".", ",") + "%" : "";
+        return `
+          <div class="price-box">
+            ${save > 0 ? `<div><span class="price-strike">${fmtVND(pricing.comparePrice)}</span><span class="price-save">-${fmtVND(save)} (${pct})</span></div>` : `<div class="price-sub">Giá hàng cũ</div>`}
+            <div class="price-main" style="color:var(--gold);">${fmtVND(pricing.price)}</div>
+          </div>
+        `;
+      }
+      const origSave = pricing.comparePrice > pricing.price ? (pricing.comparePrice - pricing.price) : 0;
+      const origPct = origSave > 0 ? ((origSave / pricing.comparePrice) * 100).toFixed(1).replace(".", ",") + "%" : "";
+      return `
+        <div class="price-box">
+          ${origSave > 0 ? `<div><span class="price-strike">${fmtVND(pricing.comparePrice)}</span><span class="price-save">-${fmtVND(origSave)} (${origPct})</span></div>` : `<div class="price-sub">Giá New (Mới)</div>`}
+          <div class="price-main">${fmtVND(pricing.price)}</div>
+        </div>
+      `;
+    }
+
     function renderCards() {
       const grid = document.getElementById("cardsGrid");
       const titleEl = document.getElementById("sectionTitle");
       const countEl = document.getElementById("sectionCount");
-      const drone = state.selectedDroneSku ? getDroneBySku(state.selectedDroneSku) : null;
+      const drone = getSelectedDroneRow();
 
       const titles = {
         Drones: "1. Chọn dòng Drone",
@@ -3184,6 +3721,11 @@
       }
       rows = rows.filter(r => matchesSearch(r, state.search));
 
+      // Khi khách chọn bộ lọc "♻️ Cũ", ưu tiên đưa các sản phẩm đã có Giá cũ niêm yết lên đầu
+      if (state.activeTab !== "Services" && state.conditionFilter === "used") {
+        rows = [...rows].sort((a, b) => (getUsedPriceRaw(b) > 0 ? 1 : 0) - (getUsedPriceRaw(a) > 0 ? 1 : 0));
+      }
+
       countEl.textContent = `${rows.length} mục`;
 
       if (!rows.length) {
@@ -3199,11 +3741,16 @@
       if (state.activeTab === "Drones") {
         grid.innerHTML = rows.map(d => {
           const st = getStatusInfo(d["Trạng thái"]);
-          const isSel = state.selectedDroneSku === d.SKU;
+          const cond = getCardCond("Drones", d.SKU);
+          const pr = getItemPricing("Drones", d, cond);
+          const newP = getNewPriceRaw("Drones", d);
+          const isSelSame = state.selectedDrone && state.selectedDrone.sku === d.SKU && state.selectedDrone.cond === cond;
+          const isSelAny = state.selectedDrone && state.selectedDrone.sku === d.SKU;
           const vUrl = safeVideoUrl(d["Link video test"]);
+          const priceLabelForLb = pr.isQuoteNeeded ? "Cũ: Báo giá Zalo" : `${pr.condLabel}: ${fmtVND(pr.price)}`;
           return `
-            <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(d, d["Tên dòng"], `${d.SKU} • ${d["Điện áp"]} / ${d["Size khung/Cánh"]} • VTX: ${d["Hệ thống VTX"]}`, fmtVND(parseVND(d["Giá bán (VND)"])))}
+            <article class="card ${isSelAny ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
+              ${renderMediaHtml(d, d["Tên dòng"], `${d.SKU} • ${d["Điện áp"]} / ${d["Size khung/Cánh"]} • VTX: ${d["Hệ thống VTX"]}`, priceLabelForLb)}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">${escapeHtml(d["Tên dòng"])}</h3>
@@ -3220,12 +3767,11 @@
               </div>
               <p class="card-note">${escapeHtml(d["Ghi chú ngắn"])}</p>
               ${vUrl ? `<div class="card-links"><a class="card-link" href="${escapeHtml(vUrl)}" target="_blank" rel="noopener noreferrer">▶ Xem video bay test</a></div>` : ""}
+              ${renderConditionSwitcherHtml("Drones", d.SKU, d, cond)}
               <div class="card-foot">
-                <div class="price-box">
-                  <div class="price-main">${fmtVND(parseVND(d["Giá bán (VND)"]))}</div>
-                </div>
-                <button class="act-btn ${isSel ? "selected" : "primary"}" data-pick-drone="${escapeHtml(d.SKU)}" type="button" ${st.blocked ? "disabled" : ""}>
-                  ${st.blocked ? "Hết hàng" : (isSel ? "✓ Đã chọn" : "Chọn máy")}
+                ${renderPriceBlockHtml(pr, newP)}
+                <button class="act-btn ${isSelSame ? "selected" : "primary"}" data-pick-drone="${escapeHtml(d.SKU)}" data-pick-cond="${cond}" type="button" ${st.blocked ? "disabled" : ""}>
+                  ${st.blocked ? "Hết hàng" : (isSelSame ? `✓ Đã chọn (${pr.condLabel})` : `Chọn máy (${pr.condLabel})`)}
                 </button>
               </div>
             </article>
@@ -3235,15 +3781,16 @@
         grid.querySelectorAll("[data-pick-drone]").forEach(btn => {
           btn.addEventListener("click", () => {
             const sku = btn.dataset.pickDrone;
-            if (state.selectedDroneSku === sku) {
-              state.selectedDroneSku = null;
+            const cond = btn.dataset.pickCond === "used" ? "used" : "new";
+            if (state.selectedDrone && state.selectedDrone.sku === sku && state.selectedDrone.cond === cond) {
+              state.selectedDrone = null;
               showToast("Đã bỏ chọn drone");
             } else {
-              state.selectedDroneSku = sku;
+              state.selectedDrone = { sku, cond };
               state.onlyCompatible = true;
               const d = getDroneBySku(sku);
               spawnSparkles(btn);
-              showToast(`Đã chọn ${d["Tên dòng"]} — đã bật lọc phụ kiện khớp!`);
+              showToast(`Đã chọn ${d["Tên dòng"]} [${cond === "used" ? "Cũ" : "New"}] — đã bật lọc phụ kiện khớp!`);
             }
             renderAll();
           });
@@ -3253,11 +3800,19 @@
       if (state.activeTab === "Accessories") {
         grid.innerHTML = rows.map(a => {
           const st = getStatusInfo(a["Trạng thái"]);
-          const qty = state.accessories[a.SKU] || 0;
+          const cond = getCardCond("Accessories", a.SKU);
+          const pr = getItemPricing("Accessories", a, cond);
+          const newP = getNewPriceRaw("Accessories", a);
+          const keyCur = `${a.SKU}::${cond}`;
+          const otherCond = cond === "new" ? "used" : "new";
+          const keyOther = `${a.SKU}::${otherCond}`;
+          const qty = state.accessories[keyCur]?.qty || 0;
+          const otherQty = state.accessories[keyOther]?.qty || 0;
           const compat = isAccCompatible(a, drone);
+          const priceLabelForLb = pr.isQuoteNeeded ? "Cũ: Báo giá Zalo" : `${pr.condLabel}: ${fmtVND(pr.price)}`;
           return `
-            <article class="card ${qty > 0 ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(a, a["Tên sản phẩm"], `${a.SKU} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`, fmtVND(parseVND(a["Giá bán (VND)"])))}
+            <article class="card ${(qty > 0 || otherQty > 0) ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
+              ${renderMediaHtml(a, a["Tên sản phẩm"], `${a.SKU} • ${a["Nhóm"]} • ${a["Điện áp / Size"]}`, priceLabelForLb)}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">${escapeHtml(a["Tên sản phẩm"])}</h3>
@@ -3272,19 +3827,19 @@
                   : `<span class="badge order">Khác cấu hình</span>`) : ""}
               </div>
               <p class="card-note">${escapeHtml(a["Ghi chú"])}</p>
+              ${renderConditionSwitcherHtml("Accessories", a.SKU, a, cond)}
+              ${otherQty > 0 ? `<div class="other-cond-hint">✓ Trong báo giá đã có ${otherQty} bản ${otherCond === "used" ? "Cũ" : "New"}</div>` : ""}
               <div class="card-foot">
-                <div class="price-box">
-                  <div class="price-main">${fmtVND(parseVND(a["Giá bán (VND)"]))}</div>
-                </div>
+                ${renderPriceBlockHtml(pr, newP)}
                 ${qty > 0 ? `
                   <div class="qty-ctrl">
-                    <button type="button" data-acc-dec="${escapeHtml(a.SKU)}" aria-label="Giảm số lượng">−</button>
+                    <button type="button" data-acc-dec="${escapeHtml(a.SKU)}" data-acc-cond="${cond}" aria-label="Giảm số lượng">−</button>
                     <span>${qty}</span>
-                    <button type="button" data-acc-inc="${escapeHtml(a.SKU)}" aria-label="Tăng số lượng">+</button>
+                    <button type="button" data-acc-inc="${escapeHtml(a.SKU)}" data-acc-cond="${cond}" aria-label="Tăng số lượng">+</button>
                   </div>
                 ` : `
-                  <button class="act-btn primary" data-acc-inc="${escapeHtml(a.SKU)}" type="button" ${st.blocked ? "disabled" : ""}>
-                    ${st.blocked ? "Hết hàng" : "+ Thêm"}
+                  <button class="act-btn primary" data-acc-inc="${escapeHtml(a.SKU)}" data-acc-cond="${cond}" type="button" ${st.blocked ? "disabled" : ""}>
+                    ${st.blocked ? "Hết hàng" : `+ Thêm (${pr.condLabel})`}
                   </button>
                 `}
               </div>
@@ -3295,17 +3850,25 @@
         grid.querySelectorAll("[data-acc-inc]").forEach(btn => {
           btn.addEventListener("click", () => {
             const sku = btn.dataset.accInc;
-            if (!state.accessories[sku]) spawnSparkles(btn);
-            state.accessories[sku] = (state.accessories[sku] || 0) + 1;
+            const cond = btn.dataset.accCond === "used" ? "used" : "new";
+            const key = `${sku}::${cond}`;
+            if (!state.accessories[key]) {
+              spawnSparkles(btn);
+              state.accessories[key] = { sku, cond, qty: 1 };
+            } else {
+              state.accessories[key].qty += 1;
+            }
             renderAll();
           });
         });
         grid.querySelectorAll("[data-acc-dec]").forEach(btn => {
           btn.addEventListener("click", () => {
             const sku = btn.dataset.accDec;
-            const next = (state.accessories[sku] || 0) - 1;
-            if (next <= 0) delete state.accessories[sku];
-            else state.accessories[sku] = next;
+            const cond = btn.dataset.accCond === "used" ? "used" : "new";
+            const key = `${sku}::${cond}`;
+            if (!state.accessories[key]) return;
+            state.accessories[key].qty -= 1;
+            if (state.accessories[key].qty <= 0) delete state.accessories[key];
             renderAll();
           });
         });
@@ -3335,10 +3898,7 @@
               </div>
               <p class="card-note">${escapeHtml(s["Mô tả phạm vi"])}</p>
               <div class="card-foot">
-                <div class="price-box">
-                  <div class="price-sub">${escapeHtml(prefix)}</div>
-                  <div class="price-main">${fmtVND(parseVND(s["Giá tham khảo (VND)"]))}</div>
-                </div>
+                ${renderPriceBlockHtml(null, parseVND(s["Giá tham khảo (VND)"]), true, prefix)}
                 <button class="act-btn ${isSel ? "selected" : "primary"}" data-pick-srv="${escapeHtml(code)}" type="button" ${st.blocked ? "disabled" : ""}>
                   ${st.blocked ? "Tạm ngưng" : (isSel ? "✓ Đã tick" : "+ Chọn DV")}
                 </button>
@@ -3365,15 +3925,16 @@
         grid.innerHTML = rows.map(c => {
           const code = c["Mã Combo"];
           const st = getStatusInfo(c["Trạng thái"]);
-          const isSel = state.combos.has(code);
-          const orig = parseVND(c["Giá gốc (VND)"]);
-          const price = parseVND(c["Giá combo (VND)"]);
-          const save = Math.max(0, orig - price);
-          const pctText = c["% Giảm"] || (orig > 0 ? ((save / orig) * 100).toFixed(1).replace(".", ",") + "%" : "");
+          const cond = getCardCond("Combos", code);
+          const pr = getItemPricing("Combos", c, cond);
+          const newP = getNewPriceRaw("Combos", c);
+          const isSelSame = state.combos[code] && state.combos[code].cond === cond;
+          const isSelAny = Boolean(state.combos[code]);
           const items = parseComboItems(c["Danh sách SKU kèm theo"]);
+          const priceLabelForLb = pr.isQuoteNeeded ? "Cũ: Báo giá Zalo" : `${pr.condLabel}: ${fmtVND(pr.price)}`;
           return `
-            <article class="card ${isSel ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
-              ${renderMediaHtml(c, c["Tên gói"], `${code} • ${c["Điện áp / Size"]}`, fmtVND(price))}
+            <article class="card ${isSelAny ? "selected" : ""} ${st.blocked ? "disabled" : ""}">
+              ${renderMediaHtml(c, c["Tên gói"], `${code} • ${c["Điện áp / Size"]}`, priceLabelForLb)}
               <div class="card-top">
                 <div>
                   <h3 class="card-title">🎁 ${escapeHtml(c["Tên gói"])}</h3>
@@ -3388,13 +3949,11 @@
                   ${items.map(it => `<li>${escapeHtml(resolveSkuName(it.sku))}${it.qty > 1 ? ` <strong>(x${it.qty})</strong>` : ""}</li>`).join("")}
                 </ul>
               </div>
+              ${renderConditionSwitcherHtml("Combos", code, c, cond)}
               <div class="card-foot">
-                <div class="price-box">
-                  ${orig > price ? `<div><span class="price-strike">${fmtVND(orig)}</span><span class="price-save">-${fmtVND(save)} (${escapeHtml(pctText)})</span></div>` : ""}
-                  <div class="price-main">${fmtVND(price)}</div>
-                </div>
-                <button class="act-btn ${isSel ? "selected" : "primary"}" data-pick-cmb="${escapeHtml(code)}" type="button" ${st.blocked ? "disabled" : ""}>
-                  ${st.blocked ? "Tạm ngưng" : (isSel ? "✓ Đã chọn" : "Chọn combo")}
+                ${renderPriceBlockHtml(pr, newP)}
+                <button class="act-btn ${isSelSame ? "selected" : "primary"}" data-pick-cmb="${escapeHtml(code)}" data-pick-cond="${cond}" type="button" ${st.blocked ? "disabled" : ""}>
+                  ${st.blocked ? "Tạm ngưng" : (isSelSame ? `✓ Đã chọn (${pr.condLabel})` : `Chọn combo (${pr.condLabel})`)}
                 </button>
               </div>
             </article>
@@ -3404,22 +3963,41 @@
         grid.querySelectorAll("[data-pick-cmb]").forEach(btn => {
           btn.addEventListener("click", () => {
             const code = btn.dataset.pickCmb;
-            if (state.combos.has(code)) {
-              state.combos.delete(code);
+            const cond = btn.dataset.pickCond === "used" ? "used" : "new";
+            if (state.combos[code] && state.combos[code].cond === cond) {
+              delete state.combos[code];
             } else {
-              state.combos.add(code);
+              state.combos[code] = { code, cond };
               spawnSparkles(btn);
             }
             renderAll();
           });
         });
       }
+
+      // Bind New / Cũ switcher buttons cleanly
+      grid.querySelectorAll("[data-cond-val]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.condTab;
+          const id = btn.dataset.condId;
+          const val = btn.dataset.condVal === "used" ? "used" : "new";
+          state.cardCond[`${tab}:${id}`] = val;
+          // Nếu Drone hoặc Combo đang được chọn sẵn trong báo giá thì tự đổi giá & tình trạng theo ngay!
+          if (tab === "Drones" && state.selectedDrone && state.selectedDrone.sku === id) {
+            state.selectedDrone.cond = val;
+          }
+          if (tab === "Combos" && state.combos[id]) {
+            state.combos[id].cond = val;
+          }
+          renderAll();
+        });
+      });
     }
 
     function renderBottomBar() {
       const { total, count, hasVariable } = getCartLines();
       document.getElementById("selCountText").textContent = count > 0
-        ? `Đã chọn ${count} món${hasVariable ? " • gồm DV báo giá sau/từ mức" : ""}`
+        ? `Đã chọn ${count} món${hasVariable ? " • có mục báo giá sau" : ""}`
         : "Chưa chọn món nào";
       document.getElementById("totalPriceText").textContent = `${hasVariable ? "~ " : ""}${fmtVND(total)}`;
       document.getElementById("openQuoteBtn").disabled = count === 0;
@@ -3451,32 +4029,41 @@
       if (!lines.length) {
         listEl.innerHTML = `<div class="empty">Chưa có món nào trong báo giá.</div>`;
       } else {
-        listEl.innerHTML = lines.map(l => `
-          <div class="summary-item">
-            <div class="left">
-              <div class="title">${escapeHtml(l.name)}${l.qty > 1 ? ` × ${l.qty}` : ""}</div>
-              <div class="sub">${escapeHtml(l.sub)}</div>
+        listEl.innerHTML = lines.map(l => {
+          const condPill = l.condLabel
+            ? `<span class="cond-badge-inline ${l.cond === "used" ? "used" : "new"}">${l.cond === "used" ? "♻️ Cũ" : "✨ New"}</span>`
+            : "";
+          const usedNoteHtml = (l.cond === "used" && l.usedNote)
+            ? `<div class="sub" style="color:#fde68a;margin-top:3px;">📝 ${escapeHtml(l.usedNote)}</div>`
+            : "";
+          return `
+            <div class="summary-item">
+              <div class="left">
+                <div class="title">${escapeHtml(l.name)}${l.qty > 1 ? ` × ${l.qty}` : ""}${condPill}</div>
+                <div class="sub">${escapeHtml(l.sub)}</div>
+                ${usedNoteHtml}
+              </div>
+              <div class="right">
+                <span>${l.isQuoteNeeded ? "Báo giá Zalo" : fmtVND(l.lineTotal)}</span>
+                ${(!l.isQuoteNeeded && l.priceNote) ? `<span style="font-size:10.5px;color:#fde68a;font-weight:600;">${escapeHtml(l.priceNote)}</span>` : ""}
+                <button class="rm-btn" type="button" data-rm-type="${l.type}" data-rm-key="${escapeHtml(l.cartKey)}">Bỏ</button>
+              </div>
             </div>
-            <div class="right">
-              <span>${fmtVND(l.lineTotal)}</span>
-              ${l.priceNote ? `<span style="font-size:10.5px;color:#fde68a;font-weight:600;">${escapeHtml(l.priceNote)}</span>` : ""}
-              <button class="rm-btn" type="button" data-rm-type="${l.type}" data-rm-id="${escapeHtml(l.id)}">Bỏ</button>
-            </div>
-          </div>
-        `).join("") + `
+          `;
+        }).join("") + `
           <div class="summary-item" style="border-color:rgba(251,191,36,0.55);background:rgba(251,191,36,0.10);">
             <div class="left"><div class="title">Tổng tạm tính</div></div>
             <div class="right" style="color:var(--gold);font-size:15.5px;">${hasVariable ? "~ " : ""}${fmtVND(total)}</div>
           </div>
         `;
 
-        listEl.querySelectorAll("[data-rm-id]").forEach(btn => {
+        listEl.querySelectorAll("[data-rm-key]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const { rmType, rmId } = btn.dataset;
-            if (rmType === "drone") state.selectedDroneSku = null;
-            if (rmType === "acc") delete state.accessories[rmId];
-            if (rmType === "srv") state.services.delete(rmId);
-            if (rmType === "combo") state.combos.delete(rmId);
+            const { rmType, rmKey } = btn.dataset;
+            if (rmType === "drone") state.selectedDrone = null;
+            if (rmType === "acc") delete state.accessories[rmKey];
+            if (rmType === "srv") state.services.delete(rmKey);
+            if (rmType === "combo") delete state.combos[rmKey];
             renderAll();
             renderQuoteModal();
           });
@@ -3677,10 +4264,10 @@
     });
 
     document.getElementById("clearCartBtn").addEventListener("click", () => {
-      state.selectedDroneSku = null;
+      state.selectedDrone = null;
       state.accessories = {};
       state.services.clear();
-      state.combos.clear();
+      state.combos = {};
       renderAll();
       quoteModal.classList.remove("open");
       showToast("Đã xóa toàn bộ lựa chọn.");
@@ -3767,9 +4354,33 @@
       }
     })();
 
+    /* --- Hộp thoại Hướng dẫn sử dụng (tự mở khi vào web, có nút tắt & nút mở lại) --- */
+    const guideModal = document.getElementById("guideModal");
+    function openGuideModal() {
+      guideModal.classList.add("open");
+    }
+    function closeGuideModal() {
+      guideModal.classList.remove("open");
+    }
+    document.getElementById("openGuideBtn").addEventListener("click", openGuideModal);
+    document.getElementById("bannerGuideBtn").addEventListener("click", openGuideModal);
+    document.getElementById("closeGuideBtn").addEventListener("click", closeGuideModal);
+    document.getElementById("guideCloseSecondaryBtn").addEventListener("click", closeGuideModal);
+    document.getElementById("startShopBtn").addEventListener("click", closeGuideModal);
+    guideModal.addEventListener("click", e => { if (e.target === guideModal) closeGuideModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (imgLightbox.classList.contains("open")) return; // đã xử lý ở listener Lightbox
+      if (guideModal.classList.contains("open")) { closeGuideModal(); return; }
+      if (quoteModal.classList.contains("open")) { quoteModal.classList.remove("open"); }
+    });
+
     // Khởi chạy
     renderAll();
     loadAllData(false);
+    if (SHOP_CONFIG.autoOpenGuideOnLoad !== false) {
+      openGuideModal();
+    }
   </script>
 </body>
 </html>
